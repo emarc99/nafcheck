@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NafCheck · Chrome Gemini Nano Multimodal CPU Benchmark</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --emerald: #059669;
+        --crimson: #dc2626;
+        --amber: #d97706;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+      h1 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -0.02em; }
+      h2 { margin: 0 0 12px; font-size: 1.05rem; }
+      .sub { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .mono { font-family: var(--mono); font-size: 0.82rem; }
+      .kv { display: grid; grid-template-columns: 165px 1fr; gap: 6px 12px; font-size: 0.86rem; }
+      .k { color: var(--muted); }
+      .flag-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: #f1f5f9;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin: 12px 0;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--ink);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn:hover:not(:disabled) { background: #f1f5f9; }
+      .btn-primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn-primary:hover:not(:disabled) { background: #1e293b; }
+      .btn-emerald {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: #fff;
+      }
+      .btn-emerald:hover:not(:disabled) { background: #047857; }
+      .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+      .pill {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .pill-ok { background: #d1fae5; color: #065f46; }
+      .pill-warn { background: #fef3c7; color: #92400e; }
+      .pill-bad { background: #fee2e2; color: #991b1b; }
+      .progress-track {
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 10px 0 6px;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--emerald);
+        transition: width 150ms ease;
+      }
+      .dropzone {
+        border: 2px dashed #cbd5e1;
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+        background: #f8fafc;
+        margin-bottom: 12px;
+      }
+      .dropzone.drag { border-color: var(--emerald); background: #ecfdf5; }
+      .canvas-wrap {
+        position: relative;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #0f172a;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 240px;
+      }
+      canvas#roiCanvas {
+        max-width: 100%;
+        height: auto;
+        cursor: crosshair;
+        display: block;
+      }
+      pre {
+        margin: 0;
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 12px;
+        border-radius: 8px;
+        overflow: auto;
+        max-height: 290px;
+        font-size: 0.8rem;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+      th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+      .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      input[type="text"], select {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-size: 0.84rem;
+      }
+      .mt-12 { margin-top: 12px; }
+      .mt-16 { margin-top: 16px; }
+      .muted { color: var(--muted); font-size: 0.84rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <h1>NafCheck · Chrome Gemini Nano Multimodal CPU Benchmark</h1>
+          <p class="sub">
+            Localhost-only diagnostic for Windows Chrome Desktop (<code>i5-1135G7</code> CPU path). Measure true latency (ms) and small-print NAFDAC/EXP OCR before coding full flows.
+          </p>
+        </div>
+        <a href="/" class="btn" style="text-decoration:none">← Open NafCheck App</a>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>1. Environment &amp; Chrome Flag Check</h2>
+          <div class="kv">
+            <div class="k">Secure Context</div>
+            <div class="mono" id="diagSecure">—</div>
+            <div class="k">CPU Logical Cores</div>
+            <div class="mono" id="diagCores">—</div>
+            <div class="k">LanguageModel API</div>
+            <div class="mono" id="diagApi">—</div>
+            <div class="k">Multimodal Status</div>
+            <div><span id="diagStatus" class="pill pill-warn">checking…</span></div>
+            <div class="k">User Agent</div>
+            <div class="mono" id="diagUa" style="word-break:break-word">—</div>
+          </div>
+
+          <div class="flag-box">
+            <code class="mono" id="flagText">chrome://flags/#prompt-api-for-gemini-nano-multimodal-input</code>
+            <button class="btn" id="copyFlagBtn" type="button">Copy Flag</button>
+          </div>
+          <p class="muted">
+            If status is <strong>unavailable</strong>, paste the flag above into a new Chrome tab, set to <strong>Enabled</strong>, click <strong>Relaunch</strong>, and reload this page on <code>localhost</code>.
+          </p>
+
+          <div class="row-actions mt-12">
+            <button class="btn" id="recheckBtn" type="button">Re-check Availability</button>
+            <button class="btn btn-primary" id="warmupBtn" type="button">Warm Up / Download Gemini Nano</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="downloadBar"></div>
+          </div>
+          <div class="mono muted" id="warmupLog">Session idle. Click "Warm Up" on unmetered Wi-Fi.</div>
+        </section>
+
+        <section class="card">
+          <h2>2. Real Medicine Photo + ROI Cropper</h2>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" />
+            <div class="muted mt-12">Drop a real carton/foil photo or pick a sample PNG from <code>/samples/</code> once generated.</div>
+          </div>
+
+          <div class="row-actions" style="margin-bottom:10px">
+            <label style="font-size:0.86rem;display:flex;align-items:center;gap:6px">
+              <input type="checkbox" id="useFullToggle" />
+              Use Full Image (ignore crop box)
+            </label>
+            <button class="btn" id="resetCropBtn" type="button">Reset Crop Box</button>
+            <button class="btn btn-emerald" id="runScanBtn" type="button" disabled>Run CPU OCR Benchmark</button>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="roiCanvas" width="640" height="360"></canvas>
+          </div>
+          <div class="mono muted mt-12" id="cropMeta">Drag across the image above to frame NAFDAC Reg No + EXP stamp before scanning.</div>
+        </section>
+      </div>
+
+      <section class="card mt-16">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <h2>3. Benchmark Output &amp; Latency Telemetry</h2>
+          <div class="mono" id="latencyBadge">Last run: — ms</div>
+        </div>
+        <pre id="outputJson">{ "status": "Waiting for first scan..." }</pre>
+      </section>
+
+      <section class="card mt-16">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0">4. Section 10 Three-Photo Benchmark Log</h2>
+          <div class="row-actions">
+            <select id="activeRowSelect" aria-label="Target photo slot">
+              <option value="0">Row 1: Matte Carton Pack</option>
+              <option value="1">Row 2: Glossy Foil Blister</option>
+              <option value="2">Row 3: Tiny Stamped Reg No / EXP</option>
+            </select>
+            <button class="btn" id="logRunBtn" type="button" disabled>Log Current Run to Row</button>
+            <button class="btn btn-primary" id="copySummaryBtn" type="button">Copy Section 10 Markdown</button>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Test Photo</th>
+              <th>Latency (ms)</th>
+              <th>Reg No Extracted</th>
+              <th>EXP Extracted</th>
+              <th>Small-Print Pass?</th>
+            </tr>
+          </thead>
+          <tbody id="benchRows"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script>
+      const PACK_SCHEMA = {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          brandName: { type: "string" },
+          genericIngredients: { type: "array", items: { type: "string" } },
+          dosageStrength: { type: "string" },
+          nafdacRegNumber: { type: "string" },
+          batchNumber: { type: "string" },
+          manufacturingDate: { type: "string" },
+          expiryDate: { type: "string" },
+          manufacturerName: { type: "string" },
+          packagingAnomalies: { type: "array", items: { type: "string" } }
+        },
+        required: [
+          "brandName",
+          "genericIngredients",
+          "dosageStrength",
+          "nafdacRegNumber",
+          "expiryDate",
+          "manufacturerName"
+        ]
+      };
+
+      const benchState = [
+        { label: "1. Matte Carton Pack", ms: null, reg: "", exp: "", verdict: "pending" },
+        { label: "2. Glossy Foil Blister", ms: null, reg: "", exp: "", verdict: "pending" },
+        { label: "3. Tiny Stamped Reg No / EXP", ms: null, reg: "", exp: "", verdict: "pending" }
+      ];
+
+      let activeSession = null;
+      let loadedImage = null;
+      let cropRect = null; // { x, y, w, h } in natural image pixels
+      let isDragging = false;
+      let dragStart = null;
+      let lastRun = null;
+
+      const $ = (id) => document.getElementById(id);
+      const canvas = $("roiCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function renderDiagnostics() {
+        $("diagSecure").textContent = String(window.isSecureContext);
+        $("diagCores").textContent = String(navigator.hardwareConcurrency ?? "unknown");
+        $("diagApi").textContent = typeof window.LanguageModel;
+        $("diagUa").textContent = navigator.userAgent;
+      }
+
+      function setStatusPill(statusText) {
+        const el = $("diagStatus");
+        el.textContent = statusText;
+        el.className = "pill " + (
+          statusText === "available"
+            ? "pill-ok"
+            : statusText === "downloadable" || statusText === "downloading"
+              ? "pill-warn"
+              : "pill-bad"
+        );
+      }
+
+      async function checkAvailability() {
+        if (typeof window.LanguageModel === "undefined") {
+          setStatusPill("LanguageModel undefined");
+          return "unavailable";
+        }
+        try {
+          const avail = await LanguageModel.availability({
+            expectedInputs: [{ type: "image" }, { type: "text" }]
+          });
+          setStatusPill(avail);
+          return avail;
+        } catch (err) {
+          try {
+            const textOnly = await LanguageModel.availability();
+            setStatusPill("text-only: " + textOnly);
+            return textOnly;
+          } catch (innerErr) {
+            setStatusPill("error");
+            $("warmupLog").textContent = "Availability check failed: " + innerErr.message;
+            return "unavailable";
+          }
+        }
+      }
+
+      async function warmUpNano() {
+        if (typeof window.LanguageModel === "undefined") {
+          $("warmupLog").textContent = "Error: window.LanguageModel is not exposed. Check Chrome flags.";
+          return;
+        }
+        $("warmupBtn").disabled = true;
+        $("warmupLog").textContent = "Requesting LanguageModel.create() with image + text support…";
+        try {
+          activeSession = await LanguageModel.create({
+            expectedInputs: [{ type: "image" }, { type: "text" }],
+            expectedOutputs: [{ type: "text", languages: ["en"] }],
+            monitor(m) {
+              m.addEventListener("downloadprogress", (e) => {
+                const pct = Math.round((e.loaded ?? 0) * 100);
+                $("downloadBar").style.width = pct + "%";
+                $("warmupLog").textContent = `Downloading / preparing Nano model: ${pct}%`;
+              });
+            }
+          });
+          $("downloadBar").style.width = "100%";
+          $("warmupLog").textContent = "Gemini Nano multimodal session READY.";
+          await checkAvailability();
+          if (loadedImage) $("runScanBtn").disabled = false;
+        } catch (err) {
+          $("warmupLog").textContent = "Warm-up failed: " + (err?.message ?? String(err));
+        } finally {
+          $("warmupBtn").disabled = false;
+        }
+      }
+
+      function drawPreview() {
+        if (!loadedImage) {
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Load a medicine pack photo to inspect & crop", canvas.width / 2, canvas.height / 2);
+          return;
+        }
+        canvas.width = loadedImage.naturalWidth;
+        canvas.height = loadedImage.naturalHeight;
+        ctx.drawImage(loadedImage, 0, 0);
+
+        if (!$("useFullToggle").checked && cropRect && cropRect.w > 12 && cropRect.h > 12) {
+          ctx.save();
+          ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+          ctx.fillRect(0, 0, canvas.width, cropRect.y);
+          ctx.fillRect(0, cropRect.y + cropRect.h, canvas.width, canvas.height - (cropRect.y + cropRect.h));
+          ctx.fillRect(0, cropRect.y, cropRect.x, cropRect.h);
+          ctx.fillRect(cropRect.x + cropRect.w, cropRect.y, canvas.width - (cropRect.x + cropRect.w), cropRect.h);
+
+          ctx.strokeStyle = "#10b981";
+          ctx.lineWidth = Math.max(3, Math.round(canvas.width / 240));
+          ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+          ctx.restore();
+          $("cropMeta").textContent = `Active crop: ${Math.round(cropRect.w)} × ${Math.round(cropRect.h)} px (source ${loadedImage.naturalWidth} × ${loadedImage.naturalHeight})`;
+        } else {
+          $("cropMeta").textContent = `Using full frame: ${loadedImage.naturalWidth} × ${loadedImage.naturalHeight} px`;
+        }
+      }
+
+      function canvasCoordsFromEvent(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: Math.max(0, Math.min(canvas.width, (e.clientX - rect.left) * scaleX)),
+          y: Math.max(0, Math.min(canvas.height, (e.clientY - rect.top) * scaleY))
+        };
+      }
+
+      canvas.addEventListener("mousedown", (e) => {
+        if (!loadedImage || $("useFullToggle").checked) return;
+        isDragging = true;
+        dragStart = canvasCoordsFromEvent(e);
+        cropRect = { x: dragStart.x, y: dragStart.y, w: 0, h: 0 };
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging || !dragStart) return;
+        const pt = canvasCoordsFromEvent(e);
+        cropRect = {
+          x: Math.min(dragStart.x, pt.x),
+          y: Math.min(dragStart.y, pt.y),
+          w: Math.abs(pt.x - dragStart.x),
+          h: Math.abs(pt.y - dragStart.y)
+        };
+        drawPreview();
+      });
+
+      window.addEventListener("mouseup", () => {
+        isDragging = false;
+      });
+
+      function loadFile(file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          loadedImage = img;
+          cropRect = null;
+          drawPreview();
+          $("runScanBtn").disabled = false;
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+      }
+
+      function buildScanCanvas() {
+        const out = document.createElement("canvas");
+        const useCrop = !$("useFullToggle").checked && cropRect && cropRect.w > 12 && cropRect.h > 12;
+        const sx = useCrop ? Math.round(cropRect.x) : 0;
+        const sy = useCrop ? Math.round(cropRect.y) : 0;
+        const sw = useCrop ? Math.round(cropRect.w) : loadedImage.naturalWidth;
+        const sh = useCrop ? Math.round(cropRect.h) : loadedImage.naturalHeight;
+        out.width = sw;
+        out.height = sh;
+        out.getContext("2d").drawImage(loadedImage, sx, sy, sw, sh, 0, 0, sw, sh);
+        return out;
+      }
+
+      async function runBenchmark() {
+        if (!loadedImage) return;
+        if (!activeSession) {
+          await warmUpNano();
+          if (!activeSession) return;
+        }
+        $("runScanBtn").disabled = true;
+        $("latencyBadge").textContent = "Running on-device Nano CPU inference…";
+        $("outputJson").textContent = "Running…";
+
+        const scanCanvas = buildScanCanvas();
+        const t0 = performance.now();
+        try {
+          const promptText =
+            "Extract all medicine packaging fields visible in this image. Read NAFDAC Reg No or NDC carefully character-by-character. Use empty string if a field is unreadable.";
+          const rawText = await activeSession.prompt(
+            [
+              {
+                role: "user",
+                content: [
+                  { type: "text", value: promptText },
+                  { type: "image", value: scanCanvas }
+                ]
+              }
+            ],
+            { responseConstraint: PACK_SCHEMA }
+          );
+          const ms = Math.round(performance.now() - t0);
+          $("latencyBadge").textContent = `Last run: ${ms} ms (ON_DEVICE CPU)`;
+
+          let parsed = null;
+          try {
+            parsed = JSON.parse(rawText);
+            $("outputJson").textContent = JSON.stringify(parsed, null, 2);
+          } catch {
+            $("outputJson").textContent = rawText;
+          }
+
+          lastRun = {
+            ms,
+            reg: parsed?.nafdacRegNumber ?? "",
+            exp: parsed?.expiryDate ?? ""
+          };
+          $("logRunBtn").disabled = false;
+        } catch (err) {
+          const ms = Math.round(performance.now() - t0);
+          $("latencyBadge").textContent = `Failed after ${ms} ms`;
+          $("outputJson").textContent = "ERROR: " + (err?.message ?? String(err));
+        } finally {
+          $("runScanBtn").disabled = false;
+        }
+      }
+
+      function renderTable() {
+        const tbody = $("benchRows");
+        tbody.innerHTML = benchState
+          .map(
+            (r, idx) => `
+          <tr>
+            <td><strong>${r.label}</strong></td>
+            <td class="mono">${r.ms !== null ? r.ms + " ms" : "—"}</td>
+            <td><input type="text" data-idx="${idx}" data-field="reg" value="${r.reg.replace(/"/g, "&quot;")}" placeholder="e.g. 04-9927" /></td>
+            <td><input type="text" data-idx="${idx}" data-field="exp" value="${r.exp.replace(/"/g, "&quot;")}" placeholder="e.g. 10/2028" /></td>
+            <td>
+              <select data-idx="${idx}" data-field="verdict">
+                <option value="pending" ${r.verdict === "pending" ? "selected" : ""}>Pending</option>
+                <option value="pass" ${r.verdict === "pass" ? "selected" : ""}>Pass (readable)</option>
+                <option value="pivot" ${r.verdict === "pivot" ? "selected" : ""}>Needs pivot</option>
+              </select>
+            </td>
+          </tr>`
+          )
+          .join("");
+
+        tbody.querySelectorAll("input, select").forEach((el) => {
+          el.addEventListener("change", (ev) => {
+            const idx = Number(ev.target.dataset.idx);
+            const field = ev.target.dataset.field;
+            benchState[idx][field] = ev.target.value;
+          });
+        });
+      }
+
+      $("copyFlagBtn").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("flagText").textContent.trim());
+        $("copyFlagBtn").textContent = "Copied!";
+        setTimeout(() => ($("copyFlagBtn").textContent = "Copy Flag"), 1400);
+      });
+      $("recheckBtn").addEventListener("click", checkAvailability);
+      $("warmupBtn").addEventListener("click", warmUpNano);
+      $("resetCropBtn").addEventListener("click", () => {
+        cropRect = null;
+        drawPreview();
+      });
+      $("useFullToggle").addEventListener("change", drawPreview);
+      $("fileInput").addEventListener("change", (e) => loadFile(e.target.files?.[0]));
+      $("dropzone").addEventListener("dragover", (e) => {
+        e.preventDefault();
+        $("dropzone").classList.add("drag");
+      });
+      $("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("drag"));
+      $("dropzone").addEventListener("drop", (e) => {
+        e.preventDefault();
+        $("dropzone").classList.remove("drag");
+        loadFile(e.dataTransfer?.files?.[0]);
+      });
+      $("runScanBtn").addEventListener("click", runBenchmark);
+      $("logRunBtn").addEventListener("click", () => {
+        if (!lastRun) return;
+        const idx = Number($("activeRowSelect").value);
+        benchState[idx].ms = lastRun.ms;
+        benchState[idx].reg = lastRun.reg;
+        benchState[idx].exp = lastRun.exp;
+        renderTable();
+      });
+      $("copySummaryBtn").addEventListener("click", async () => {
+        const md = [
+          "| Photo | CPU Latency (ms) | Reg No | EXP | Verdict |",
+          "|---|---|---|---|---|",
+          ...benchState.map(
+            (r) => `| ${r.label} | ${r.ms ?? "—"} | ${r.reg || "—"} | ${r.exp || "—"} | ${r.verdict} |`
+          )
+        ].join("\n");
+        await navigator.clipboard.writeText(md);
+        $("copySummaryBtn").textContent = "Copied Markdown!";
+        setTimeout(() => ($("copySummaryBtn").textContent = "Copy Section 10 Markdown"), 1500);
+      });
+
+      renderDiagnostics();
+      drawPreview();
+      renderTable();
+      checkAvailability();
+    </script>
+  </body>
+</html>
