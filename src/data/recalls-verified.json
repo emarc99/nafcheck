@@ -1,0 +1,295 @@
+{
+  "fetchedAt": "2026-11-20T03:11:02.019Z",
+  "count": 25,
+  "referencePortals": [
+    {
+      "name": "NAFDAC Safety Alerts & Recalls",
+      "url": "https://nafdac.gov.ng/category/recalls-and-alerts/"
+    },
+    {
+      "name": "WHO Medical Product Alerts (Substandard & Falsified)",
+      "url": "https://www.who.int/teams/regulation-prequalification/incidents-and-SF/full-list-of-who-medical-product-alerts"
+    },
+    {
+      "name": "US FDA OpenFDA Drug Enforcement Reports",
+      "url": "https://api.fda.gov/drug/enforcement.json?search=status:Ongoing"
+    }
+  ],
+  "recalls": [
+    {
+      "recallNumber": "D-0145-2027",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Victory Medical Center Pharmacy",
+      "productDescription": "THYMOSIN ALPHA-1 (MDV) 3MG/ML **5ML**, VMC, Victory Medical Center Pharmacy, Austin, Texas",
+      "reasonForRecall": "Lack of Processing Controls",
+      "reportDate": "20261111",
+      "codeInfo": "Lot, expiry:  Lot  2033588 , exp 11/3/2026;  Lot  2044847 , exp 11/13/2026",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0145-2027\""
+    },
+    {
+      "recallNumber": "D-0080-2021",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Albek De Mexico S.A. De C.V.",
+      "productDescription": "Assured Instant Hand Sanitizer Aloe & Moisturizers (Ethyl Alcohol 70% v/v) 8 fl oz / 237 mL bottle, Distributed By: Greenbrier International, Inc. 500 Volvo Parkway, Chesapeake, VA 23320. Made in Mexico.UPC 639277928610",
+      "reasonForRecall": "CGMP Deviations: Next Advanced Antibacterial Hand Sanitizer was found to be below the label claim for ethanol content and contained methanol. Other products were recalled because they were manufactured in the same facility as the product found to contain methanol.",
+      "reportDate": "20201125",
+      "codeInfo": "1931102AL",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0080-2021\""
+    },
+    {
+      "recallNumber": "D-0115-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "ProRx LLC",
+      "productDescription": "Semaglutide Injection, 10 mg/4 mL (2.5 mg/mL), 4mL Multidose Vial, For Subcutaneous Use, Rx Only, Mfd by: ProRx, 619 Jeffers Cir, Exton, PA 19341.  NDC:  84139-225-04",
+      "reasonForRecall": "Lack of Assurance of Sterility",
+      "reportDate": "20251105",
+      "codeInfo": "Lot, Best Use Date (BUD):  Lot PRORX050925-1, BUD November 4, 2025;  Lot ProRx051425-5, BUD November 10, 2025; Lot ProRx051425-6, BUD November 10, 2025",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0115-2026\""
+    },
+    {
+      "recallNumber": "D-0572-2024",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Little Moon Essentials LLC",
+      "productDescription": "Little Moon Essentials, Crampy Belly Rub (Camphor 1.1%), Packaged as a) 4 FL OZ (118ML) glass jar, UPC Code 6 73673 88260 2, NDC 70722-260-04; b) 2 FL OZ (59ML) glass jar, UPC Code 6 73673 88204 6, NDC 70722-260-02, Little Moon Essentials LLC Dania Beach, Fl 33004",
+      "reasonForRecall": "CGMP deviations",
+      "reportDate": "20240710",
+      "codeInfo": "lot code No Expiration Date on product:  a) 224010,  b) 321260, 322260, 320280, 328080, 325021, 321121, 423010, 427110, 429120, 420220, 422140",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0572-2024\""
+    },
+    {
+      "recallNumber": "D-0508-2023",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Direct Rx",
+      "productDescription": "Alprazolam C-IV, 1 mg, packaged in a) 30 Tabs per bottle, NDC 72189-213-30; b) 60 Tabs per bottle, NDC 72189-213-60; Rx only, Packaged and Distributed By: Direct Rx Dawsonville, GA 30534.",
+      "reasonForRecall": "CGMP Deviations: Repackaging firm recalling due to potential product cross contamination concerns at the manufacturer.",
+      "reportDate": "20230412",
+      "codeInfo": "Lots: a) 03FE2318, Exp. 8/31/24; b) 27FE2315, 28FE2313, 02MA2306, 21SE2201, 16NO2216, 17NO2216, 24FA2314, Exp. 8/31/24; 17FE2203, 12AP2204, 17MA2205, Exp. 3/31/23; 21JU2206, 22JU2220, 12JY2206, Exp. 5/31/23; 10AU2209, Exp. 6/30/23; 14DE2215, Exp. 9/30/24; 05JA2304, 27JA2301, Exp. 11/30/24.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0508-2023\""
+    },
+    {
+      "recallNumber": "D-0037-2023",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Pharmacy Plus, Inc. dba Vital Care Compounder",
+      "productDescription": "MEDROXYPROGESTERONE ACETATE 300 MG/ML Suspension, 10 mL vial, Rx only, Vital Care Compounder, 115 S. 40th Ave., Hattiesburg, MS  39402",
+      "reasonForRecall": "Lack of Assurance of Sterility: FDA inspection found the recalled products were produced in a manner than cannot guarantee the sterility of the products purported to be sterile.",
+      "reportDate": "20221109",
+      "codeInfo": "Lot: 55786, BUD: 12/31/2022",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0037-2023\""
+    },
+    {
+      "recallNumber": "D-0321-2024",
+      "status": "Ongoing",
+      "classification": "Class III",
+      "recallingFirm": "Teva Pharmaceuticals USA, Inc",
+      "productDescription": "Nortrel (norethindrone and ethinyl estradiol tablets USP) 0.5/35, packaged in cartons, each carton contains 3 blister cards, each card contains 28 tablets, Rx only, TEVA PHARMACEUTICALS USA, INC., North Wales, PA 19454, NDC 0555-9008-67",
+      "reasonForRecall": "Discoloration: discolored tablets (shades of blue) mixed in with the white inert remainder tablets.",
+      "reportDate": "20240221",
+      "codeInfo": "Lot #: 100042978, Exp 7/31/2024",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0321-2024\""
+    },
+    {
+      "recallNumber": "D-0356-2025",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Somerset Therapeutics Private Limited",
+      "productDescription": "Haloperidol Decanoate Injection 50mg/mL, 1mL Single-Dose Vial, Rx Only, Manufactured by: Somerset Therapeutics Limited, Kamataka India, Manufactured for: BluePoint Laboratories NDC 68001-580-41",
+      "reasonForRecall": "Lack of Assurance of Sterility: Media fill with bacterial contamination",
+      "reportDate": "20250416",
+      "codeInfo": "A240467B, exp. date 07/2026",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0356-2025\""
+    },
+    {
+      "recallNumber": "D-1455-2019",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Teva Pharmaceuticals USA",
+      "productDescription": "LOSARTAN POTASSIUM 50 mg TABLET BULK  90 count bottles and 1000 count bottles, NDC 00591-3746-00",
+      "reasonForRecall": "CGMP Deviations: impurity for N-Nitroso-N-methyl-4-aminobutyric acid (NMBA) detected in the active pharmaceutical ingredient (API) used to manufacture finished products.",
+      "reportDate": "20190717",
+      "codeInfo": "Arrow Malta (Teva) Bulk Product Lot #  1169752A, exp. date 01/2020, 1000 tablets/bottle  1169753A, exp. date 01/2020, 90 tablets/bottle    Golden State Medical Finished Product Lot #  GS017387, exp. date 01/2020  GS017651, exp. date 01/2020  GS017479, exp. date 01/2020",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-1455-2019\""
+    },
+    {
+      "recallNumber": "D-0081-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "GenoGenix  LLC",
+      "productDescription": "Reconstitution XO Solution for Injection, all strengths and presentations, GenoGenix, LLC, 2840 NW 2nd Ave Ste 204 Boca Raton, FL 33431-6692. Also labeled as manufactured for CELIA Health a) 5% Exosomes, 10 mL vial and b) 10% Exosomes, 5 mL vial, Extension Health a) 20% Exosomes, 10 mL vial, b) 10% Exosomes, 10 mL vial and Medical Health Institute (MHI), a) 10 % Exosomes, 2mL vial, 5mL vial, 10mL vial, b) 5% Exosomes, 2mL vial, 5mL vial, 10mL vial.",
+      "reasonForRecall": "Lack of Assurance of Sterility",
+      "reportDate": "20251015",
+      "codeInfo": "All lots within expiry.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0081-2026\""
+    },
+    {
+      "recallNumber": "D-1461-2022",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Family Dollar Stores, Llc.",
+      "productDescription": "QP COUGH COLD TABLET 16 CT distributed to specific Family Dollar Stores 04/30/2022 through 06/10/2022.",
+      "reasonForRecall": "CGMP Deviations: product held outside appropriate storage temperature conditions.",
+      "reportDate": "20220831",
+      "codeInfo": "SKU: 916922",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-1461-2022\""
+    },
+    {
+      "recallNumber": "D-0301-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Unichem Pharmaceuticals USA Inc.",
+      "productDescription": "Bisoprolol Fumarate and Hydrochlorothiazide tablets, USP, 2.5 mg/6.25 mg, 100-count bottle, Rx Only, Manufactured by: UNICHEM LABORATORIS LTD., Pilerne Ind. Estate, Pilerne, Bardez, Goa 403 511, India, Manufactured for: UNICHEM PHARMACEUTICALS (USA), INC., East Brunswick, NJ 08816, NDC 29300-187-01",
+      "reasonForRecall": "cGMP Deviations: recall due to not meeting the N-Nitroso Bisoprolol impurity specification limits.",
+      "reportDate": "20260211",
+      "codeInfo": "Lot # GBHL24005A, Exp Date: 09/2026",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0301-2026\""
+    },
+    {
+      "recallNumber": "D-0163-2023",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Fisher Scientific Co., LLC",
+      "productDescription": "Hand Sanitizer, HSANI500ML, (Isopropyl Alcohol), 75% v/v, packaged in a) 500 mL bottle and b) 6 x 500 mL bottles per case, Thermo Fisher Scientific: Janssen Pharmaceuticalaan 3a, 2440 Geel - Belgium, 1 Reagent Lane, Fair Lawn, NJ 07410.",
+      "reasonForRecall": "CGMP Deviations: Voluntary recall of all hand sanitizer distributed after March 31, 2022, due to FDA issued guidance to cease placing hand sanitizer product, produced under temporary approval, into the market after March 31, 2022.",
+      "reportDate": "20230125",
+      "codeInfo": "Lot Numbers: 202160, 202162, 202324, 202368, 202369, 202593, 202594, 202835, 202862, 202863, 202865, 202836, 202864, 203061, 203098, 203099, 203100, 203101, 203102, 203236, 203237, 203239, 203337,  203338, 203335, 203336",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0163-2023\""
+    },
+    {
+      "recallNumber": "D-0689-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Chiesi USA, Inc.",
+      "productDescription": "CLEVIPREX (clevidipine injectable emulsion) 50 mg/100 mL (0.5 mg/mL), 10 Single Use Vials, Rx Only, Manufactured for: Chiesi USA, Inc., Cary, NC 27518, by Fresenius Kabi, Graz, Austria, NDC 10122-611-10.",
+      "reasonForRecall": "Lack of Assurance of Sterility",
+      "reportDate": "20260722",
+      "codeInfo": "Lot #: 1239521, 1237454, Exp. Date 10/2027",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0689-2026\""
+    },
+    {
+      "recallNumber": "D-0697-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Blaine Labs Inc",
+      "productDescription": "TERPENICOL Antifungal Solution, (Undecylenic (10-Undecenoic) acid 25%), 1.0 Fl Oz (29.6 mL), Manufactured By: Blaine Labs, Inc., 11037 Lockport Place, Santa Fe Springs, CA 90670. NDC 63347-600-01",
+      "reasonForRecall": "CGMP Deviations; the firm discontinued required stability testing for products on the market still within expiry",
+      "reportDate": "20260708",
+      "codeInfo": "Lots BL3411R, Exp Date 06/08/2027, BL3468, Exp Date 03/07/2027, & BL3535, Exp Date 09/25/2027.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0697-2026\""
+    },
+    {
+      "recallNumber": "D-0348-2025",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Glenmark Pharmaceuticals Inc., USA",
+      "productDescription": "Cetirizine Hydrochloride Tablets, USP, 10mg, 365-count packs, Rx Only, Manufactured for: Glenmark Therapeutics Inc., Distributed by: Amazon. NDC# 72657-129-35",
+      "reasonForRecall": "CGMP Deviations",
+      "reportDate": "20250416",
+      "codeInfo": "Lot #  17231980, ep.. date Aug-25 Amazon 17232044, ep.. date Aug-25 Walmart  17241436, ep.. date Jul-26 Amazon 17241437, ep.. date Jul-26 Amazon 17241455, ep.. date Jul-26 Amazon 17241456, ep.. date Aug-26 Amazon 17241457, ep.. date Aug-26 Amazon 17241892, ep.. date Oct-26 Amazon 17241893, ep.. date Oct-26 Amazon",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0348-2025\""
+    },
+    {
+      "recallNumber": "D-0643-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "CareFusion 213, LLC",
+      "productDescription": "BD ChloraPrep Hi-Lite Orange, (2% w/v chlorhexidine gluconate (CHG) and 70% v/v isopropyl alcohol (IPA)), packaged as a) 100 x 10.5 mL applicators/case, NDC 54365-400-35, Catalog Number: 930715NS; b) 100 x 10.5 mL applicators/case, Catalog Number bulk 930715NSB, NDC 54365-400-35; STERILE SOLUTION, CAREFUSION 213, LLC, EL PASO, TX 79912, subsidiary of Beckton, Dickson and Co.",
+      "reasonForRecall": "Lack of assurance of sterility: Unsterilized ChloraPrep & PurPrep Applicators, intended for further processing and sterilization were instead distributed to customers outside of the intended distribution channel",
+      "reportDate": "20260708",
+      "codeInfo": "Lot: a) 3362296, expires: 12/31/2026, 4066870, expires: 02/28/2027, 4104107, expires: 03/31/2027, 4276125, expires: 09/30/2027; b) 4080695, expires: 03/31/2027, 4233300 expires: 08/31/2027.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0643-2026\""
+    },
+    {
+      "recallNumber": "D-0818-2023",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Akorn, Inc.",
+      "productDescription": "Levofloxacin Injection 500mg/20 mL (25 mg/mL), For Intravenous Infusion, packaged in a) 20mL vials and b) 30 mL vials, Rx Only, Manufactured by: Akorn, Inc., Lake Forest, IL 60045.  ALL NDCs",
+      "reasonForRecall": "CGMP Deviations: Firm went out of business and could no longer continue stability studies.",
+      "reportDate": "20230607",
+      "codeInfo": "All Lots",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0818-2023\""
+    },
+    {
+      "recallNumber": "D-0794-2023",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Akorn, Inc.",
+      "productDescription": "Clobetasol Propionate Cream, USP, 0.05%, packaged in a) 15g tubes, b) 30g tubes, and c) 60g tubes, Rx Only, Distributed by: Akorn Operating Company, LLC., Gurnee, IL 60031.  ALL NDCs",
+      "reasonForRecall": "CGMP Deviations: Firm went out of business and could no longer continue stability studies.",
+      "reportDate": "20230607",
+      "codeInfo": "All Lots",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0794-2023\""
+    },
+    {
+      "recallNumber": "D-0040-2023",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Pharmacy Plus, Inc. dba Vital Care Compounder",
+      "productDescription": "MOXIFLOXACIN PRESERVATIVE FREE SYR, 0.15 mg/0.1 mL, Sterile Solution, 1 mL syringes, Rx only, Vital Care Compounder, 115 S. 40th Ave., Hattiesburg, MS  39402",
+      "reasonForRecall": "Lack of Assurance of Sterility: FDA inspection found the recalled products were produced in a manner than cannot guarantee the sterility of the products purported to be sterile.",
+      "reportDate": "20221109",
+      "codeInfo": "Lot: 66470, BUD: 11/10/2022",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0040-2023\""
+    },
+    {
+      "recallNumber": "D-0860-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Sterling Pharmaceutical Services LLC",
+      "productDescription": "TRP The Relief Products* Gentle Eyes Lubricant Eye Drops, Carboxymethylcellulose sodium 0.5%, Sterile Eye Drops, 0.5 FL OZ (15 mL) bottles, Manufactured exclusively for TRP Company, Inc. 1575 Delucci Ln, Reno, NV 89502, NDC 17312-430-15.",
+      "reasonForRecall": "Lack of Assurance of Sterility",
+      "reportDate": "20260930",
+      "codeInfo": "Lot # 3279, Exp 6/30/2027; Lot # 3292, Exp 5/31/2027.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0860-2026\""
+    },
+    {
+      "recallNumber": "D-0353-2026",
+      "status": "Ongoing",
+      "classification": "Class I",
+      "recallingFirm": "McKesson",
+      "productDescription": "UDENYCA, pegfilgrastim-cbqv injection, 6 mg/0.6mL Single Dose Prefilled Syringe, Rx only,  Manufactured by Accord BioPharma, Inc., 8041 Arco Corporate Drive, Suite 200, Raleigh, NC 27617, NDC 69448-025-63",
+      "reasonForRecall": "Temperature Abuse. 116 cartons with specific serial numbers of Lot 2199821, were stored incorrectly in a controlled room temperature environment instead of the required refrigerated environment.",
+      "reportDate": "20260218",
+      "codeInfo": "Subset of Lot 2199821, Expires: 05/31/2027 Specific Serial Numbers being Recalled: 160R694TT06X; 1C74A686RPPG; 1W6A2M777N3V; 20825394KR8P; 242E2RK3EA92; 2DG49VH89EPG; 2WEA2ADK1P4H; 3KR2TVAG3VDH; 42M0V0G9PM84; 46E9XKDPTH1R; 4AM12WEAE48H; 4FGHR096DMNV; 4MWGWM991XNA; 4NEW8XD9DNM2; 4Y2PYDFN9YA1; 61EPX42R4K2A; 63FN9VW5CAV7; 69TG160DW2CV; 69XFP3TMTP7X; 6AWVDCNHTV61; 6CEFY72W5GPA; 6FHF1A59X0X4; 6GA64FNDVGXY; 6NW5FACPPWDW; 75V19CF2A0PA; 7HK7155YNAK3; 7R51VVA1WX9T; 7XCKXMH2EERC; 85D8MFVM66D4; 8F3Y5NFFHC64; 8RDWKPM53N5R; 8W1PVXC5NAFW; 9338DPED7P3R; 9A4CXFTGCPYN; 9FKN5NRDX99A; 9G79AR0RGAY4; 9K28G80GGYXN; 9NN7NXE40M13; A48PXEPE77YE; A8M168K58G64; AMR0RNWHTWMW; AR145NW8WTVX; AY19W6DEGRX4; C276HMDGRE49; CAY0ARAEGMCF; CKT370X2G4NP; D0DFAXCN6G5W; D54TXR8AD9Y8; DAK3XP1P3DMP; DH44AGKTX27F; E69E9K6C29VD; EK1D8P703RCH; EX947FYVW7Y6; F2K148YVNRDD; F4EVX8573F1V; FEXA7MENKWF1; FNDNMPAFH89D; G2W3WTMP5HK9; G5MN0F418FFY; G6XECANG6P01; G7FNVGWW3D72; GAHFFNX336GA; GKNTDP4AV6AA; GVPN5C4D23H6; GVPPYARK1FCD; GVXDAAA87GA1; GX7AP73W4HMH; HDTFT2W59K52; HDVG3W6VW59Y; HP703MKWGGM7; K8CGDV1301TP; KN6Y35T0A198; KVGC92YVC6XF; KYCP1Y7CK4R4; MEY2VW5MC0N9; MGH40F2679X3; N11XGETGDAVM; N9DGTY65NFGN; NH9VM1K2ECGP; NNCFT59RD1KF; NVFCXRWHX93N; P3XY0RNV0VPY; P609NH6W670V; P9Y7926YN82A; PA88CCXMWCMG; PKADTN18YR1X; PM0YHNNK6P4T; R11TYM5VE9CK; R45AXAEK4TTN; R6C3533P943P; RMW35MXX4R4K; RX75F9DA58W4; RXRCRP9272DG; RXTH041DMT5D; T2FW4C24F364; T442NHDFD7H8; TC3443DCR4F8; TK8TRR8NT92A; TT8K21TGYFWY; V255NE533X59; V6MYKEA7HN7P; V764DEYM4RYP; VCPTYV1EF0R1; VECGDTDV1Y3A; VEE09A07R9X5; VEER64AW2C51; VRN2TE3HPK5N; WF14WA03FNT2; WTP5TKRGNFGW; WWPMXV50FRM4; X1DKP0T2AE1W; X59C5AV3VDTG; XKG3T7811TD2; Y0CYY950EYK8; YCRW0EPK620Y; YNYA64T18DPW.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0353-2026\""
+    },
+    {
+      "recallNumber": "D-0558-2026",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Guardian Drug Co. Inc.",
+      "productDescription": "HALEON CALCIUM CARBONATE TUMS ANTACID, Assorted Fruit Tablets, 1000 mg, 160-count bottle, Haleon, Warren, NJ 07059, UPC 3 07660 74610 2.",
+      "reasonForRecall": "Presence of foreign substance: small metallic particles in chewable tablets.",
+      "reportDate": "20260610",
+      "codeInfo": "Lot #: 1096075, 1096076, 1096077, 1096078, Exp 1/31/2029.",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0558-2026\""
+    },
+    {
+      "recallNumber": "D-0646-2025",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Fagron Compounding Services",
+      "productDescription": "bevacizumab (Avastin) Injection, 1.25mg/0.05mL (0.12 mL Fill), Sterile Single-Dose Syringe, Fagron Sterile Services, 8710 E 34th St N. Wichita, KS 67226",
+      "reasonForRecall": "Lack of Assurance of Sterility",
+      "reportDate": "20250924",
+      "codeInfo": "Lot #: C274-000044756, C274-000044757, Exp 8-30-2025; C274-000044832, C274-000044833, Exp 9-4-2025; C274-000044882, C274-000044883, Exp 9-6-2025, C274-000044972, Exp 9-8-2025; C274-000045004, C274-000045005, Exp 9-18-2025 C274-000045108, exp. date 9-13-2025 C274-000045109, exp. date 9-13-2025 C274-000045136, exp. date 9-14-2025 C274-000045137, exp. date 9-14-2025 C274-000045289, exp. date 9-20-2025 C274-000045290, exp. date 9-20-2025 C274-000045350, exp. date 9-22-2025 C274-000045351, exp. date 9-22-2025 C274-000045387, exp. date 9-25-2025 C274-000045388, exp. date 9-25-2025 C274-000045516, exp. date 9-27-2025 C274-000045517, exp. date 9-27-2025 C274-000045586, exp. date 10-2-2025 C274-000045587, exp. date 10-2-2025 C274-000045676, exp. date 10-4-2025 C274-000045677, exp. date 10-4-2025 C274-000045707, exp. date 10-5-2025 C274-000045708, exp. date 10-5-2025 C274-000045754, exp. date 10-9-2025 C274-000045755, exp. date 10-9-2025 C274-000045840, exp. date 10-11-2025 C274-000045841, exp. date 10-11-2025 C274-000046048, exp. date 10-24-2025 C274-000046049, exp. date 10-24-2025 C274-000046095, exp. date 10-25-2025 C274-000046096, exp. date 10-25-2025 C274-000046122, exp. date 10-26-2025 C274-000046123, exp. date 10-26-2025 C274-000046164, exp. date 10-30-2025 C274-000046165, exp. date 10-30-2025 C274-000046191, exp. date 10-31-2025 C274-000046192, exp. date 10-31-2025 C274-000046240, exp. date 11-1-2025 C274-000046241, exp. date 11-1-2025 C274-000046315, exp. date 11-6-2025 C274-000046316, exp. date 11-6-2025 C274-000046345, exp. date 11-7-2025 C274-000046346, exp. date 11-7-2025 C274-000046515, exp. date 11-14-2025 C274-000046516, exp. date 11-14-2025 C274-000046603, exp. date 11-16-2025 C274-000046657, exp. date 11-20-2025 C274-000047136, exp. date 12-12-2025",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0646-2025\""
+    },
+    {
+      "recallNumber": "D-0318-2017",
+      "status": "Ongoing",
+      "classification": "Class II",
+      "recallingFirm": "Tri-Coast Pharmacy",
+      "productDescription": "TriMix, Alprostadil/Phentolamine/Papaverine 40mcg/2mg/60mg/mL, (1 ML).  Compounded by Tri-Coast Pharmacy",
+      "reasonForRecall": "Lack of Assurance of Sterility",
+      "reportDate": "20170111",
+      "codeInfo": "Recall includes all sterile products compounded between 05/17/2016 and 11/17/2016.    Known lot codes (Exp Date): 07282016G (09/08/2016), 07082016E (08/22/2016), 07142016D (08/22/2016).",
+      "sourceUrl": "https://api.fda.gov/drug/enforcement.json?search=recall_number:\"D-0318-2017\""
+    }
+  ]
+}

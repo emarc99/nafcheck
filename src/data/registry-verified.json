@@ -1,0 +1,3486 @@
+{
+  "fetchedAt": "2026-11-20T03:11:02.019Z",
+  "counts": {
+    "total": 225,
+    "nafdacGreenbook": 179,
+    "openfdaNdc": 46
+  },
+  "sources": [
+    {
+      "name": "NAFDAC Greenbook (Official Registered Drug Products Database)",
+      "url": "https://greenbook.nafdac.gov.ng/"
+    },
+    {
+      "name": "US FDA OpenFDA National Drug Code Directory (NDC)",
+      "url": "https://open.fda.gov/apis/drug/ndc/"
+    }
+  ],
+  "records": [
+    {
+      "id": "nafdac-8113",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-1680",
+      "brandName": "Coartem 20/120 Dispersible Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Dispersible tablet",
+      "manufacturer": "Novartis Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8113"
+    },
+    {
+      "id": "nafdac-8114",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-3275",
+      "brandName": "Coartem 20/120 Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Novartis Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8114"
+    },
+    {
+      "id": "nafdac-8115",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-0262",
+      "brandName": "Coartem 80/480 Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Novartis Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8115"
+    },
+    {
+      "id": "nafdac-2859",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4238",
+      "brandName": "Lonart Dispersible Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Dispersible tablet",
+      "manufacturer": "Greenlife Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-01",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2859"
+    },
+    {
+      "id": "nafdac-5983",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-8969",
+      "brandName": "Lonart Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Greenlife Pharmaceutical Limited",
+      "status": "Active",
+      "approvalDate": "2023-04-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5983"
+    },
+    {
+      "id": "nafdac-8750",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-9927",
+      "brandName": "Lonart-DS Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Greenlife Pharmaceutical Limited",
+      "status": "Active",
+      "approvalDate": "2024-09-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8750"
+    },
+    {
+      "id": "nafdac-10745",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-8970",
+      "brandName": "Lonart 20/120 Powder For Oral Suspension",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Powder for oral Suspension",
+      "manufacturer": "Greenlife Pharmaceutical Limited",
+      "status": "Active",
+      "approvalDate": "2025-03-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/10745"
+    },
+    {
+      "id": "nafdac-11544",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4238",
+      "brandName": "Lonart Dispersible Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Dispersible tablet",
+      "manufacturer": "Greenlife Herbal Network Limited",
+      "status": "Active",
+      "approvalDate": "2025-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/11544"
+    },
+    {
+      "id": "nafdac-91",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4561",
+      "brandName": "Flu-Cof Tablets",
+      "genericIngredients": [
+        "Paracetamol",
+        "Pseudoephedrine Hydrochloride",
+        "Chlorphenamine Maleate",
+        "Dextromethorphan"
+      ],
+      "strength": "325 mg; 30 mg; 2 mg; 15 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Vixa Pharmaceutical Company Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/91"
+    },
+    {
+      "id": "nafdac-105",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6718",
+      "brandName": "Ibucap Cold & Flu Syrup",
+      "genericIngredients": [
+        "Paracetamol",
+        "Phenylephrine",
+        "Chlorphenamine"
+      ],
+      "strength": "125 mg/5 mL; 2.5 mg/5 mL; 1 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Shalina Healthcare Nigeria Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/105"
+    },
+    {
+      "id": "nafdac-106",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6720",
+      "brandName": "Ibucap Cold & Flu Tablet (duplicate)",
+      "genericIngredients": [
+        "Paracetamol",
+        "Caffeine",
+        "Phenylephrine",
+        "Chlorphenamine"
+      ],
+      "strength": "500 mg; 30 mg; 5 mg; 2 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Shalina Healthcare Nigeria Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/106"
+    },
+    {
+      "id": "nafdac-114",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100263",
+      "brandName": "Krisdrex Tablet",
+      "genericIngredients": [
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "500 mg; 30 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/114"
+    },
+    {
+      "id": "nafdac-117",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-5859",
+      "brandName": "krusher Tablets",
+      "genericIngredients": [
+        "Diclofenac Sodium",
+        "Paracetamol",
+        "Chlorzoxazone"
+      ],
+      "strength": "50 mg; 325 mg; 250 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Hugo Drugs Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/117"
+    },
+    {
+      "id": "nafdac-129",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-5171",
+      "brandName": "Lofnac Plus Tablets",
+      "genericIngredients": [
+        "Diclofenac Sodium",
+        "Paracetamol"
+      ],
+      "strength": "50 mg; 500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Greenlife Pharmaceutical Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/129"
+    },
+    {
+      "id": "nafdac-133",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0262",
+      "brandName": "MeCure's Diclopar",
+      "genericIngredients": [
+        "Diclofenac Sodium",
+        "Paracetamol"
+      ],
+      "strength": "50 mg; 500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Me Cure Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/133"
+    },
+    {
+      "id": "nafdac-166",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100261",
+      "brandName": "Pancemol Extra Caplet",
+      "genericIngredients": [
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "500 mg; 30 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Neimeth International Pharmaceuticals PLC",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/166"
+    },
+    {
+      "id": "nafdac-167",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100262",
+      "brandName": "Parakris Extra",
+      "genericIngredients": [
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "500 mg; 30 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/167"
+    },
+    {
+      "id": "nafdac-178",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100248",
+      "brandName": "Rabecom",
+      "genericIngredients": [
+        "Ibuprofen",
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "200 mg; 325 mg; 30 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Nemel Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/178"
+    },
+    {
+      "id": "nafdac-222",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0298",
+      "brandName": "Yef Real Extra Caplets",
+      "genericIngredients": [
+        "Diclofenac Sodium",
+        "Paracetamol"
+      ],
+      "strength": "50 mg; 325 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Zunamediks Pharm Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/222"
+    },
+    {
+      "id": "nafdac-223",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-5363",
+      "brandName": "Zapar Extra Tablets",
+      "genericIngredients": [
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "500 mg; 30 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Me Cure Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/223"
+    },
+    {
+      "id": "nafdac-227",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4886",
+      "brandName": "Zonagin Tablets",
+      "genericIngredients": [
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "500 mg; 30 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Maydon Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/227"
+    },
+    {
+      "id": "nafdac-242",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1594",
+      "brandName": "Paratex Syrup",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "strength": "125 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Phamatex Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/242"
+    },
+    {
+      "id": "nafdac-284",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100344",
+      "brandName": "Co-Arthemed Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine",
+        "Paracetamol"
+      ],
+      "strength": "80 mg; 480 mg; 500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/284"
+    },
+    {
+      "id": "nafdac-84",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100345",
+      "brandName": "Emzor Aciclovir 400 Tablets",
+      "genericIngredients": [
+        "Aciclovir"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/84"
+    },
+    {
+      "id": "nafdac-85",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100346",
+      "brandName": "Emzor Aciclovir 800 Tablets",
+      "genericIngredients": [
+        "Aciclovir"
+      ],
+      "strength": "800 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/85"
+    },
+    {
+      "id": "nafdac-314",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0105",
+      "brandName": "Emprofen Suspension (smpc null)",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "100 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/314"
+    },
+    {
+      "id": "nafdac-316",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-0593",
+      "brandName": "Emxidine Gel",
+      "genericIngredients": [
+        "Chlorhexidine Digluconate"
+      ],
+      "strength": "7.1%",
+      "dosageForm": "Gel",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/316"
+    },
+    {
+      "id": "nafdac-317",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-8986",
+      "brandName": "Emzoclav",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)",
+        "Clavulanic Acid (Potassium Clavulanate)"
+      ],
+      "strength": "200 mg/5 mL; 28.5 mg/5 mL",
+      "dosageForm": "Powder for suspension",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/317"
+    },
+    {
+      "id": "nafdac-433",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-6487",
+      "brandName": "Penzor Injection",
+      "genericIngredients": [
+        "Pentazocine (Pentazocine Lactate)"
+      ],
+      "strength": "30 mg/mL",
+      "dosageForm": "Solution for injection",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/433"
+    },
+    {
+      "id": "nafdac-469",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100149",
+      "brandName": "Zortafen Gel",
+      "genericIngredients": [
+        "Diclofenac Sodium (Diclofenac Diethylamine)",
+        "Methyl salicylate",
+        "Menthol",
+        "Linseed oil"
+      ],
+      "strength": "1%; 10%; 5%; 3%",
+      "dosageForm": "Gel",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/469"
+    },
+    {
+      "id": "nafdac-524",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7953",
+      "brandName": "Emgyl 400 Tablet",
+      "genericIngredients": [
+        "Metronidazole"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/524"
+    },
+    {
+      "id": "nafdac-525",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100135",
+      "brandName": "Emzotan 100 Tablet",
+      "genericIngredients": [
+        "Losartan Potassium"
+      ],
+      "strength": "100 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2026-07-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/525"
+    },
+    {
+      "id": "nafdac-635",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-1452",
+      "brandName": "Emgyl Suspension",
+      "genericIngredients": [
+        "Metronidazole"
+      ],
+      "strength": "200 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/635"
+    },
+    {
+      "id": "nafdac-1026",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100247",
+      "brandName": "Diasunate Tablet (check smpc)",
+      "genericIngredients": [
+        "Artesunate",
+        "Amodiaquine (Amodiaquine Hydrochloride)"
+      ],
+      "strength": "25 mg; 67.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1026"
+    },
+    {
+      "id": "nafdac-1707",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-2911",
+      "brandName": "Maldox Tablet",
+      "genericIngredients": [
+        "Sulfadoxine",
+        "Pyrimethamine"
+      ],
+      "strength": "500 mg; 25 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2023-05-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1707"
+    },
+    {
+      "id": "nafdac-2774",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100070",
+      "brandName": "Emprofen 200 Tablet",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "200 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2026-04-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2774"
+    },
+    {
+      "id": "nafdac-2857",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0157",
+      "brandName": "Lokmal QS Combi",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine",
+        "Paracetamol"
+      ],
+      "strength": "80 mg; 480 mg; 500 mg",
+      "dosageForm": "Kit",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2857"
+    },
+    {
+      "id": "nafdac-3111",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0104",
+      "brandName": "Emzor Para 1000 Caplets",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3111"
+    },
+    {
+      "id": "nafdac-2619",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-0052",
+      "brandName": "Augmentin ES Powder for Oral Suspension",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)",
+        "Clavulanic Acid (Potassium Clavulanate)"
+      ],
+      "strength": "600 mg/5 mL; 42.9 mg/5 mL",
+      "dosageForm": "Powder for suspension",
+      "manufacturer": "GlaxoSmithKline Consumer Nigeria PLC (GSK)",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2619"
+    },
+    {
+      "id": "nafdac-5615",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-8655",
+      "brandName": "Augmentin 1 G",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)",
+        "Clavulanic Acid (Potassium Clavulanate)"
+      ],
+      "strength": "875 mg; 125 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "GlaxoSmithKline Consumer Nigeria PLC (GSK)",
+      "status": "Active",
+      "approvalDate": "2023-04-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5615"
+    },
+    {
+      "id": "nafdac-5617",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-1928",
+      "brandName": "Augmentin 625 mg",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)",
+        "Clavulanic Acid (Potassium Clavulanate)"
+      ],
+      "strength": "500 mg; 125 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "GlaxoSmithKline Consumer Nigeria PLC (GSK)",
+      "status": "Active",
+      "approvalDate": "2023-04-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5617"
+    },
+    {
+      "id": "nafdac-5618",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-2466",
+      "brandName": "Augmentin Tablets 375 mg",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)",
+        "Clavulanic Acid (Potassium Clavulanate)"
+      ],
+      "strength": "250 mg; 125 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "GlaxoSmithKline Consumer Nigeria PLC (GSK)",
+      "status": "Active",
+      "approvalDate": "2023-04-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5618"
+    },
+    {
+      "id": "nafdac-4874",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-2351",
+      "brandName": "Dramoxilin Powder for Suspension",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)"
+      ],
+      "strength": "125 mg/5 mL",
+      "dosageForm": "Powder for suspension",
+      "manufacturer": "Drugfield Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2022-09-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4874"
+    },
+    {
+      "id": "nafdac-11936",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-9408",
+      "brandName": "Vamoxil Capsules_",
+      "genericIngredients": [
+        "Amoxicillin (Amoxicillin Trihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "First Vadis Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2025-06-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/11936"
+    },
+    {
+      "id": "nafdac-11937",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-9410",
+      "brandName": "Vamoxil Suspension_",
+      "genericIngredients": [
+        "Amoxicillin"
+      ],
+      "strength": "125 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "First Vadis Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2025-06-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/11937"
+    },
+    {
+      "id": "nafdac-299",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0723",
+      "brandName": "Ciprotab 500 Soflets",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/299"
+    },
+    {
+      "id": "nafdac-302",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4368",
+      "brandName": "Ciprotab-TN",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)",
+        "Tinidazole"
+      ],
+      "strength": "500 mg; 600 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/302"
+    },
+    {
+      "id": "nafdac-95",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1653",
+      "brandName": "Gimbaflox Tablets (duplicate)",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Gimba Pharmacy Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/95"
+    },
+    {
+      "id": "nafdac-119",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5206",
+      "brandName": "La-Lid Ciprofloxacin Eye/Ear Drops",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "0.3%",
+      "dosageForm": "Solution/Drops",
+      "manufacturer": "La-Lid Pharmaceutical Company Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/119"
+    },
+    {
+      "id": "nafdac-204",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6686",
+      "brandName": "Talibex Ciprofloxacin Tablets",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "TP Drugs Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/204"
+    },
+    {
+      "id": "nafdac-211",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0296",
+      "brandName": "Tinsipro Caplet",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Zunamediks Pharm Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/211"
+    },
+    {
+      "id": "nafdac-300",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2270",
+      "brandName": "Pilotab Caplet",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Phamatex Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/300"
+    },
+    {
+      "id": "nafdac-301",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-1482",
+      "brandName": "Uniflox Ciprofloxacin Injection",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Lactate)"
+      ],
+      "strength": "200 mg/100 mL",
+      "dosageForm": "Solution for injection/infusion",
+      "manufacturer": "Unique AgroChem Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/301"
+    },
+    {
+      "id": "nafdac-303",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2571",
+      "brandName": "RGI Cipro Caplet 500 mg",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Richygold International Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/303"
+    },
+    {
+      "id": "nafdac-304",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4964",
+      "brandName": "Vitaprocin Eye Drops",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "0.3%",
+      "dosageForm": "Solution/Drops",
+      "manufacturer": "Vitacare Pharmacy Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/304"
+    },
+    {
+      "id": "nafdac-593",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5195",
+      "brandName": "Ciprolax Tablets",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Krismediks Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/593"
+    },
+    {
+      "id": "nafdac-652",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-4673",
+      "brandName": "Cifran Tablets 500 mg",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Ranbaxy Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/652"
+    },
+    {
+      "id": "nafdac-1022",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5048",
+      "brandName": "Cipnox 500 Tablets",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Suitelife Pharmaceuticals Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1022"
+    },
+    {
+      "id": "nafdac-1023",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-4950",
+      "brandName": "Cipromax",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Climax Pharmaceutical Chemist Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1023"
+    },
+    {
+      "id": "nafdac-1042",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3510",
+      "brandName": "Hanbet Ciprofloxacin Tablets 500 mg",
+      "genericIngredients": [
+        "Ciprofloxacin (Ciprofloxacin Hydrochloride)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Hanbet Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1042"
+    },
+    {
+      "id": "nafdac-22",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0275",
+      "brandName": "Amlodipine Tablets",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "SKG - Pharma Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/22"
+    },
+    {
+      "id": "nafdac-253",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100061",
+      "brandName": "Amlodipine 5 mg Tablets",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "World Wide Commercial Ventures Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/253"
+    },
+    {
+      "id": "nafdac-271",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6505",
+      "brandName": "Amlodipine 10 mg Tablet",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "First J. Pocco Pharmacy Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/271"
+    },
+    {
+      "id": "nafdac-272",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6506",
+      "brandName": "Amlodipine 5 mg Tablet",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "First J. Pocco Pharmacy Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/272"
+    },
+    {
+      "id": "nafdac-288",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100078",
+      "brandName": "Amlodipine 10 mg Tablets_",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "World Wide Commercial Ventures Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/288"
+    },
+    {
+      "id": "nafdac-291",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100067",
+      "brandName": "Cardiotan 40/10 mg",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)",
+        "Telmisartan"
+      ],
+      "strength": "10 mg; 40 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Swiss Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/291"
+    },
+    {
+      "id": "nafdac-292",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100065",
+      "brandName": "Cardiotan 40/5 mg",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)",
+        "Telmisartan"
+      ],
+      "strength": "5 mg; 40 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Swiss Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/292"
+    },
+    {
+      "id": "nafdac-293",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100066",
+      "brandName": "Cardiotan 80/5 mg",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)",
+        "Telmisartan"
+      ],
+      "strength": "5 mg; 80 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Swiss Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/293"
+    },
+    {
+      "id": "nafdac-307",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4152",
+      "brandName": "Natrixam 1.5 mg/10 mg Modified-Release Tablets",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)",
+        "Indapamide"
+      ],
+      "strength": "10 mg; 1.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Assene-Laborex Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/307"
+    },
+    {
+      "id": "nafdac-308",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4153",
+      "brandName": "Natrixam 1.5 mg/5 mg Modified-Release Tablets",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)",
+        "Indapamide"
+      ],
+      "strength": "5 mg; 1.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Assene-Laborex Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/308"
+    },
+    {
+      "id": "nafdac-719",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2023",
+      "brandName": "Hamdipin Tablets 10 mg",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Hanbet Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/719"
+    },
+    {
+      "id": "nafdac-720",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2026",
+      "brandName": "Hamdipin Tablets 5 mg",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Hanbet Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/720"
+    },
+    {
+      "id": "nafdac-741",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5252",
+      "brandName": "Marcnol-10/5 Tablet",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)",
+        "Ramipril"
+      ],
+      "strength": "10 mg; 5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Marcson Healthcare Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/741"
+    },
+    {
+      "id": "nafdac-931",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100106",
+      "brandName": "Shaldip 10 Tablet",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Shalina Healthcare Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/931"
+    },
+    {
+      "id": "nafdac-932",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100105",
+      "brandName": "Shalina Amlodipine 5 mg Tablet",
+      "genericIngredients": [
+        "Amlodipine (Amlodipine Besilate)"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Shalina Healthcare Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/932"
+    },
+    {
+      "id": "nafdac-76",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3320",
+      "brandName": "Diamin Plus Tablets",
+      "genericIngredients": [
+        "Metformin Hydrochloride",
+        "Gliclazide"
+      ],
+      "strength": "500 mg; 80 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Korlyns Pharmaceuticals Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/76"
+    },
+    {
+      "id": "nafdac-96",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-6234",
+      "brandName": "Glucophage 1000 mg Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Merck Pharmaceutical and Life Sciences Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/96"
+    },
+    {
+      "id": "nafdac-125",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100158",
+      "brandName": "Linajen-M 2.5/1000 Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride",
+        "Linagliptin"
+      ],
+      "strength": "1000 mg; 2.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Generix Global Investment Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/125"
+    },
+    {
+      "id": "nafdac-126",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100159",
+      "brandName": "Linajen-M 2.5/500 Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride",
+        "Linagliptin"
+      ],
+      "strength": "500 mg; 2.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Generix Global Investment Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/126"
+    },
+    {
+      "id": "nafdac-187",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100155",
+      "brandName": "Sealmet 1000 Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Seal Healthcare Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/187"
+    },
+    {
+      "id": "nafdac-346",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6067",
+      "brandName": "Glucovance 1000 mg/5 mg Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride",
+        "Glibenclamide"
+      ],
+      "strength": "1000 mg; 5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Merck Pharmaceutical and Life Sciences Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/346"
+    },
+    {
+      "id": "nafdac-383",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100151",
+      "brandName": "Ryphage 1000 mg",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Richygold International Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/383"
+    },
+    {
+      "id": "nafdac-385",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100150",
+      "brandName": "Ryphage 500 mg",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Richygold International Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/385"
+    },
+    {
+      "id": "nafdac-497",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-3122",
+      "brandName": "BG Lophage Tablets",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "BG Pharma &amp; Healthcare Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/497"
+    },
+    {
+      "id": "nafdac-3151",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0032",
+      "brandName": "Avrophage 1000 Caplet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Avro Pharma Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3151"
+    },
+    {
+      "id": "nafdac-3152",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-6319",
+      "brandName": "Avrophage 500 mg Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Avro Pharma Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3152"
+    },
+    {
+      "id": "nafdac-3153",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0122",
+      "brandName": "Biophage 1000 mg Caplets",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "SKG - Pharma Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3153"
+    },
+    {
+      "id": "nafdac-3154",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-6597",
+      "brandName": "Biophage 500 mg Tablets",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "SKG - Pharma Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3154"
+    },
+    {
+      "id": "nafdac-3157",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5413",
+      "brandName": "Glucophage 850 mg Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "850 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Merck Pharmaceutical and Life Sciences Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3157"
+    },
+    {
+      "id": "nafdac-3158",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7968",
+      "brandName": "Glyformin",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Sam Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3158"
+    },
+    {
+      "id": "nafdac-4932",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-8203",
+      "brandName": "Glucophage XR 1000 mg Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "1000 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Merck Pharmaceutical and Life Sciences Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-06",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4932"
+    },
+    {
+      "id": "nafdac-5083",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-8204",
+      "brandName": "Glucophage XR 750 mg Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "750 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Merck Pharmaceutical and Life Sciences Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-06",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5083"
+    },
+    {
+      "id": "nafdac-8912",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-6233",
+      "brandName": "Glucophage 500 Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Merck Pharmaceutical and Life Sciences Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8912"
+    },
+    {
+      "id": "nafdac-107",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3418",
+      "brandName": "Ibulife",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Life - Line Pharmaceuticals Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/107"
+    },
+    {
+      "id": "nafdac-305",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0117",
+      "brandName": "M & B Ibuprofen",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "100 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/305"
+    },
+    {
+      "id": "nafdac-439",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1991",
+      "brandName": "Pilprofen Caplet",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Phamatex Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/439"
+    },
+    {
+      "id": "nafdac-440",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2970",
+      "brandName": "Pilprofen Suspension",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "100 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Phamatex Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/440"
+    },
+    {
+      "id": "nafdac-640",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-4360",
+      "brandName": "Ibucap Capsules",
+      "genericIngredients": [
+        "Ibuprofen",
+        "Paracetamol",
+        "Caffeine"
+      ],
+      "strength": "200 mg; 325 mg; 30 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Shalina Healthcare Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/640"
+    },
+    {
+      "id": "nafdac-2752",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100028",
+      "brandName": "Cikaprofen 400 Tablet",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Michelle Laboratories Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2752"
+    },
+    {
+      "id": "nafdac-2770",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-0899",
+      "brandName": "Climax Ibuprofen Tablet",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Climax Pharmaceutical Chemist Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2770"
+    },
+    {
+      "id": "nafdac-2775",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-5188",
+      "brandName": "Hifen 400 Tablets",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Nkoyo Chemists Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2775"
+    },
+    {
+      "id": "nafdac-2784",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100038",
+      "brandName": "Nalis Ibuprofen Oral Suspension",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "100 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Nalis Pharmaceuticals Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2784"
+    },
+    {
+      "id": "nafdac-2785",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5558",
+      "brandName": "Nurofen Express Liquid 200 mg Capsules",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "200 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Reckitt Benckiser Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2785"
+    },
+    {
+      "id": "nafdac-2786",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5558",
+      "brandName": "Nurofen Express Liquid 400 mg Capsules",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "400 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Reckitt Benckiser Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2786"
+    },
+    {
+      "id": "nafdac-2787",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5109",
+      "brandName": "Swifen Suspension",
+      "genericIngredients": [
+        "Ibuprofen"
+      ],
+      "strength": "100 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Swiss Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2787"
+    },
+    {
+      "id": "nafdac-17",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100147",
+      "brandName": "Agazit Tablets",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "AnnyGod Pharmaceutical Company Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/17"
+    },
+    {
+      "id": "nafdac-225",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2437",
+      "brandName": "Zithrolin Suspension",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "200 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Generics and Specialities Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/225"
+    },
+    {
+      "id": "nafdac-259",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4525",
+      "brandName": "Axerem Suspension",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "200 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Dony-Triumph and Company Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/259"
+    },
+    {
+      "id": "nafdac-274",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6451",
+      "brandName": "Poccozith 250 Tablet",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "250 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "First J. Pocco Pharmacy Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/274"
+    },
+    {
+      "id": "nafdac-275",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6508",
+      "brandName": "Poccozith 500 Tablet",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "First J. Pocco Pharmacy Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/275"
+    },
+    {
+      "id": "nafdac-420",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-9074",
+      "brandName": "Oxwit Dry Powder For Oral Suspension",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "200 mg/5 mL",
+      "dosageForm": "Powder for suspension",
+      "manufacturer": "Peak Pharm Nig Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/420"
+    },
+    {
+      "id": "nafdac-943",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5070",
+      "brandName": "Azinest Tablet",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Zadip Pharma Nig  Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/943"
+    },
+    {
+      "id": "nafdac-984",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4834",
+      "brandName": "Pythrocin Tablets",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Pinnacle Health Pharmaceutical &amp; Stores Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/984"
+    },
+    {
+      "id": "nafdac-1002",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2520",
+      "brandName": "Suitrox 250 mg Tablets",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Monohydrate)"
+      ],
+      "strength": "250 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Novartis Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1002"
+    },
+    {
+      "id": "nafdac-2893",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2018",
+      "brandName": "Azilide 200 Oral Suspension",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "200 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Geneith Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2893"
+    },
+    {
+      "id": "nafdac-2894",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2306",
+      "brandName": "Azilide 500 Tablets (duplicate)",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Geneith Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2894"
+    },
+    {
+      "id": "nafdac-2895",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1324",
+      "brandName": "Azimore Tablets 500 mg",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Jonco Pharmaceutical Company Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-11-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2895"
+    },
+    {
+      "id": "nafdac-2898",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1428",
+      "brandName": "Azithromycin Tablets",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "MacJay Pharmaceutical Co. Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2898"
+    },
+    {
+      "id": "nafdac-2899",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5045",
+      "brandName": "Azithroxal 500 Tablets",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Great Timec Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2899"
+    },
+    {
+      "id": "nafdac-2900",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1442",
+      "brandName": "Cidalix-100 Dispersible Tablet",
+      "genericIngredients": [
+        "Azithromycin (Azithromycin Dihydrate)"
+      ],
+      "strength": "100 mg",
+      "dosageForm": "Dispersible tablet",
+      "manufacturer": "Tamar &amp; Pharez Nig Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2900"
+    },
+    {
+      "id": "nafdac-155",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5721",
+      "brandName": "Norprazole Capsules",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Normed Pharmacy And Stores Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/155"
+    },
+    {
+      "id": "nafdac-160",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3353",
+      "brandName": "Omelife",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Life - Line Pharmaceuticals Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/160"
+    },
+    {
+      "id": "nafdac-226",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2862",
+      "brandName": "Zoleric Capsules",
+      "genericIngredients": [
+        "Esomeprazole (Esomeprazole Magnesium)"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Kayhelt Pharma Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/226"
+    },
+    {
+      "id": "nafdac-277",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-7298",
+      "brandName": "Somepra",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Solid Accord Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/277"
+    },
+    {
+      "id": "nafdac-327",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-1742",
+      "brandName": "Esoz Tablets",
+      "genericIngredients": [
+        "Esomeprazole (Esomeprazole Magnesium)"
+      ],
+      "strength": "40 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Glenmark Pharmaceuticals Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-02-19",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/327"
+    },
+    {
+      "id": "nafdac-361",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100158",
+      "brandName": "Krishat Omeprazole (check pack size)",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/361"
+    },
+    {
+      "id": "nafdac-398",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-0381",
+      "brandName": "Sivocid Capsules",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Adpharm Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/398"
+    },
+    {
+      "id": "nafdac-416",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-1649",
+      "brandName": "Omapin-20 Capsules",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Nisenton Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/416"
+    },
+    {
+      "id": "nafdac-528",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0256",
+      "brandName": "Esorest 40",
+      "genericIngredients": [
+        "Esomeprazole (Esomeprazole Magnesium)"
+      ],
+      "strength": "40 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Nemel Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/528"
+    },
+    {
+      "id": "nafdac-772",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2221",
+      "brandName": "Nnodizole Capsule",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Fest Pharmaceuticals (Nig) Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/772"
+    },
+    {
+      "id": "nafdac-1675",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4374",
+      "brandName": "Gastrisafe Capsules",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Zadip Pharma Nig  Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1675"
+    },
+    {
+      "id": "nafdac-1808",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-6607",
+      "brandName": "Ulcertret-20 Capsule",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Aquatix Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1808"
+    },
+    {
+      "id": "nafdac-2694",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100089",
+      "brandName": "Cika Omeprazole 20 Capsule",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Michelle Laboratories Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2694"
+    },
+    {
+      "id": "nafdac-2696",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3114",
+      "brandName": "Feccox Omeprazole Capsules",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Feccox Pharmacy and General Enterprises Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2696"
+    },
+    {
+      "id": "nafdac-2698",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-1296",
+      "brandName": "Gastroloc Capsules",
+      "genericIngredients": [
+        "Omeprazole"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Dony-Triumph and Company Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2698"
+    },
+    {
+      "id": "nafdac-36",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-3877",
+      "brandName": "Betaren Dexcel 100 Retard Tablet",
+      "genericIngredients": [
+        "Diclofenac Sodium"
+      ],
+      "strength": "100 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Perth Pharmaceuticals Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/36"
+    },
+    {
+      "id": "nafdac-80",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-5689",
+      "brandName": "Digiflam Tablets",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Digitall Healthcare Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/80"
+    },
+    {
+      "id": "nafdac-116",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100334",
+      "brandName": "Krisonec",
+      "genericIngredients": [
+        "Diclofenac Sodium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-17",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/116"
+    },
+    {
+      "id": "nafdac-128",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7290",
+      "brandName": "Lofnac 100 Tablets",
+      "genericIngredients": [
+        "Diclofenac Sodium"
+      ],
+      "strength": "100 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Greenlife Pharmaceutical Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/128"
+    },
+    {
+      "id": "nafdac-151",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0259",
+      "brandName": "Nemedin-50",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Nemel Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/151"
+    },
+    {
+      "id": "nafdac-163",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-9637",
+      "brandName": "Osteocur Tablets",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Life - Line Pharmaceuticals Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/163"
+    },
+    {
+      "id": "nafdac-224",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6602",
+      "brandName": "Zesnac Tablet",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Zest Pharmaceutical Nigeria Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/224"
+    },
+    {
+      "id": "nafdac-234",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-8086",
+      "brandName": "Aloteo",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Shree Aloe Pharmaceutical Company Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/234"
+    },
+    {
+      "id": "nafdac-268",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6648",
+      "brandName": "Diclofenac Sodium Injection",
+      "genericIngredients": [
+        "Diclofenac Sodium"
+      ],
+      "strength": "75 mg/3 mL",
+      "dosageForm": "Solution for injection",
+      "manufacturer": "Tonivic Pharmaceutical Company Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/268"
+    },
+    {
+      "id": "nafdac-336",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3290",
+      "brandName": "Fest Diclofenac (duplicate)",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fest Pharmaceuticals (Nig) Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-02-09",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/336"
+    },
+    {
+      "id": "nafdac-362",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3099",
+      "brandName": "Misinac",
+      "genericIngredients": [
+        "Diclofenac Potassium"
+      ],
+      "strength": "50 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Nkoyo Chemists Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/362"
+    },
+    {
+      "id": "nafdac-5310",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-3114",
+      "brandName": "Piriton Expectorant Linctus",
+      "genericIngredients": [
+        "Chlorphenamine",
+        "Ammonium chloride",
+        "Sodium citrate"
+      ],
+      "strength": "2 mg/5 mL; 100 mg/5 mL; 44 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Evans Baroque Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-06",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5310"
+    },
+    {
+      "id": "nafdac-5311",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2159",
+      "brandName": "Piriton Expectorant Linctus for Children",
+      "genericIngredients": [
+        "Chlorphenamine",
+        "Ammonium chloride",
+        "Sodium citrate"
+      ],
+      "strength": "1 mg/5 mL; 50 mg/5 mL; 22 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Evans Baroque Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-06",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5311"
+    },
+    {
+      "id": "nafdac-5312",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0437",
+      "brandName": "Piriton Syrup",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "2 mg",
+      "dosageForm": "Syrup",
+      "manufacturer": "Evans Baroque Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-06",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5312"
+    },
+    {
+      "id": "nafdac-5817",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0252",
+      "brandName": "Piriton Tablet",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Evans Baroque Limited",
+      "status": "Active",
+      "approvalDate": "2023-08-31",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5817"
+    },
+    {
+      "id": "nafdac-127",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-1528",
+      "brandName": "Lisin 10 Tablets",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Me Cure Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/127"
+    },
+    {
+      "id": "nafdac-390",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100073",
+      "brandName": "Lisinopril 5 mg Tablets (check pack size)",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "World Wide Commercial Ventures Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/390"
+    },
+    {
+      "id": "nafdac-391",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100074",
+      "brandName": "Lisinopril 10 mg Tablets (check pack size)",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "World Wide Commercial Ventures Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/391"
+    },
+    {
+      "id": "nafdac-392",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100188",
+      "brandName": "Lisinopril 10 Tablet (smpc null)",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/392"
+    },
+    {
+      "id": "nafdac-393",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1249",
+      "brandName": "Lisinopril Tablets USP 5 mg",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Chez Resources Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/393"
+    },
+    {
+      "id": "nafdac-394",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100187",
+      "brandName": "Lisinopril 5 Tablet",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/394"
+    },
+    {
+      "id": "nafdac-395",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1248",
+      "brandName": "Lisinopril Tablets USP 10 mg",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Chez Resources Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/395"
+    },
+    {
+      "id": "nafdac-396",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100189",
+      "brandName": "Lisinopril 20 mg + Hydrochlorothiazide 12.5 mg",
+      "genericIngredients": [
+        "Lisinopril",
+        "Hydrochlorothiazide"
+      ],
+      "strength": "20 mg; 12.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/396"
+    },
+    {
+      "id": "nafdac-399",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4257",
+      "brandName": "SivoLisinopril 10 Tablets",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Adpharm Pharmaceutical Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/399"
+    },
+    {
+      "id": "nafdac-483",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5539",
+      "brandName": "Vixa Lisinopril 5 mg Tablet",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Vixa Pharmaceutical Company Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/483"
+    },
+    {
+      "id": "nafdac-484",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5540",
+      "brandName": "Vixa Lisinopril Tablet 10 mg",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Vixa Pharmaceutical Company Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/484"
+    },
+    {
+      "id": "nafdac-1297",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5611",
+      "brandName": "Pharmamax Lisinopril-5 Tablets",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Pharmamax Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1297"
+    },
+    {
+      "id": "nafdac-3495",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1380",
+      "brandName": "Lisinopril 10 mg Tablet",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Chy-Gozzy Global Concept Nig Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3495"
+    },
+    {
+      "id": "nafdac-3502",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2443",
+      "brandName": "Tamapril 5 Tablets",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Tamar &amp; Pharez Nig Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3502"
+    },
+    {
+      "id": "nafdac-3512",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-9631",
+      "brandName": "Kuinopril Tablets",
+      "genericIngredients": [
+        "Lisinopril"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Drugfield Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3512"
+    },
+    {
+      "id": "nafdac-3",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-6238",
+      "brandName": "Artheget EZ",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Getz Pharma Nigeria Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3"
+    },
+    {
+      "id": "nafdac-4",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100161",
+      "brandName": "Crushmal",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Zandas Pharmaceutical GM Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-17",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4"
+    },
+    {
+      "id": "nafdac-6",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4875",
+      "brandName": "Hanmal",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Hanbet Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/6"
+    },
+    {
+      "id": "nafdac-31",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4532",
+      "brandName": "Avromal DS Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Avro Pharma Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/31"
+    },
+    {
+      "id": "nafdac-40",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-3751",
+      "brandName": "BG Mal-560 Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "BG Pharma &amp; Healthcare Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/40"
+    },
+    {
+      "id": "nafdac-130",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4845",
+      "brandName": "Lumartem 20/120 mg",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Phillips Pharmaceuticals (Nigeria) Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/130"
+    },
+    {
+      "id": "nafdac-136",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100140",
+      "brandName": "Mefartem 20/120 Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "AnnyGod Pharmaceutical Company Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/136"
+    },
+    {
+      "id": "nafdac-137",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100139",
+      "brandName": "Mefartem 80/480 Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "AnnyGod Pharmaceutical Company Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/137"
+    },
+    {
+      "id": "nafdac-197",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100221",
+      "brandName": "St. Francis Artemether 20 mg & Lumefantrine 120 mg Tablet",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Joyfad Pharmaceutical Laboratories Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/197"
+    },
+    {
+      "id": "nafdac-202",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-6090",
+      "brandName": "Tacen Tablet 80/480 mg",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Marcson Healthcare Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/202"
+    },
+    {
+      "id": "nafdac-290",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-3788",
+      "brandName": "Atmal Plus Capsule",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Justeen Pharmaceuticals Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/290"
+    },
+    {
+      "id": "nafdac-354",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-4666",
+      "brandName": "IPCA Artemether And Lumefantrine",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "20 mg; 120 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "IPCA Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/354"
+    },
+    {
+      "id": "nafdac-363",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-3867",
+      "brandName": "Lumerax 80/480",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "IPCA Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/363"
+    },
+    {
+      "id": "nafdac-406",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-3767",
+      "brandName": "Lumal 40/240 Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "40 mg; 240 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "SKG - Pharma Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/406"
+    },
+    {
+      "id": "openfda-50090-0005",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-0005",
+      "brandName": "TYLENOL EXTRA STRENGTH",
+      "genericIngredients": [
+        "ACETAMINOPHEN"
+      ],
+      "strength": "500 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "19840819",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-0005\""
+    },
+    {
+      "id": "openfda-50580-344",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-344",
+      "brandName": "Extra Strength TYLENOL Cold Plus Flu Multi-Action Day",
+      "genericIngredients": [
+        "DEXTROMETHORPHAN HYDROBROMIDE",
+        "ACETAMINOPHEN",
+        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+      ],
+      "strength": "15 mg/1; 500 mg/1; 30 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20210621",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-344\""
+    },
+    {
+      "id": "openfda-50580-130",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-130",
+      "brandName": "TYLENOL Cold plus Flu Multi-Symptom Liquid Gels Day",
+      "genericIngredients": [
+        "DEXTROMETHORPHAN HYDROBROMIDE",
+        "ACETAMINOPHEN"
+      ],
+      "strength": "10 mg/1; 325 mg/1",
+      "dosageForm": "CAPSULE, LIQUID FILLED",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20240925",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-130\""
+    },
+    {
+      "id": "openfda-50580-139",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-139",
+      "brandName": "CHILDRENS TYLENOL",
+      "genericIngredients": [
+        "ACETAMINOPHEN"
+      ],
+      "strength": "160 mg/5mL",
+      "dosageForm": "SUSPENSION",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20250428",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-139\""
+    },
+    {
+      "id": "openfda-67751-148",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "67751-148",
+      "brandName": "Advil Liquigels",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "200 mg/1",
+      "dosageForm": "CAPSULE, LIQUID FILLED",
+      "manufacturer": "Navajo Manufacturing Company Inc.",
+      "status": "Active",
+      "approvalDate": "20160920",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67751-148\""
+    },
+    {
+      "id": "openfda-0573-0174",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0573-0174",
+      "brandName": "CHILDRENS ADVIL",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "100 mg/5mL",
+      "dosageForm": "SUSPENSION",
+      "manufacturer": "Haleon US Holdings LLC",
+      "status": "Active",
+      "approvalDate": "19960627",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0573-0174\""
+    },
+    {
+      "id": "openfda-66715-6500",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "66715-6500",
+      "brandName": "Advil",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "200 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Lil' Drug Store Products, Inc.",
+      "status": "Active",
+      "approvalDate": "20220506",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6500\""
+    },
+    {
+      "id": "openfda-67751-146",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "67751-146",
+      "brandName": "Advil",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "200 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Navajo Manufacturing Company Inc.",
+      "status": "Active",
+      "approvalDate": "20160920",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67751-146\""
+    },
+    {
+      "id": "openfda-73097-028",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "73097-028",
+      "brandName": "Motrin IB",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "200 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Savings Distributors LLC",
+      "status": "Active",
+      "approvalDate": "20260101",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"73097-028\""
+    },
+    {
+      "id": "openfda-50580-120",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-120",
+      "brandName": "Motrin IB Migraine",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "200 mg/1",
+      "dosageForm": "CAPSULE, LIQUID FILLED",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20210118",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-120\""
+    },
+    {
+      "id": "openfda-50580-184",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-184",
+      "brandName": "Childrens Motrin",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "100 mg/5mL",
+      "dosageForm": "SUSPENSION",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20010901",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-184\""
+    },
+    {
+      "id": "openfda-50580-208",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-208",
+      "brandName": "Motrin Dual Action With Tylenol",
+      "genericIngredients": [
+        "IBUPROFEN",
+        "ACETAMINOPHEN"
+      ],
+      "strength": "125 mg/1; 250 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20230320",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-208\""
+    },
+    {
+      "id": "openfda-50580-341",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-341",
+      "brandName": "Childrens Benadryl Allergy Plus Congestion",
+      "genericIngredients": [
+        "DIPHENHYDRAMINE HYDROCHLORIDE",
+        "PHENYLEPHRINE HYDROCHLORIDE"
+      ],
+      "strength": "12.5 mg/5mL; 5 mg/5mL",
+      "dosageForm": "SOLUTION",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20140930",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-341\""
+    },
+    {
+      "id": "openfda-71205-521",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "71205-521",
+      "brandName": "Benadryl",
+      "genericIngredients": [
+        "DIPHENHYDRAMINE HYDROCHLORIDE"
+      ],
+      "strength": "25 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Proficient Rx LP",
+      "status": "Active",
+      "approvalDate": "20080901",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"71205-521\""
+    },
+    {
+      "id": "openfda-66715-6406",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "66715-6406",
+      "brandName": "Benadryl",
+      "genericIngredients": [
+        "DIPHENHYDRAMINE HYDROCHLORIDE"
+      ],
+      "strength": "25 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Lil' Drug Store Products, Inc.",
+      "status": "Active",
+      "approvalDate": "20220419",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6406\""
+    },
+    {
+      "id": "openfda-67414-226",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "67414-226",
+      "brandName": "Benadryl Allergy Ultratab",
+      "genericIngredients": [
+        "DIPHENHYDRAMINE HYDROCHLORIDE"
+      ],
+      "strength": "25 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Jones Healthcare Group - Packaging Services, Inc",
+      "status": "Active",
+      "approvalDate": "20180124",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67414-226\""
+    },
+    {
+      "id": "openfda-50580-116",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-116",
+      "brandName": "ZYRTEC Hives",
+      "genericIngredients": [
+        "CETIRIZINE HYDROCHLORIDE"
+      ],
+      "strength": "10 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20250602",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-116\""
+    },
+    {
+      "id": "openfda-50090-6845",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-6845",
+      "brandName": "Childrens Zyrtec",
+      "genericIngredients": [
+        "CETIRIZINE HYDROCHLORIDE"
+      ],
+      "strength": "2.5 mg/1",
+      "dosageForm": "TABLET, CHEWABLE",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "20210621",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-6845\""
+    },
+    {
+      "id": "openfda-50580-128",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-128",
+      "brandName": "ZYRTEC HIVES",
+      "genericIngredients": [
+        "CETIRIZINE HYDROCHLORIDE"
+      ],
+      "strength": "1 mg/mL",
+      "dosageForm": "SOLUTION",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20250402",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-128\""
+    },
+    {
+      "id": "openfda-67414-012",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "67414-012",
+      "brandName": "Zyrtec Allergy Cetirizine HCl",
+      "genericIngredients": [
+        "CETIRIZINE HYDROCHLORIDE"
+      ],
+      "strength": "10 mg/1",
+      "dosageForm": "CAPSULE",
+      "manufacturer": "Jones Healthcare Group - Packaging Services, Inc",
+      "status": "Active",
+      "approvalDate": "20260630",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67414-012\""
+    },
+    {
+      "id": "openfda-11523-7202",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "11523-7202",
+      "brandName": "Claritin Reditabs",
+      "genericIngredients": [
+        "LORATADINE"
+      ],
+      "strength": "5 mg/1",
+      "dosageForm": "TABLET, ORALLY DISINTEGRATING",
+      "manufacturer": "Bayer HealthCare LLC",
+      "status": "Active",
+      "approvalDate": "20061212",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-7202\""
+    },
+    {
+      "id": "openfda-11523-7237",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "11523-7237",
+      "brandName": "Claritin",
+      "genericIngredients": [
+        "LORATADINE"
+      ],
+      "strength": "10 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Bayer HealthCare LLC.",
+      "status": "Active",
+      "approvalDate": "19930412",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-7237\""
+    },
+    {
+      "id": "openfda-66715-6432",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "66715-6432",
+      "brandName": "Claritin, BSX Non-Drowsy, 24 Hour",
+      "genericIngredients": [
+        "LORATADINE"
+      ],
+      "strength": "10 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Lil' Drug Store Products, Inc",
+      "status": "Active",
+      "approvalDate": "20201103",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6432\""
+    },
+    {
+      "id": "openfda-11523-0007",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "11523-0007",
+      "brandName": "Claritin",
+      "genericIngredients": [
+        "LORATADINE"
+      ],
+      "strength": "10 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Bayer HealthCare LLC.",
+      "status": "Active",
+      "approvalDate": "20201201",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-0007\""
+    },
+    {
+      "id": "openfda-66715-6502",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "66715-6502",
+      "brandName": "Aleve",
+      "genericIngredients": [
+        "NAPROXEN SODIUM"
+      ],
+      "strength": "220 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Lil' Drug Store Products, Inc",
+      "status": "Active",
+      "approvalDate": "20220506",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6502\""
+    },
+    {
+      "id": "openfda-0280-6045",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0280-6045",
+      "brandName": "Aleve-D Sinus and Headache",
+      "genericIngredients": [
+        "NAPROXEN SODIUM",
+        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+      ],
+      "strength": "220 mg/1; 120 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Bayer HealthCare LLC.",
+      "status": "Active",
+      "approvalDate": "20140101",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-6045\""
+    },
+    {
+      "id": "openfda-0280-0041",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0280-0041",
+      "brandName": "Aleve Headache Pain",
+      "genericIngredients": [
+        "NAPROXEN SODIUM"
+      ],
+      "strength": "220 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Bayer HealthCare LLC",
+      "status": "Active",
+      "approvalDate": "20210601",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-0041\""
+    },
+    {
+      "id": "openfda-0280-6050",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0280-6050",
+      "brandName": "Aleve Caplets - Easy Open Arthritis Cap",
+      "genericIngredients": [
+        "NAPROXEN SODIUM"
+      ],
+      "strength": "220 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Bayer HealthCare LLC.",
+      "status": "Active",
+      "approvalDate": "20131111",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-6050\""
+    },
+    {
+      "id": "openfda-54738-111",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "54738-111",
+      "brandName": "Aspirin",
+      "genericIngredients": [
+        "ASPIRIN"
+      ],
+      "strength": "325 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "Richmond Pharmaceuticals, Inc",
+      "status": "Active",
+      "approvalDate": "20150501",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"54738-111\""
+    },
+    {
+      "id": "openfda-63941-246",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "63941-246",
+      "brandName": "adult low dose aspirin",
+      "genericIngredients": [
+        "ASPIRIN"
+      ],
+      "strength": "81 mg/1",
+      "dosageForm": "TABLET, DELAYED RELEASE",
+      "manufacturer": "VALU MERCHANDISERS COMPANY",
+      "status": "Active",
+      "approvalDate": "20240501",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"63941-246\""
+    },
+    {
+      "id": "openfda-0363-0691",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0363-0691",
+      "brandName": "Aspirin 325",
+      "genericIngredients": [
+        "ASPIRIN"
+      ],
+      "strength": "325 mg/1",
+      "dosageForm": "TABLET, DELAYED RELEASE",
+      "manufacturer": "Walgreen Company",
+      "status": "Active",
+      "approvalDate": "20170701",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0363-0691\""
+    },
+    {
+      "id": "openfda-0363-6450",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0363-6450",
+      "brandName": "Aspirin Enteric Coated Low Dose",
+      "genericIngredients": [
+        "ASPIRIN"
+      ],
+      "strength": "81 mg/1",
+      "dosageForm": "TABLET, DELAYED RELEASE",
+      "manufacturer": "Walgreen Company",
+      "status": "Active",
+      "approvalDate": "20140725",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0363-6450\""
+    },
+    {
+      "id": "openfda-50090-1075",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-1075",
+      "brandName": "Mucinex D",
+      "genericIngredients": [
+        "GUAIFENESIN",
+        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+      ],
+      "strength": "600 mg/1; 60 mg/1",
+      "dosageForm": "TABLET, EXTENDED RELEASE",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "20120626",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1075\""
+    },
+    {
+      "id": "openfda-50090-1078",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-1078",
+      "brandName": "Mucinex DM",
+      "genericIngredients": [
+        "GUAIFENESIN",
+        "DEXTROMETHORPHAN HYDROBROMIDE"
+      ],
+      "strength": "600 mg/1; 30 mg/1",
+      "dosageForm": "TABLET, EXTENDED RELEASE",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "20120626",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1078\""
+    },
+    {
+      "id": "openfda-50090-1076",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-1076",
+      "brandName": "MUCINEX D",
+      "genericIngredients": [
+        "GUAIFENESIN",
+        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+      ],
+      "strength": "600 mg/1; 60 mg/1",
+      "dosageForm": "TABLET, EXTENDED RELEASE",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "20120626",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1076\""
+    },
+    {
+      "id": "openfda-50090-1077",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-1077",
+      "brandName": "MUCINEX DM",
+      "genericIngredients": [
+        "GUAIFENESIN",
+        "DEXTROMETHORPHAN HYDROBROMIDE"
+      ],
+      "strength": "600 mg/1; 30 mg/1",
+      "dosageForm": "TABLET, EXTENDED RELEASE",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "20120626",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1077\""
+    },
+    {
+      "id": "openfda-50090-6886",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50090-6886",
+      "brandName": "Ibuprofen",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "800 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "A-S Medication Solutions",
+      "status": "Active",
+      "approvalDate": "20200508",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-6886\""
+    },
+    {
+      "id": "openfda-85534-0012",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "85534-0012",
+      "brandName": "Ibuprofen",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "600 mg/1",
+      "dosageForm": "TABLET",
+      "manufacturer": "HAWAII REPACK, INC.",
+      "status": "Active",
+      "approvalDate": "20200508",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"85534-0012\""
+    },
+    {
+      "id": "openfda-79481-0203",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "79481-0203",
+      "brandName": "NITE TIME INTENSE FLU",
+      "genericIngredients": [
+        "ACETAMINOPHEN",
+        "DEXTROMETHORPHAN HYDROBROMIDE",
+        "DOXYLAMINE SUCCINATE"
+      ],
+      "strength": "1000 mg/30mL; 30 mg/30mL; 12.5 mg/30mL",
+      "dosageForm": "SOLUTION",
+      "manufacturer": "Meijer, Inc.",
+      "status": "Active",
+      "approvalDate": "20260701",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"79481-0203\""
+    },
+    {
+      "id": "openfda-51114-0218",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "51114-0218",
+      "brandName": "acetaminophen",
+      "genericIngredients": [
+        "ACETAMINOPHEN"
+      ],
+      "strength": "500 mg/1",
+      "dosageForm": "TABLET, EFFERVESCENT",
+      "manufacturer": "Vovantis Laboratories Private Limited",
+      "status": "Unfinished",
+      "approvalDate": "20150209",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"51114-0218\""
+    },
+    {
+      "id": "openfda-11523-4325",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "11523-4325",
+      "brandName": "Coricidin HBP Cold and Flu",
+      "genericIngredients": [
+        "ACETAMINOPHEN",
+        "CHLORPHENIRAMINE MALEATE"
+      ],
+      "strength": "325 mg/1; 2 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Bayer HealthCare LLC.",
+      "status": "Active",
+      "approvalDate": "20131001",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-4325\""
+    },
+    {
+      "id": "openfda-55758-385",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "55758-385",
+      "brandName": "SanaTos Severe Cold Relief Nighttime",
+      "genericIngredients": [
+        "DIPHENHYDRAMINE HYDROCHLORIDE",
+        "PHENYLEPHRINE HYDROCHLORIDE",
+        "ACETAMINOPHEN"
+      ],
+      "strength": "25 mg/1; 10 mg/1; 650 mg/1",
+      "dosageForm": "GRANULE, FOR SOLUTION",
+      "manufacturer": "Pharmadel LLC",
+      "status": "Active",
+      "approvalDate": "20240331",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"55758-385\""
+    },
+    {
+      "id": "openfda-81964-350",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "81964-350",
+      "brandName": "AMOXICILLIN",
+      "genericIngredients": [
+        "AMOXICILLIN"
+      ],
+      "strength": "500 mg/1",
+      "dosageForm": "CAPSULE",
+      "manufacturer": "USAntibiotics, LLC",
+      "status": "Active",
+      "approvalDate": "20250515",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"81964-350\""
+    },
+    {
+      "id": "openfda-70518-0895",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "70518-0895",
+      "brandName": "Amoxicillin",
+      "genericIngredients": [
+        "AMOXICILLIN"
+      ],
+      "strength": "500 mg/1",
+      "dosageForm": "CAPSULE",
+      "manufacturer": "REMEDYREPACK INC.",
+      "status": "Active",
+      "approvalDate": "20171212",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"70518-0895\""
+    },
+    {
+      "id": "openfda-76420-192",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "76420-192",
+      "brandName": "Amoxicillin",
+      "genericIngredients": [
+        "AMOXICILLIN"
+      ],
+      "strength": "500 mg/1",
+      "dosageForm": "CAPSULE",
+      "manufacturer": "Asclemed USA, Inc.",
+      "status": "Active",
+      "approvalDate": "19940930",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"76420-192\""
+    },
+    {
+      "id": "openfda-81964-220",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "81964-220",
+      "brandName": "Amoxicillin and Clavulanate Potassium",
+      "genericIngredients": [
+        "AMOXICILLIN",
+        "CLAVULANATE POTASSIUM",
+        "AMOXICILLIN SODIUM"
+      ],
+      "strength": "562.5 mg/1; 62.5 mg/1; 437.5 mg/1",
+      "dosageForm": "TABLET, FILM COATED, EXTENDED RELEASE",
+      "manufacturer": "USAntibiotics, LLC",
+      "status": "Active",
+      "approvalDate": "20251215",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"81964-220\""
+    }
+  ]
+}

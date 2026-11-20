@@ -1,0 +1,46 @@
+{
+  "version": "2026-11-20",
+  "notice": "Informational pharmacy and regulator verification directory for offline / post-Sprint fallback. NafCheck is an educational verification tool only and does not provide emergency medical triage.",
+  "directories": [
+    {
+      "name": "NAFDAC Greenbook (Official Registered Products Portal)",
+      "region": "Nigeria",
+      "category": "Official Regulatory Registry",
+      "address": "National Agency for Food and Drug Administration and Control (NAFDAC), Abuja & Lagos",
+      "url": "https://greenbook.nafdac.gov.ng/",
+      "notes": "Verify Nigerian drug registration numbers (NRN) and registered active ingredients."
+    },
+    {
+      "name": "Pharmacists Council of Nigeria (PCN) Registered Premises Directory",
+      "region": "Nigeria",
+      "category": "Pharmacy Licensing Directory",
+      "address": "Plot 7/9 Idu Industrial Layout, Abuja, Nigeria",
+      "url": "https://www.pcn.gov.ng/",
+      "notes": "Confirm whether a retail pharmacy or PPMV premises holds a current PCN license."
+    },
+    {
+      "name": "NAFDAC Med Safety & Pharmacovigilance Reporting Desk",
+      "region": "Nigeria",
+      "category": "Suspicious Pack Reporting",
+      "address": "sf.alerts@nafdac.gov.ng · +234-909-763-0506",
+      "url": "https://nafdac.gov.ng/category/recalls-and-alerts/",
+      "notes": "Official channel for reporting suspected substandard, falsified, or cloned medicine packs."
+    },
+    {
+      "name": "WHO Global Surveillance & Monitoring System (GSMS) Alerts",
+      "region": "Global",
+      "category": "Medical Product Alerts",
+      "address": "World Health Organization — Incidents & Substandard/Falsified Products",
+      "url": "https://www.who.int/teams/regulation-prequalification/incidents-and-SF/full-list-of-who-medical-product-alerts",
+      "notes": "Cross-border recalls and falsified batch notices affecting West Africa and global supply."
+    },
+    {
+      "name": "US FDA OpenFDA & DailyMed Drug Verification Portal",
+      "region": "United States",
+      "category": "Official NDC & Label Directory",
+      "address": "U.S. Food & Drug Administration / National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/",
+      "notes": "Official NDC code and active-ingredient reference for US-market OTC and prescription bottles."
+    }
+  ]
+}

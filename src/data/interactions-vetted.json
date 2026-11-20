@@ -1,0 +1,138 @@
+{
+  "version": "2026-11-20",
+  "disclaimer": "Deterministic clinical interaction pairs compiled from public FDA DailyMed labeling and WHO Essential Medicines guidance. Static translations are pre-authored by ruleId rather than AI-generated at runtime.",
+  "rules": [
+    {
+      "ruleId": "INT-001",
+      "severity": "major",
+      "title": "Artemether/Lumefantrine + QT-Prolonging Antibiotics",
+      "drugsA": ["artemether", "lumefantrine"],
+      "drugsB": ["erythromycin", "azithromycin", "ciprofloxacin", "levofloxacin", "moxifloxacin", "ketoconazole", "fluconazole"],
+      "citation": "WHO Antimalarial Guidelines / FDA Coartem Prescribing Information (QT prolongation risk)",
+      "englishWarning": "Major cardiac rhythm warning: combining artemether/lumefantrine with macrolide or fluoroquinolone antibiotics or systemic azoles can prolong the QT interval. Consult a licensed physician or pharmacist before taking together.",
+      "pidginWarning": "Serious heart-beat warning: no join Artemether/Lumefantrine malaria medicine with Azithromycin, Erythromycin, Ciprofloxacin, or Ketoconazole/Fluconazole without doktor or pharmacist check, e fit affect heart rhythm.",
+      "yorubaWarning": "Ikilo pataki fun okan: ma se lo ogun iba Artemether/Lumefantrine pelu Azithromycin, Erythromycin, tabi Ciprofloxacin lai ba dokita tabi onisegun oyinbo soro, nitori o le da ilu okan ru."
+    },
+    {
+      "ruleId": "INT-002",
+      "severity": "major",
+      "title": "Duplicate Acetaminophen / Paracetamol Overdose Risk",
+      "drugsA": ["paracetamol", "acetaminophen"],
+      "drugsB": ["paracetamol", "acetaminophen"],
+      "citation": "FDA Acetaminophen Hepatotoxicity Guidance (max 4,000 mg/24h adult limit)",
+      "englishWarning": "Duplicate ingredient alert: both this product and your stored medication contain Paracetamol (Acetaminophen). Taking both increases risk of severe liver toxicity.",
+      "pidginWarning": "Same medicine alert: this medicine and the one wey dey your list both get Paracetamol (Acetaminophen). If you swallow both, e fit spoil liver.",
+      "yorubaWarning": "Ikilo ilopo ogun: ogun yi ati eyi ti o wa ninu akojopo re ni Paracetamol (Acetaminophen). Lilo mejeji le fa ewu nla fun edo."
+    },
+    {
+      "ruleId": "INT-003",
+      "severity": "major",
+      "title": "NSAIDs (Ibuprofen / Diclofenac / Naproxen) + Anticoagulants",
+      "drugsA": ["ibuprofen", "diclofenac", "naproxen", "aspirin"],
+      "drugsB": ["warfarin", "apixaban", "rivaroxaban", "clopidogrel"],
+      "citation": "FDA DailyMed NSAID & Anticoagulant Bleeding Boxed Warning",
+      "englishWarning": "High bleeding risk: combining NSAID pain relievers (such as Ibuprofen, Diclofenac, Naproxen, or Aspirin) with blood thinners like Warfarin substantially elevates gastrointestinal and internal bleeding risk.",
+      "pidginWarning": "Serious bleeding warning: no mix pain drug like Ibuprofen, Diclofenac, or Aspirin with blood-thinning medicine like Warfarin — e fit cause heavy stomach or body bleeding.",
+      "yorubaWarning": "Ikilo eje jijo: ma se lo ogun irora bi Ibuprofen tabi Diclofenac pelu ogun ti n mu eje san bi Warfarin, o le fa eje jijo ninu ikun."
+    },
+    {
+      "ruleId": "INT-004",
+      "severity": "moderate",
+      "title": "NSAIDs + ACE Inhibitors / Diuretics (Kidney Stress)",
+      "drugsA": ["ibuprofen", "diclofenac", "naproxen"],
+      "drugsB": ["lisinopril", "enalapril", "ramipril", "losartan", "valsartan", "hydrochlorothiazide", "furosemide"],
+      "citation": "FDA DailyMed ACE Inhibitor & NSAID Renal Interaction Warning",
+      "englishWarning": "Blood pressure & kidney caution: regular NSAID use (Ibuprofen/Diclofenac) can blunt the effect of blood-pressure medicines like Lisinopril and strain kidney function, especially if dehydrated.",
+      "pidginWarning": "BP & kidney warning: Ibuprofen or Diclofenac fit reduce how BP drug like Lisinopril dey work and put stress for kidney. Ask pharmacist before you mix am.",
+      "yorubaWarning": "Ikilo ifunpa ati kidirin: ogun irora bi Ibuprofen le din agbara ogun ifunpa bi Lisinopril ku, o si le mu inira ba kidirin."
+    },
+    {
+      "ruleId": "INT-005",
+      "severity": "major",
+      "title": "Duplicate NSAID Stacking",
+      "drugsA": ["ibuprofen", "diclofenac", "naproxen"],
+      "drugsB": ["ibuprofen", "diclofenac", "naproxen"],
+      "citation": "FDA NSAID Gastric Ulcer & Cardiovascular Risk Guidance",
+      "englishWarning": "Duplicate NSAID warning: stacking multiple anti-inflammatory pain relievers (e.g., Ibuprofen plus Diclofenac) raises stomach ulcer and kidney injury risk without extra pain relief.",
+      "pidginWarning": "No double pain medicine: you already get another anti-inflammatory pain drug for your list (like Ibuprofen or Diclofenac). Joining two fit wound stomach and worry kidney.",
+      "yorubaWarning": "Ikilo ogun irora meji: lilo ogun irora NSAID meji papo bi Ibuprofen ati Diclofenac le fa ogbe inu ati isoro kidirin."
+    },
+    {
+      "ruleId": "INT-006",
+      "severity": "major",
+      "title": "Penicillin / Beta-Lactam Allergy Conflict",
+      "drugsA": ["amoxicillin", "clavulanate", "ampicillin", "flucloxacillin", "penicillin"],
+      "drugsB": ["penicillin", "penicillin allergy", "amoxicillin", "beta-lactam allergy"],
+      "citation": "WHO & FDA Anaphylaxis Cross-Reactivity Warning for Beta-Lactams",
+      "englishWarning": "Allergy alert: this antibiotic (Amoxicillin / Penicillin family) conflicts with your saved Penicillin allergy or exposure entry. Do not take without immediate medical confirmation.",
+      "pidginWarning": "Allergy danger: this Amoxicillin / Augmentin antibiotic belong to Penicillin family wey dey inside your allergy list. No take am until doktor confirm.",
+      "yorubaWarning": "Ikilo aleji pataki: ogun yi wa ninu ebi Penicillin ti o ti koo sinu akojopo aleji re. Ma se lo o lai gba imoran dokita."
+    },
+    {
+      "ruleId": "INT-007",
+      "severity": "major",
+      "title": "Metronidazole (Flagyl) + Warfarin / Alcohol",
+      "drugsA": ["metronidazole"],
+      "drugsB": ["warfarin", "alcohol", "disulfiram"],
+      "citation": "FDA Flagyl (Metronidazole) Prescribing Information",
+      "englishWarning": "Metronidazole interaction alert: Metronidazole can markedly increase Warfarin bleeding effects and causes severe nausea/flushing (disulfiram-like reaction) with alcohol.",
+      "pidginWarning": "Flagyl warning: Metronidazole (Flagyl) fit make Warfarin cause heavy bleeding, and e dey clash bad with alcohol (hot drink) — wait at least 3 days after finishing dose.",
+      "yorubaWarning": "Ikilo Flagyl: Metronidazole le mu ki Warfarin fa eje jijo pupo, o si le fa eebi ati riru inu ti a ba lo pelu oti lile."
+    },
+    {
+      "ruleId": "INT-008",
+      "severity": "major",
+      "title": "Ciprofloxacin + Theophylline / Tizanidine / QT Drugs",
+      "drugsA": ["ciprofloxacin"],
+      "drugsB": ["theophylline", "tizanidine", "warfarin", "glyburide"],
+      "citation": "FDA Cipro Prescribing Information (CYP1A2 Inhibition)",
+      "englishWarning": "Fluoroquinolone interaction warning: Ciprofloxacin strongly inhibits metabolism of drugs like Theophylline and Tizanidine, risking dangerous toxicity or severe drowsiness/low blood pressure.",
+      "pidginWarning": "Ciprofloxacin warning: Ciprofloxacin fit block body from clear Theophylline or Tizanidine well, make drug level rise dangerously inside blood.",
+      "yorubaWarning": "Ikilo Ciprofloxacin: o le fa ki iye ogun bi Theophylline tabi Tizanidine po ju ninu eje, eyi ti o le wu ewu."
+    },
+    {
+      "ruleId": "INT-009",
+      "severity": "moderate",
+      "title": "Ciprofloxacin + Polyvalent Cations (Iron / Calcium / Antacids)",
+      "drugsA": ["ciprofloxacin"],
+      "drugsB": ["calcium", "iron", "ferrous sulfate", "magnesium", "zinc", "antacid", "sucralfate"],
+      "citation": "FDA Cipro Absorption Chelation Guidance",
+      "englishWarning": "Reduced antibiotic absorption: Iron, Zinc, Calcium, or antacids bind Ciprofloxacin in the gut and stop the antibiotic from working. Separate doses by at least 2 hours before or 6 hours after.",
+      "pidginWarning": "Medicine blockage warning: blood tonic (Iron), Zinc, Calcium, or antacid no go let Ciprofloxacin work well if you take dem same time. Give 2 to 6 hours gap.",
+      "yorubaWarning": "Ikilo igba ogun: Iron, Zinc, tabi ogun ikun (antacid) le di Ciprofloxacin lowo ko ma sise daradara; fi wakati meji si mefa si aarin won."
+    },
+    {
+      "ruleId": "INT-010",
+      "severity": "moderate",
+      "title": "Amlodipine + High-Dose Simvastatin",
+      "drugsA": ["amlodipine"],
+      "drugsB": ["simvastatin"],
+      "citation": "FDA Simvastatin Dose Limitation with Amlodipine (max 20 mg/day)",
+      "englishWarning": "Statin muscle-toxicity caution: Amlodipine increases blood levels of Simvastatin, raising risk of muscle pain/myopathy if Simvastatin exceeds 20 mg daily.",
+      "pidginWarning": "Cholesterol & BP drug warning: Amlodipine fit increase Simvastatin level for blood and cause muscle pain if dose pass 20 mg per day. Check dose with pharmacist.",
+      "yorubaWarning": "Ikilo Simvastatin: Amlodipine le mu iye Simvastatin ninu eje pọ si, eyi ti o le fa irora isan ara ti o ba po ju 20mg lojumo."
+    },
+    {
+      "ruleId": "INT-011",
+      "severity": "moderate",
+      "title": "Omeprazole + Clopidogrel / Antiretrovirals",
+      "drugsA": ["omeprazole"],
+      "drugsB": ["clopidogrel", "atazanavir", "rilpivirine", "methotrexate"],
+      "citation": "FDA Clopidogrel Boxed Warning (CYP2C19) & HIV Drug-Interaction Guidelines",
+      "englishWarning": "Stomach-acid interaction warning: Omeprazole can reduce activation of Clopidogrel (heart protection) and reduce absorption of certain HIV antiretrovirals like Atazanavir or Rilpivirine.",
+      "pidginWarning": "Ulcer drug warning: Omeprazole fit reduce power of Clopidogrel heart medicine and fit affect how some HIV drugs dey absorb. Ask your clinic pharmacist for safe stomach alternative.",
+      "yorubaWarning": "Ikilo ogun ikun: Omeprazole le din agbara Clopidogrel tabi awon ogun HIV kan ku. Beere lowo onisegun oyinbo fun ogun ikun miran ti o rorun."
+    },
+    {
+      "ruleId": "INT-012",
+      "severity": "moderate",
+      "title": "Sedating Antihistamines + Alcohol / CNS Depressants",
+      "drugsA": ["chlorpheniramine", "diphenhydramine"],
+      "drugsB": ["alcohol", "diazepam", "codeine", "tramadol", "lorazepam"],
+      "citation": "FDA OTC Antihistamine CNS Depression Labeling",
+      "englishWarning": "Severe drowsiness warning: sedating antihistamines (like Chlorpheniramine / Piriton or Diphenhydramine) combined with alcohol or sleep/pain sedatives impair driving and breathing.",
+      "pidginWarning": "Heavy sleep warning: Piriton (Chlorpheniramine) or Benadryl plus hot drink or strong sleep/pain pill fit cause too much dizziness and danger if you drive.",
+      "yorubaWarning": "Ikilo oorun nla: Piriton tabi Diphenhydramine pelu oti lile tabi ogun oorun le fa oorun asiwere ati ewu lori opopona."
+    }
+  ]
+}
