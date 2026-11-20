@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import samplePacksJson from "../src/data/sample-packs.json";
 import { findRecordByRegNumber, getVerifiedRegistryRecords } from "../src/guard/greenbook-db";
 import { checkPrivateInteractions } from "../src/guard/interactions";
 import { verifyPackExtraction } from "../src/guard/verifier";
-import type { CabinetItem, PackExtraction } from "../src/types/verification";
+import type { CabinetItem, PackExtraction, SamplePackSpec } from "../src/types/verification";
 
 describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
   const fixedNow = new Date("2026-11-20T12:00:00Z");
@@ -126,5 +127,18 @@ describe("checkPrivateInteractions deterministic rules & static safety warnings"
     const ids = matches.map((m) => m.ruleId);
     expect(ids).toContain("INT-006");
     expect(ids).toContain("INT-002");
+  });
+});
+
+describe("sample-packs.json ground-truth verdicts", () => {
+  it("verifies every generated 1280x860 sample pack produces its exact expected verdict", () => {
+    const samples = samplePacksJson as SamplePackSpec[];
+    expect(samples).toHaveLength(4);
+    const fixedNow = new Date("2026-11-20T12:00:00Z");
+
+    for (const sample of samples) {
+      const report = verifyPackExtraction(sample.referenceExtraction, { now: fixedNow });
+      expect(report.verdict).toBe(sample.expectedVerdict);
+    }
   });
 });

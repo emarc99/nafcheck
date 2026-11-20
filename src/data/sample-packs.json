@@ -1,0 +1,91 @@
+[
+  {
+    "id": "sample-genuine-nigeria",
+    "title": "Genuine Lonart-DS (Active NAFDAC)",
+    "subtitle": "Active Greenbook #04-9927 \u00b7 Valid 2028 Expiry",
+    "expectedVerdict": "REGISTRY_VERIFIED",
+    "imagePath": "/samples/sample-genuine-nigeria.png",
+    "notes": "Real active Greenbook entry 04-9927 (Greenlife Pharmaceutical Limited).",
+    "referenceExtraction": {
+      "brandName": "Lonart-DS Tablets",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "dosageStrength": "80 mg; 480 mg",
+      "nafdacRegNumber": "04-9927",
+      "batchNumber": "LN2510A",
+      "manufacturingDate": "10/2025",
+      "expiryDate": "10/2028",
+      "manufacturerName": "Greenlife Pharmaceutical Limited",
+      "packagingAnomalies": []
+    }
+  },
+  {
+    "id": "sample-counterfeit-cloned",
+    "title": "Counterfeit Lonart-DS (Cloned Paracetamol NRN)",
+    "subtitle": "Suspected Clone \u00b7 Prints Real Paracetamol #A4-5363",
+    "expectedVerdict": "CLONED_NUMBER_SUSPECTED",
+    "imagePath": "/samples/sample-counterfeit-cloned.png",
+    "notes": "Uses stolen real Paracetamol NAFDAC number #A4-5363 (Zapar Extra Tablets) on an antimalarial carton.",
+    "referenceExtraction": {
+      "brandName": "Lonart-DS Antimalarial",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "dosageStrength": "80 mg / 480 mg",
+      "nafdacRegNumber": "A4-5363",
+      "batchNumber": "CF9941X",
+      "manufacturingDate": "02/2026",
+      "expiryDate": "02/2029",
+      "manufacturerName": "Greenlife Pharmaceutical Limited",
+      "packagingAnomalies": [
+        "Registration #A4-5363 prints under an antimalarial brand"
+      ]
+    }
+  },
+  {
+    "id": "sample-date-anomaly",
+    "title": "Expired Augmentin 625 mg (Past Expiry)",
+    "subtitle": "Real NAFDAC #04-1928 \u00b7 Expired EXP 05/2024",
+    "expectedVerdict": "EXPIRED_OR_DATE_ANOMALY",
+    "imagePath": "/samples/sample-date-anomaly.png",
+    "notes": "Real Greenbook #04-1928 with expired batch date (also triggers Penicillin allergy guard).",
+    "referenceExtraction": {
+      "brandName": "Augmentin 625 mg",
+      "genericIngredients": [
+        "Amoxicillin",
+        "Clavulanic Acid"
+      ],
+      "dosageStrength": "500 mg; 125 mg",
+      "nafdacRegNumber": "04-1928",
+      "batchNumber": "AUG2206",
+      "manufacturingDate": "06/2022",
+      "expiryDate": "05/2024",
+      "manufacturerName": "GlaxoSmithKline Consumer Nigeria PLC (GSK)",
+      "packagingAnomalies": []
+    }
+  },
+  {
+    "id": "sample-genuine-us-otc",
+    "title": "Genuine US Tylenol Extra Strength (OpenFDA NDC)",
+    "subtitle": "OpenFDA #50090-0005 \u00b7 Desk Verification Pack",
+    "expectedVerdict": "REGISTRY_VERIFIED",
+    "imagePath": "/samples/sample-genuine-us-otc.png",
+    "notes": "Real OpenFDA NDC 50090-0005 so US judges can compare against desk Acetaminophen/Paracetamol products.",
+    "referenceExtraction": {
+      "brandName": "TYLENOL Extra Strength",
+      "genericIngredients": [
+        "Acetaminophen"
+      ],
+      "dosageStrength": "500 mg",
+      "nafdacRegNumber": "50090-0005",
+      "batchNumber": "TYL2509",
+      "manufacturingDate": "09/2025",
+      "expiryDate": "09/2028",
+      "manufacturerName": "A-S Medication Solutions",
+      "packagingAnomalies": []
+    }
+  }
+]
