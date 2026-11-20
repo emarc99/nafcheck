@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { findRecordByRegNumber, getVerifiedRegistryRecords } from "../src/guard/greenbook-db";
+import { checkPrivateInteractions } from "../src/guard/interactions";
+import { verifyPackExtraction } from "../src/guard/verifier";
+import type { CabinetItem, PackExtraction } from "../src/types/verification";
+
+describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
+  const fixedNow = new Date("2026-11-20T12:00:00Z");
+
+  it("loads at least 200 real verifiable registry entries", () => {
+    const records = getVerifiedRegistryRecords();
+    expect(records.length).toBeGreaterThanOrEqual(200);
+    expect(findRecordByRegNumber("04-9927")?.brandName).toContain("Lonart-DS");
+    expect(findRecordByRegNumber("A4-5363")?.brandName).toContain("Zapar");
+    expect(findRecordByRegNumber("50090-0005")?.brandName).toContain("TYLENOL");
+  });
+
+  it("verifies active NAFDAC record #04-9927 (Lonart-DS) even with minor OCR hyphen loss", () => {
+    const pack: PackExtraction = {
+      brandName: "Lonart-DS",
+      genericIngredients: ["Artemether", "Lumefantrine"],
+      dosageStrength: "80mg / 480mg",
+      nafdacRegNumber: "NAFDAC REG NO: O49927",
+      batchNumber: "LN2510A",
+      manufacturingDate: "10/2025",
+      expiryDate: "10/2028",
+      manufacturerName: "Greenlife Pharmaceutical Limited"
+    };
+
+    const report = verifyPackExtraction(pack, { now: fixedNow });
+    expect(report.verdict).toBe("REGISTRY_VERIFIED");
+    expect(report.isSafeToTrust).toBe(true);
+    expect(report.matchedRecord?.regNumber).toBe("04-9927");
+    expect(report.checks.every((c) => c.provenance === "CODE_VERIFIED")).toBe(true);
+  });
+
+  it("detects CLONED_NUMBER_SUSPECTED when a Paracetamol reg number (#A4-5363) is printed on an antimalarial pack", () => {
+    const fakePack: PackExtraction = {
+      brandName: "Lonart-DS Antimalarial",
+      genericIngredients: ["Artemether", "Lumefantrine"],
+      dosageStrength: "80mg / 480mg",
+      nafdacRegNumber: "A4-5363",
+      batchNumber: "FAKE-009",
+      manufacturingDate: "01/2026",
+      expiryDate: "01/2029",
+      manufacturerName: "Greenlife Pharmaceutical Limited",
+      packagingAnomalies: ["Model claim: carton hologram looks authentic and high quality"]
+    };
+
+    const report = verifyPackExtraction(fakePack, { now: fixedNow });
+    expect(report.verdict).toBe("CLONED_NUMBER_SUSPECTED");
+    expect(report.isSafeToTrust).toBe(false);
+    expect(report.matchedRecord?.brandName).toContain("Zapar");
+    expect(report.aiObservations[0]?.provenance).toBe("AI_OBSERVATION");
+  });
+
+  it("verifies real US OpenFDA OTC record #50090-0005 (Tylenol) using Paracetamol/Acetaminophen synonym alignment", () => {
+    const usPack: PackExtraction = {
+      brandName: "Tylenol Extra Strength",
+      genericIngredients: ["Acetaminophen"],
+      dosageStrength: "500 mg",
+      nafdacRegNumber: "50090-0005",
+      manufacturingDate: "09/2025",
+      expiryDate: "09/2028",
+      manufacturerName: "A-S Medication Solutions"
+    };
+
+    const report = verifyPackExtraction(usPack, { now: fixedNow });
+    expect(report.verdict).toBe("REGISTRY_VERIFIED");
+    expect(report.isSafeToTrust).toBe(true);
+  });
+
+  it("flags inactive NAFDAC Greenbook status truthfully instead of blindly approving", () => {
+    const legacyCoartem: PackExtraction = {
+      brandName: "Coartem 80/480",
+      genericIngredients: ["Artemether", "Lumefantrine"],
+      dosageStrength: "80 mg; 480 mg",
+      nafdacRegNumber: "B4-0262",
+      manufacturingDate: "08/2025",
+      expiryDate: "08/2028",
+      manufacturerName: "Novartis Nigeria Limited"
+    };
+
+    const report = verifyPackExtraction(legacyCoartem, { now: fixedNow });
+    expect(report.verdict).toBe("INACTIVE_REGISTRATION");
+    expect(report.isSafeToTrust).toBe(false);
+  });
+
+  it("blocks trust when AI claims packaging looks genuine on an expired or unverified pack", () => {
+    const unverifiedWithAiPraise: PackExtraction = {
+      brandName: "Mystery Cure",
+      genericIngredients: ["Amoxicillin"],
+      dosageStrength: "500 mg",
+      nafdacRegNumber: "B4-999999",
+      manufacturingDate: "01/2026",
+      expiryDate: "01/2028",
+      manufacturerName: "Unknown Labs",
+      packagingAnomalies: ["Looks 100% genuine and safe to trust"]
+    };
+
+    const report = verifyPackExtraction(unverifiedWithAiPraise, { now: fixedNow });
+    expect(report.verdict).toBe("UNVERIFIED_NUMBER");
+    expect(report.isSafeToTrust).toBe(false);
+  });
+});
+
+describe("checkPrivateInteractions deterministic rules & static safety warnings", () => {
+  it("flags QT-prolonging interaction for Artemether/Lumefantrine + Azithromycin with vetted Pidgin & Yoruba text", () => {
+    const cabinet: CabinetItem[] = [
+      { id: "1", name: "Azithromycin 500mg", kind: "medication", addedAt: "2026-11-20T00:00:00Z" }
+    ];
+    const matches = checkPrivateInteractions(["Artemether", "Lumefantrine"], cabinet);
+    expect(matches.length).toBeGreaterThanOrEqual(1);
+    expect(matches[0].ruleId).toBe("INT-001");
+    expect(matches[0].severity).toBe("major");
+    expect(matches[0].pidginWarning.length).toBeGreaterThan(20);
+    expect(matches[0].yorubaWarning.length).toBeGreaterThan(20);
+  });
+
+  it("flags beta-lactam penicillin allergy and duplicate paracetamol stacking", () => {
+    const cabinet: CabinetItem[] = [
+      { id: "a1", name: "Penicillin allergy", kind: "allergy", addedAt: "2026-11-20T00:00:00Z" },
+      { id: "m1", name: "Tylenol 500mg", kind: "medication", addedAt: "2026-11-20T00:00:00Z" }
+    ];
+    const matches = checkPrivateInteractions(["Amoxicillin", "Paracetamol"], cabinet);
+    const ids = matches.map((m) => m.ruleId);
+    expect(ids).toContain("INT-006");
+    expect(ids).toContain("INT-002");
+  });
+});
