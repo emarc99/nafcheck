@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg-alabaster: #f8fafc;
+  --ink-obsidian: #0f172a;
+  --accent-emerald: #059669;
+  --forensic-crimson: #dc2626;
+  --caution-amber: #d97706;
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-obsidian);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-mono-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
