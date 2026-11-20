@@ -79,10 +79,14 @@ export async function runPrivateInteractionGuard(params: {
         }
       });
       const result = await privateModel.generateContent(prompt);
+      const text = result.response.text().trim();
+      if (!text || text.includes("On-device model is not available")) {
+        throw new Error("On-device model stub unavailable");
+      }
       const latencyMs = Math.round(performance.now() - t0);
       return {
         matches,
-        canonicalEnglishSummary: result.response.text().trim(),
+        canonicalEnglishSummary: text,
         telemetry: {
           feature: "Private Interaction Guard",
           mode: "ONLY_ON_DEVICE",
@@ -108,21 +112,25 @@ export async function runPrivateInteractionGuard(params: {
           expectedOutputs: [{ type: "text", languages: ["en"] }]
         });
         try {
-          const text = await session.prompt([{ role: "user", content: [{ type: "text", value: prompt }] }]);
-          return {
-            matches,
-            canonicalEnglishSummary: text.trim(),
-            telemetry: {
-              feature: "Private Interaction Guard",
-              mode: "ONLY_ON_DEVICE (Direct Chrome Nano)",
-              inferenceSource: "ON_DEVICE",
-              modelName: "chrome-gemini-nano",
-              latencyMs: Math.round(performance.now() - t0),
-              cloudBytesSent: 0,
-              timestamp: new Date().toISOString(),
-              note: "Zero bytes left the browser."
-            }
-          };
+          const text = (
+            await session.prompt([{ role: "user", content: [{ type: "text", value: prompt }] }])
+          ).trim();
+          if (text && !text.includes("On-device model is not available")) {
+            return {
+              matches,
+              canonicalEnglishSummary: text,
+              telemetry: {
+                feature: "Private Interaction Guard",
+                mode: "ONLY_ON_DEVICE (Direct Chrome Nano)",
+                inferenceSource: "ON_DEVICE",
+                modelName: "chrome-gemini-nano",
+                latencyMs: Math.round(performance.now() - t0),
+                cloudBytesSent: 0,
+                timestamp: new Date().toISOString(),
+                note: "Zero bytes left the browser."
+              }
+            };
+          }
         } finally {
           session.destroy();
         }

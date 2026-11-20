@@ -1,6 +1,10 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
-import { getAI, GoogleAIBackend, type AI } from "firebase/ai";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+import { AgentPlatformBackend, getAI, GoogleAIBackend, type AI } from "firebase/ai";
+import {
+  CustomProvider,
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider
+} from "firebase/app-check";
 import { fetchAndActivate, getRemoteConfig, getString } from "firebase/remote-config";
 
 const PLACEHOLDER_RE = /^(your-|000000|placeholder|$)/i;
@@ -36,17 +40,29 @@ export function getFirebaseApp(): FirebaseApp | null {
   const app = getApps().length > 0 ? getApp() : initializeApp(cfg);
 
   if (!appCheckInitialized && typeof window !== "undefined") {
-    const debugToken = import.meta.env.VITE_APPCHECK_DEBUG_TOKEN;
-    if (debugToken && window.location.hostname === "localhost") {
-      (window as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
-        debugToken === "true" ? true : debugToken;
+    const isLocalhost =
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    const rawDebugToken = String(import.meta.env.VITE_APPCHECK_DEBUG_TOKEN ?? "").trim();
+    const isLocalDebug = Boolean(rawDebugToken) && isLocalhost;
+
+    if (isLocalDebug) {
+      (
+        window as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }
+      ).FIREBASE_APPCHECK_DEBUG_TOKEN = rawDebugToken === "true" ? true : rawDebugToken;
     }
 
-    const siteKey = import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY ?? "";
-    if (siteKey && !PLACEHOLDER_RE.test(siteKey)) {
+    const siteKey = String(import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY ?? "").trim();
+    const hasSiteKey = Boolean(siteKey) && !PLACEHOLDER_RE.test(siteKey);
+
+    if (hasSiteKey || isLocalDebug) {
       try {
+        const provider = hasSiteKey
+          ? new ReCaptchaEnterpriseProvider(siteKey)
+          : new CustomProvider({
+              getToken: () => Promise.reject(new Error("App Check debug mode only"))
+            });
         initializeAppCheck(app, {
-          provider: new ReCaptchaEnterpriseProvider(siteKey),
+          provider,
           isTokenAutoRefreshEnabled: true
         });
         appCheckInitialized = true;
@@ -63,7 +79,11 @@ export function getFirebaseAI(): AI | null {
   if (aiInstance) return aiInstance;
   const app = getFirebaseApp();
   if (!app) return null;
-  aiInstance = getAI(app, { backend: new GoogleAIBackend() });
+  const backend =
+    import.meta.env.VITE_FIREBASE_AI_BACKEND === "agentplatform"
+      ? new AgentPlatformBackend()
+      : new GoogleAIBackend();
+  aiInstance = getAI(app, { backend });
   return aiInstance;
 }
 

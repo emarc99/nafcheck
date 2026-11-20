@@ -73,11 +73,15 @@ export async function draftMedSafetyReport(params: {
       });
 
       const result = await model.generateContent(prompt);
+      const text = result.response.text().trim();
+      if (!text || text.includes("On-device model is not available")) {
+        throw new Error("On-device model stub unavailable");
+      }
       const latencyMs = Math.round(performance.now() - t0);
       const onDevice = result.response.inferenceSource === InferenceSource.ON_DEVICE;
 
       return {
-        draftBody: result.response.text().trim(),
+        draftBody: text,
         telemetry: {
           feature: "Med Safety Report Drafter",
           mode: "PREFER_IN_CLOUD",
@@ -104,19 +108,23 @@ export async function draftMedSafetyReport(params: {
           expectedOutputs: [{ type: "text", languages: ["en"] }]
         });
         try {
-          const text = await session.prompt([{ role: "user", content: [{ type: "text", value: prompt }] }]);
-          return {
-            draftBody: text.trim(),
-            telemetry: {
-              feature: "Med Safety Report Drafter",
-              mode: "PREFER_IN_CLOUD -> ON_DEVICE Fallback",
-              inferenceSource: "ON_DEVICE",
-              modelName: "chrome-gemini-nano",
-              latencyMs: Math.round(performance.now() - t0),
-              cloudBytesSent: 0,
-              timestamp: new Date().toISOString()
-            }
-          };
+          const text = (
+            await session.prompt([{ role: "user", content: [{ type: "text", value: prompt }] }])
+          ).trim();
+          if (text && !text.includes("On-device model is not available")) {
+            return {
+              draftBody: text,
+              telemetry: {
+                feature: "Med Safety Report Drafter",
+                mode: "PREFER_IN_CLOUD -> ON_DEVICE Fallback",
+                inferenceSource: "ON_DEVICE",
+                modelName: "chrome-gemini-nano",
+                latencyMs: Math.round(performance.now() - t0),
+                cloudBytesSent: 0,
+                timestamp: new Date().toISOString()
+              }
+            };
+          }
         } finally {
           session.destroy();
         }
