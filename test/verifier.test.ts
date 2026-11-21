@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import realPacksJson from "../src/data/real-packs.json";
 import samplePacksJson from "../src/data/sample-packs.json";
 import { findRecordByRegNumber, getVerifiedRegistryRecords } from "../src/guard/greenbook-db";
 import { checkPrivateInteractions } from "../src/guard/interactions";
@@ -130,7 +131,7 @@ describe("checkPrivateInteractions deterministic rules & static safety warnings"
   });
 });
 
-describe("sample-packs.json ground-truth verdicts", () => {
+describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
   it("verifies every generated 1280x860 sample pack produces its exact expected verdict", () => {
     const samples = samplePacksJson as SamplePackSpec[];
     expect(samples).toHaveLength(4);
@@ -140,5 +141,43 @@ describe("sample-packs.json ground-truth verdicts", () => {
       const report = verifyPackExtraction(sample.referenceExtraction, { now: fixedNow });
       expect(report.verdict).toBe(sample.expectedVerdict);
     }
+  });
+
+  it("verifies all 3 real physical medicine packs against expanded Greenbook & rules", () => {
+    const reals = realPacksJson as SamplePackSpec[];
+    expect(reals).toHaveLength(3);
+    const nov21 = new Date("2026-11-21T12:00:00Z");
+
+    const deDeons = reals.find((p) => p.id === "real-dedeons-syrup")!;
+    const deReport = verifyPackExtraction(deDeons.referenceExtraction, { now: nov21 });
+    expect(deReport.verdict).toBe("INACTIVE_REGISTRATION");
+    expect(deReport.matchedRecord?.id).toBe("nafdac-5594");
+    expect(deReport.checks.find((c) => c.id === "cloned-number-forensics")?.status).toBe("PASS");
+
+    const erixyn = reals.find((p) => p.id === "real-erixyn-500")!;
+    const erixynReport = verifyPackExtraction(erixyn.referenceExtraction, { now: nov21 });
+    expect(erixynReport.verdict).toBe("UNVERIFIED_NUMBER");
+    expect(erixynReport.checks.find((c) => c.id === "shelf-life-math")?.status).toBe("WARN");
+
+    const mbPara = reals.find((p) => p.id === "real-mb-paracetamol")!;
+    const mbReport = verifyPackExtraction(mbPara.referenceExtraction, { now: nov21 });
+    expect(mbReport.verdict).toBe("FORMAT_INVALID");
+    expect(mbReport.checks.find((c) => c.id === "shelf-life-math")?.status).toBe("PASS");
+  });
+
+  it("detects real-pack interactions (Erythromycin + Coartem INT-001, Warfarin INT-013, French Paracétamol INT-002)", () => {
+    const cabinet: CabinetItem[] = [
+      { id: "c1", name: "Coartem 80/480", kind: "medication", addedAt: "2026-11-21T00:00:00Z" },
+      { id: "c2", name: "Warfarin 5mg", kind: "medication", addedAt: "2026-11-21T00:00:00Z" },
+      { id: "c3", name: "Tylenol 500mg", kind: "medication", addedAt: "2026-11-21T00:00:00Z" }
+    ];
+
+    const eryMatches = checkPrivateInteractions(["Erythromycin Stearate"], cabinet);
+    const eryIds = eryMatches.map((m) => m.ruleId);
+    expect(eryIds).toContain("INT-001");
+    expect(eryIds).toContain("INT-013");
+
+    const paraMatches = checkPrivateInteractions(["Paracétamol"], cabinet);
+    expect(paraMatches.map((m) => m.ruleId)).toContain("INT-002");
   });
 });

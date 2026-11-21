@@ -1,0 +1,76 @@
+[
+  {
+    "id": "real-dedeons-syrup",
+    "title": "De-Deon's Syrup (Real · 2 Sides)",
+    "subtitle": "Real NAFDAC #04-4042 · Greenbook Inactive",
+    "expectedVerdict": "INACTIVE_REGISTRATION",
+    "imagePath": "/samples/real/dedeons-front.jpg",
+    "secondaryImagePath": "/samples/real/dedeons-side.jpg",
+    "isRealPhoto": true,
+    "notes": "Real physical carton photographed across 2 sides: Front displays Daily-Need Industries Limited & NAFDAC Reg. No. 04-4042; Side dot-matrix prints BATCH 060336, MFG MAY 2026, EXP APR 2029. Live Greenbook record nafdac-5594 shows status Inactive.",
+    "referenceExtraction": {
+      "brandName": "DE-DEON'S Syrup of Haemoglobin Vitamin B12",
+      "genericIngredients": [
+        "Haemoglobin",
+        "Cyanocobalamin (Vitamin B12)"
+      ],
+      "dosageStrength": "16.0% w/v; 0.0001% w/v",
+      "nafdacRegNumber": "04-4042",
+      "batchNumber": "060336",
+      "manufacturingDate": "MAY 2026",
+      "expiryDate": "APR 2029",
+      "manufacturerName": "Daily-Need Industries Limited",
+      "packagingAnomalies": []
+    }
+  },
+  {
+    "id": "real-erixyn-500",
+    "title": "Erixyn 500 (Real · 2 Sides)",
+    "subtitle": "Real #A4-4392 · EXP 11/2026 · Not in Greenbook",
+    "expectedVerdict": "UNVERIFIED_NUMBER",
+    "imagePath": "/samples/real/erixyn-front.jpg",
+    "secondaryImagePath": "/samples/real/erixyn-back.jpg",
+    "isRealPhoto": true,
+    "notes": "Real physical antibiotic carton across 2 sides: Front prints A4-4392 + MAS 1393 scratch sticker; Back prints Batch VP03306, MFG 12/2023, EXP 11/2026, Vinco Pharmaceuticals Nigeria Limited / McW Healthcare (P) Ltd. A4-4392 returns 0 rows on live Greenbook.",
+    "referenceExtraction": {
+      "brandName": "ERIXYN 500",
+      "genericIngredients": [
+        "Erythromycin Stearate"
+      ],
+      "dosageStrength": "500 mg",
+      "nafdacRegNumber": "A4-4392",
+      "batchNumber": "VP03306",
+      "manufacturingDate": "12/2023",
+      "expiryDate": "11/2026",
+      "manufacturerName": "Vinco Pharmaceuticals Nigeria Limited / McW Healthcare (P) Ltd.",
+      "packagingAnomalies": [
+        "MAS scratch-off 1393 sticker present on front carton"
+      ]
+    }
+  },
+  {
+    "id": "real-mb-paracetamol",
+    "title": "M&B Paracetamol (Real · French + Stamp)",
+    "subtitle": "Real 500mg · BN B250064 · EXP 12 2029",
+    "expectedVerdict": "FORMAT_INVALID",
+    "imagePath": "/samples/real/mb-paracetamol-front.jpg",
+    "secondaryImagePath": "/samples/real/mb-paracetamol-expiry.jpg",
+    "isRealPhoto": true,
+    "notes": "Real dual-language May & Baker carton photographed on the French front face (Paracétamol 500mg B.P.) and end-flap stamp (BN B250064, MFD 01 2025, EXP 12 2029). No NAFDAC Reg No is printed on these faces (check the English face).",
+    "referenceExtraction": {
+      "brandName": "M&B Paracetamol",
+      "genericIngredients": [
+        "Paracétamol"
+      ],
+      "dosageStrength": "500 mg",
+      "nafdacRegNumber": "",
+      "batchNumber": "B250064",
+      "manufacturingDate": "01 2025",
+      "expiryDate": "12 2029",
+      "manufacturerName": "May & Baker Nigeria PLC",
+      "packagingAnomalies": [
+        "French face and end-flap uploaded; flip to English panel for NAFDAC Reg No"
+      ]
+    }
+  }
+]

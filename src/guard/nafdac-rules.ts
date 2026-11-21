@@ -10,7 +10,10 @@ const INGREDIENT_ALIASES: Record<string, string> = {
   chlorphenamine: "chlorpheniramine",
   aciclovir: "acyclovir",
   coartem: "artemether/lumefantrine",
-  lonart: "artemether/lumefantrine"
+  lonart: "artemether/lumefantrine",
+  cyanocobalamin: "vitamin b12",
+  hemoglobin: "haemoglobin",
+  "vitamin b 12": "vitamin b12"
 };
 
 const SALT_SUFFIXES = [
@@ -19,6 +22,16 @@ const SALT_SUFFIXES = [
   "dihydrate",
   "monohydrate",
   "anhydrous",
+  "stearate",
+  "estolate",
+  "ethylsuccinate",
+  "bp",
+  "usp",
+  "tablets",
+  "tablet",
+  "capsules",
+  "capsule",
+  "syrup",
   "sodium",
   "potassium",
   "calcium",
@@ -241,8 +254,8 @@ export function parsePackDate(raw?: string, boundary: "start" | "end" = "end"): 
     return new Date(Date.UTC(year, month, day, boundary === "end" ? 23 : 0, 59, 59));
   }
 
-  // MM/YYYY or MM-YYYY
-  m = s.match(/^(\d{1,2})[-/](\d{4})$/);
+  // MM/YYYY, MM-YYYY, MM.YYYY, or MM YYYY
+  m = s.match(/^(\d{1,2})[\s./-]+(\d{4})$/);
   if (m) {
     const month = Number(m[1]) - 1;
     const year = Number(m[2]);
@@ -252,8 +265,8 @@ export function parsePackDate(raw?: string, boundary: "start" | "end" = "end"): 
       : new Date(Date.UTC(year, month, 1, 0, 0, 0));
   }
 
-  // YYYY-MM or YYYY/MM
-  m = s.match(/^(\d{4})[-/](\d{1,2})$/);
+  // YYYY-MM, YYYY/MM, YYYY.MM, or YYYY MM
+  m = s.match(/^(\d{4})[\s./-]+(\d{1,2})$/);
   if (m) {
     const year = Number(m[1]);
     const month = Number(m[2]) - 1;
@@ -280,6 +293,7 @@ export function parsePackDate(raw?: string, boundary: "start" | "end" = "end"): 
 export interface DateEvaluationResult {
   valid: boolean;
   expired: boolean;
+  expiringSoon: boolean;
   impossibleOrder: boolean;
   implausibleShelfLife: boolean;
   parsedMfg: string | null;
@@ -299,6 +313,7 @@ export function evaluateDates(
     return {
       valid: false,
       expired: false,
+      expiringSoon: false,
       impossibleOrder: false,
       implausibleShelfLife: false,
       parsedMfg: mfg ? mfg.toISOString().slice(0, 10) : null,
@@ -309,7 +324,10 @@ export function evaluateDates(
     };
   }
 
-  const expired = exp.getTime() < now.getTime();
+  const msRemaining = exp.getTime() - now.getTime();
+  const expired = msRemaining < 0;
+  const daysRemaining = Math.max(0, Math.ceil(msRemaining / (1000 * 60 * 60 * 24)));
+  const expiringSoon = !expired && msRemaining <= 30 * 24 * 60 * 60 * 1000;
   const impossibleOrder = Boolean(mfg && mfg.getTime() > exp.getTime());
   const yearsDiff = mfg ? (exp.getTime() - mfg.getTime()) / (1000 * 60 * 60 * 24 * 365.25) : 0;
   const implausibleShelfLife = Boolean(mfg && yearsDiff > 5.25);
@@ -324,6 +342,7 @@ export function evaluateDates(
   return {
     valid: issues.length === 0,
     expired,
+    expiringSoon,
     impossibleOrder,
     implausibleShelfLife,
     parsedMfg: mfg ? mfg.toISOString().slice(0, 10) : null,
@@ -331,14 +350,18 @@ export function evaluateDates(
     message:
       issues.length > 0
         ? issues.join("; ")
-        : `Expiry ${exp.toISOString().slice(0, 10)} is valid and within normal shelf life.`
+        : expiringSoon
+          ? `Batch expires soon on ${exp.toISOString().slice(0, 10)} (${daysRemaining} day${daysRemaining === 1 ? "" : "s"} remaining). Inspect before purchase.`
+          : `Expiry ${exp.toISOString().slice(0, 10)} is valid and within normal shelf life.`
   };
 }
 
 export function normalizeIngredient(raw: string): string {
   let clean = String(raw ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/\([^)]*\)/g, " ") // strip "(Amoxicillin Trihydrate)"
+    .replace(/\([^)]*\)/g, " ") // strip "(Amoxicillin Trihydrate)" or "(Vitamin B12)"
     .replace(/[^a-z0-9\s/-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

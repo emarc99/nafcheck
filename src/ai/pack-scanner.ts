@@ -5,7 +5,7 @@ import {
   Schema,
   type Part
 } from "firebase/ai";
-import type { InferenceTelemetry, PackExtraction, RoutingMode } from "../types/verification";
+import type { InferenceTelemetry, PackExtraction, RoutingMode, ScanImageInput } from "../types/verification";
 import { getConfiguredCloudModel, getFirebaseAI } from "./firebase";
 
 export const packExtractSchema = Schema.object({
@@ -47,10 +47,17 @@ const CHROME_JSON_CONSTRAINT = {
   ]
 };
 
-const EXTRACTION_PROMPT = [
+const SINGLE_SIDE_PROMPT = [
   "Inspect this medicine packaging image carefully and return structured JSON.",
   "Read NAFDAC Reg No or US NDC character-by-character without guessing missing digits.",
   "Use empty string when a text field is not visible and empty array when ingredients or anomalies are absent."
+].join(" ");
+
+const MULTI_SIDE_PROMPT = [
+  "Inspect ALL attached sides of this same physical medicine carton and merge all visible text into ONE JSON object",
+  "(combine Brand, Active Ingredients, and NAFDAC Reg No / US NDC from one side with Batch No, MFG Date, EXP Date, and Manufacturer from the other side).",
+  "Read digits character-by-character without guessing missing digits.",
+  "Use empty string when a text field is not visible on any attached side and empty array when ingredients or anomalies are absent."
 ].join(" ");
 
 function sanitizeExtraction(raw: Partial<PackExtraction>): PackExtraction {
@@ -83,12 +90,29 @@ function parseJsonResponse(rawText: string): PackExtraction {
 }
 
 export async function scanPackWithHybridAI(params: {
-  base64Data: string;
-  mimeType: "image/jpeg" | "image/png";
+  images?: ScanImageInput[];
+  base64Data?: string;
+  mimeType?: "image/jpeg" | "image/png";
   simulateOffline?: boolean;
   routingMode?: RoutingMode;
 }): Promise<{ extraction: PackExtraction; telemetry: InferenceTelemetry }> {
-  const { base64Data, mimeType, simulateOffline = false, routingMode } = params;
+  const { images, base64Data, mimeType, simulateOffline = false, routingMode } = params;
+  const imageList: ScanImageInput[] =
+    images && images.length > 0
+      ? images
+      : base64Data
+        ? [{ base64Data, mimeType: mimeType ?? "image/jpeg" }]
+        : [];
+  if (imageList.length === 0) {
+    throw new Error("No pack image supplied for scanning.");
+  }
+
+  const promptText = imageList.length > 1 ? MULTI_SIDE_PROMPT : SINGLE_SIDE_PROMPT;
+  const totalBytes = imageList.reduce(
+    (sum, img) => sum + Math.round((img.base64Data.length * 3) / 4),
+    0
+  );
+
   const effectiveMode: RoutingMode = routingMode ?? (simulateOffline ? "blackout" : "auto");
   const ai = getFirebaseAI();
   const cloudModelName = getConfiguredCloudModel(
@@ -112,35 +136,50 @@ export async function scanPackWithHybridAI(params: {
           ? InferenceMode.ONLY_IN_CLOUD
           : InferenceMode.PREFER_ON_DEVICE;
 
-    const model = getGenerativeModel(ai, {
-      mode,
-      inCloudParams: {
-        model: cloudModelName,
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: packExtractSchema
-        }
-      },
-      onDeviceParams: {
-        createOptions: {
-          expectedInputs: [{ type: "image" }, { type: "text" }],
-          expectedOutputs: [{ type: "text", languages: ["en"] }]
-        },
-        promptOptions: {
-          responseConstraint: packExtractSchema
-        }
-      }
-    });
+    const model =
+      effectiveMode === "cloud"
+        ? getGenerativeModel(ai, {
+            mode,
+            inCloudParams: {
+              model: cloudModelName,
+              generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: packExtractSchema
+              }
+            }
+          })
+        : getGenerativeModel(ai, {
+            mode,
+            inCloudParams: {
+              model: cloudModelName,
+              generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: packExtractSchema
+              }
+            },
+            onDeviceParams: {
+              createOptions: {
+                expectedInputs: [{ type: "image" }, { type: "text" }],
+                expectedOutputs: [{ type: "text", languages: ["en"] }]
+              },
+              promptOptions: {
+                responseConstraint: packExtractSchema
+              }
+            }
+          });
 
     const parts: Array<string | Part> = [
-      EXTRACTION_PROMPT,
-      {
-        type: "inlineData",
-        inlineData: {
-          data: base64Data,
-          mimeType
-        }
-      }
+      promptText,
+      ...imageList.map(
+        (img) =>
+          ({
+            type: "inlineData",
+            inlineData: {
+              data: img.base64Data,
+              mimeType: img.mimeType
+            }
+          }) as Part
+      )
     ];
 
     const result = await model.generateContent(parts);
@@ -151,7 +190,7 @@ export async function scanPackWithHybridAI(params: {
     return {
       extraction,
       telemetry: {
-        feature: "Pack Forensics Scanner",
+        feature: `Pack Forensics Scanner (${imageList.length} ${imageList.length > 1 ? "sides" : "side"})`,
         mode:
           effectiveMode === "blackout"
             ? "ONLY_ON_DEVICE (Blackout)"
@@ -161,7 +200,7 @@ export async function scanPackWithHybridAI(params: {
         inferenceSource: onDevice ? "ON_DEVICE" : "IN_CLOUD",
         modelName: onDevice ? "chrome-gemini-nano" : cloudModelName,
         latencyMs,
-        cloudBytesSent: onDevice ? 0 : Math.round((base64Data.length * 3) / 4),
+        cloudBytesSent: onDevice ? 0 : totalBytes,
         timestamp: new Date().toISOString()
       }
     };
@@ -183,9 +222,13 @@ export async function scanPackWithHybridAI(params: {
     );
   }
 
-  const res = await fetch(`data:${mimeType};base64,${base64Data}`);
-  const blob = await res.blob();
-  const bitmap = await createImageBitmap(blob);
+  const bitmaps = await Promise.all(
+    imageList.map(async (img) => {
+      const res = await fetch(`data:${img.mimeType};base64,${img.base64Data}`);
+      const blob = await res.blob();
+      return createImageBitmap(blob);
+    })
+  );
   const session = await window.LanguageModel.create({
     expectedInputs: [{ type: "image" }, { type: "text" }],
     expectedOutputs: [{ type: "text", languages: ["en"] }]
@@ -197,8 +240,8 @@ export async function scanPackWithHybridAI(params: {
         {
           role: "user",
           content: [
-            { type: "text", value: EXTRACTION_PROMPT },
-            { type: "image", value: bitmap }
+            { type: "text", value: promptText },
+            ...bitmaps.map((bitmap) => ({ type: "image" as const, value: bitmap }))
           ]
         }
       ],
@@ -210,7 +253,7 @@ export async function scanPackWithHybridAI(params: {
     return {
       extraction,
       telemetry: {
-        feature: "Pack Forensics Scanner",
+        feature: `Pack Forensics Scanner (${imageList.length} ${imageList.length > 1 ? "sides" : "side"})`,
         mode: simulateOffline ? "ONLY_ON_DEVICE (Blackout)" : "PREFER_ON_DEVICE (Direct Chrome Nano)",
         inferenceSource: "ON_DEVICE",
         modelName: "chrome-gemini-nano",
@@ -221,6 +264,6 @@ export async function scanPackWithHybridAI(params: {
     };
   } finally {
     session.destroy();
-    bitmap.close();
+    bitmaps.forEach((b) => b.close());
   }
 }

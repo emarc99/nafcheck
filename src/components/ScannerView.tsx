@@ -1,7 +1,23 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { Camera, Crop, FileSearch, Play, RotateCcw, StopCircle, Upload } from "lucide-react";
+import {
+  Camera,
+  Crop,
+  FileSearch,
+  Play,
+  RotateCcw,
+  RotateCw,
+  StopCircle,
+  Upload,
+  X
+} from "lucide-react";
+import realPacksJson from "../data/real-packs.json";
 import samplePacksJson from "../data/sample-packs.json";
-import type { PackExtraction, RoutingMode, SamplePackSpec } from "../types/verification";
+import type {
+  PackExtraction,
+  RoutingMode,
+  SamplePackSpec,
+  ScanImageInput
+} from "../types/verification";
 
 interface CropBox {
   x: number;
@@ -10,6 +26,24 @@ interface CropBox {
   h: number;
 }
 
+type RotationDeg = 0 | 90 | 180 | 270;
+
+interface PanelSlot {
+  img: HTMLImageElement | null;
+  label: string;
+  rotation: RotationDeg;
+  cropBox: CropBox | null;
+}
+
+const EMPTY_SLOT: PanelSlot = {
+  img: null,
+  label: "",
+  rotation: 0,
+  cropBox: null
+};
+
+const SLOT_TITLES: [string, string] = ["Side 1: Front / NAFDAC", "Side 2: Back / Stamp"];
+
 interface ScannerViewProps {
   scanning: boolean;
   scanError: string | null;
@@ -17,12 +51,35 @@ interface ScannerViewProps {
   activeExtraction: PackExtraction;
   selectedSampleId: string | null;
   onSelectSample: (sample: SamplePackSpec) => void;
-  onRunHybridScan: (payload: { base64Data: string; mimeType: "image/jpeg" | "image/png" }) => void;
+  onRunHybridScan: (payload: { images: ScanImageInput[] }) => void;
   onRunManualInspect: (extraction: PackExtraction) => void;
 }
 
 const samples = samplePacksJson as SamplePackSpec[];
-const MAX_FULL_FRAME_DIM = 768;
+const realPacks = realPacksJson as SamplePackSpec[];
+const ALL_PACKS: SamplePackSpec[] = [...samples, ...realPacks];
+
+function getOrientedSize(img: HTMLImageElement, rotation: RotationDeg) {
+  const swap = rotation === 90 || rotation === 270;
+  return {
+    width: swap ? img.naturalHeight : img.naturalWidth,
+    height: swap ? img.naturalWidth : img.naturalHeight
+  };
+}
+
+function drawOrientedImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  rotation: RotationDeg,
+  orientedW: number,
+  orientedH: number
+) {
+  ctx.save();
+  ctx.translate(orientedW / 2, orientedH / 2);
+  ctx.rotate((rotation * Math.PI) / 180);
+  ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+  ctx.restore();
+}
 
 export function ScannerView({
   scanning,
@@ -37,11 +94,10 @@ export function ScannerView({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const imageRef = useRef<HTMLImageElement | null>(null);
+  const syncedSampleIdRef = useRef<string | null>(null);
 
-  const [imageLabel, setImageLabel] = useState<string>("No pack image loaded yet");
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [cropBox, setCropBox] = useState<CropBox | null>(null);
+  const [slots, setSlots] = useState<[PanelSlot, PanelSlot]>([EMPTY_SLOT, EMPTY_SLOT]);
+  const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
@@ -50,6 +106,11 @@ export function ScannerView({
   const [elapsedMs, setElapsedMs] = useState(0);
 
   const [draft, setDraft] = useState<PackExtraction>(activeExtraction);
+
+  const currentSlot = slots[activeSlot];
+  const loadedCount = Number(Boolean(slots[0].img)) + Number(Boolean(slots[1].img));
+  const anyImageLoaded = loadedCount > 0;
+  const maxFullFrameDim = loadedCount > 1 ? 640 : 768;
 
   useEffect(() => {
     setDraft(activeExtraction);
@@ -73,13 +134,14 @@ export function ScannerView({
     };
   }, []);
 
-  function drawCanvas() {
+  useEffect(() => {
     const canvas = canvasRef.current;
-    const img = imageRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const slot = slots[activeSlot];
+    const img = slot.img;
     if (!img) {
       canvas.width = 640;
       canvas.height = 360;
@@ -89,70 +151,118 @@ export function ScannerView({
       ctx.font = "14px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(
-        "Select a sample pack below, upload a photo, or capture via webcam",
+        activeSlot === 0
+          ? "Select a pack below, upload Side 1 (Front/NAFDAC), or capture via webcam"
+          : "Optional Side 2: Upload Back/Stamp face to merge EXP & Batch in one scan",
         canvas.width / 2,
         canvas.height / 2
       );
       return;
     }
 
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    ctx.drawImage(img, 0, 0);
+    const { width: orientedW, height: orientedH } = getOrientedSize(img, slot.rotation);
+    canvas.width = orientedW;
+    canvas.height = orientedH;
+    drawOrientedImage(ctx, img, slot.rotation, orientedW, orientedH);
 
-    if (cropBox && cropBox.w > 12 && cropBox.h > 12) {
+    if (slot.cropBox && slot.cropBox.w > 12 && slot.cropBox.h > 12) {
       ctx.save();
       ctx.fillStyle = "rgba(9, 9, 11, 0.58)";
-      ctx.fillRect(0, 0, canvas.width, cropBox.y);
-      ctx.fillRect(0, cropBox.y + cropBox.h, canvas.width, canvas.height - (cropBox.y + cropBox.h));
-      ctx.fillRect(0, cropBox.y, cropBox.x, cropBox.h);
-      ctx.fillRect(cropBox.x + cropBox.w, cropBox.y, canvas.width - (cropBox.x + cropBox.w), cropBox.h);
+      ctx.fillRect(0, 0, canvas.width, slot.cropBox.y);
+      ctx.fillRect(
+        0,
+        slot.cropBox.y + slot.cropBox.h,
+        canvas.width,
+        canvas.height - (slot.cropBox.y + slot.cropBox.h)
+      );
+      ctx.fillRect(0, slot.cropBox.y, slot.cropBox.x, slot.cropBox.h);
+      ctx.fillRect(
+        slot.cropBox.x + slot.cropBox.w,
+        slot.cropBox.y,
+        canvas.width - (slot.cropBox.x + slot.cropBox.w),
+        slot.cropBox.h
+      );
       ctx.strokeStyle = "#00E676";
       ctx.lineWidth = Math.max(4, Math.round(canvas.width / 220));
-      ctx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
+      ctx.strokeRect(slot.cropBox.x, slot.cropBox.y, slot.cropBox.w, slot.cropBox.h);
       ctx.restore();
     }
-  }
+  }, [slots, activeSlot]);
 
-  useEffect(() => {
-    drawCanvas();
-  }, [cropBox, imageLoaded]);
-
-  function loadImageUrl(url: string, label: string, revokeAfter = false) {
+  function loadSlotImageUrl(slotIndex: 0 | 1, url: string, label: string, revokeAfter = false) {
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
-      imageRef.current = img;
-      setCropBox(null);
-      setImageLoaded(true);
-      setImageLabel(`${label} (${img.naturalWidth}×${img.naturalHeight})`);
-      drawCanvas();
+      setSlots((prev) => {
+        const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+        next[slotIndex] = {
+          img,
+          label: `${label} (${img.naturalWidth}×${img.naturalHeight})`,
+          rotation: 0,
+          cropBox: null
+        };
+        return next;
+      });
       if (revokeAfter) URL.revokeObjectURL(url);
     };
     img.src = url;
   }
 
+  function clearSlot(slotIndex: 0 | 1) {
+    setSlots((prev) => {
+      const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+      next[slotIndex] = EMPTY_SLOT;
+      return next;
+    });
+  }
+
+  function loadSampleIntoSlots(sample: SamplePackSpec) {
+    syncedSampleIdRef.current = sample.id;
+    setActiveSlot(0);
+    loadSlotImageUrl(0, sample.imagePath, `${sample.title} · Side 1`, false);
+    if (sample.secondaryImagePath) {
+      loadSlotImageUrl(1, sample.secondaryImagePath, `${sample.title} · Side 2`, false);
+    } else {
+      clearSlot(1);
+    }
+  }
+
   // Keep canvas synced when a sample pack is preselected via Landing CTA
   useEffect(() => {
-    if (!selectedSampleId) return;
-    const found = samples.find((s) => s.id === selectedSampleId);
-    if (found && !imageLabel.includes(found.title)) {
-      loadImageUrl(found.imagePath, found.title, false);
+    if (!selectedSampleId || syncedSampleIdRef.current === selectedSampleId) return;
+    const found = ALL_PACKS.find((s) => s.id === selectedSampleId);
+    if (found) {
+      loadSampleIntoSlots(found);
     }
   }, [selectedSampleId]);
 
   function handleSampleClick(sample: SamplePackSpec) {
     stopCamera();
-    loadImageUrl(sample.imagePath, sample.title, false);
+    loadSampleIntoSlots(sample);
     onSelectSample(sample);
   }
 
   function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     stopCamera();
     const url = URL.createObjectURL(file);
-    loadImageUrl(url, file.name, true);
+    loadSlotImageUrl(activeSlot, url, file.name, true);
+  }
+
+  function rotateActiveSlot() {
+    setSlots((prev) => {
+      const slot = prev[activeSlot];
+      if (!slot.img) return prev;
+      const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+      next[activeSlot] = {
+        ...slot,
+        rotation: ((slot.rotation + 90) % 360) as RotationDeg,
+        cropBox: null
+      };
+      return next;
+    });
   }
 
   async function startCamera() {
@@ -191,7 +301,7 @@ export function ScannerView({
     temp.getContext("2d")?.drawImage(video, 0, 0);
     const dataUrl = temp.toDataURL("image/jpeg", 0.92);
     stopCamera();
-    loadImageUrl(dataUrl, "Webcam Capture", false);
+    loadSlotImageUrl(activeSlot, dataUrl, `Webcam Capture · Side ${activeSlot + 1}`, false);
   }
 
   function toCanvasCoords(clientX: number, clientY: number) {
@@ -206,21 +316,28 @@ export function ScannerView({
     };
   }
 
-  function exportCroppedJpeg(): { base64Data: string; mimeType: "image/jpeg" } | null {
-    const img = imageRef.current;
+  function exportSlotJpeg(slot: PanelSlot, slotLabel: string, maxFullDim: number): ScanImageInput | null {
+    const img = slot.img;
     if (!img) return null;
-    const useCrop = Boolean(cropBox && cropBox.w > 12 && cropBox.h > 12);
-    const sx = useCrop ? Math.round(cropBox!.x) : 0;
-    const sy = useCrop ? Math.round(cropBox!.y) : 0;
-    const sw = useCrop ? Math.round(cropBox!.w) : img.naturalWidth;
-    const sh = useCrop ? Math.round(cropBox!.h) : img.naturalHeight;
 
-    // Auto-scale uncropped full frames to max 768px to speed up local Nano vision tokens;
-    // preserve tight user ROI crop pixels untouched for crisp 5-6pt expiry/NRN text.
+    const { width: orientedW, height: orientedH } = getOrientedSize(img, slot.rotation);
+    const orientedCanvas = document.createElement("canvas");
+    orientedCanvas.width = orientedW;
+    orientedCanvas.height = orientedH;
+    const orientedCtx = orientedCanvas.getContext("2d");
+    if (!orientedCtx) return null;
+    drawOrientedImage(orientedCtx, img, slot.rotation, orientedW, orientedH);
+
+    const useCrop = Boolean(slot.cropBox && slot.cropBox.w > 12 && slot.cropBox.h > 12);
+    const sx = useCrop ? Math.round(slot.cropBox!.x) : 0;
+    const sy = useCrop ? Math.round(slot.cropBox!.y) : 0;
+    const sw = useCrop ? Math.round(slot.cropBox!.w) : orientedW;
+    const sh = useCrop ? Math.round(slot.cropBox!.h) : orientedH;
+
     let targetW = sw;
     let targetH = sh;
-    if (!useCrop && Math.max(sw, sh) > MAX_FULL_FRAME_DIM) {
-      const ratio = MAX_FULL_FRAME_DIM / Math.max(sw, sh);
+    if (!useCrop && Math.max(sw, sh) > maxFullDim) {
+      const ratio = maxFullDim / Math.max(sw, sh);
       targetW = Math.round(sw * ratio);
       targetH = Math.round(sh * ratio);
     }
@@ -228,27 +345,32 @@ export function ScannerView({
     const out = document.createElement("canvas");
     out.width = targetW;
     out.height = targetH;
-    out.getContext("2d")?.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+    out.getContext("2d")?.drawImage(orientedCanvas, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
     // ChromeAdapterImpl only accepts image/jpeg or image/png
     const dataUrl = out.toDataURL("image/jpeg", 0.88);
     const base64Data = dataUrl.split(",")[1] ?? "";
-    return { base64Data, mimeType: "image/jpeg" };
+    return { base64Data, mimeType: "image/jpeg", label: slotLabel };
   }
 
   function handleRunScan() {
-    const exported = exportCroppedJpeg();
-    if (!exported) return;
-    onRunHybridScan(exported);
+    const images: ScanImageInput[] = [];
+    for (let i = 0; i < 2; i += 1) {
+      const exported = exportSlotJpeg(slots[i], SLOT_TITLES[i], maxFullFrameDim);
+      if (exported) images.push(exported);
+    }
+    if (images.length === 0) return;
+    onRunHybridScan({ images });
   }
 
   const scanButtonLabel = (() => {
+    const sideSuffix = loadedCount > 1 ? ` · ${loadedCount} Sides` : "";
     if (!scanning) {
       return routingMode === "cloud"
-        ? "Run Pack Scan (Force Cloud Fallback)"
+        ? `Run Pack Scan (Force Cloud${sideSuffix})`
         : routingMode === "blackout"
-          ? "Run Pack Scan (Blackout · ONLY_ON_DEVICE)"
-          : "Run Hybrid Pack Scan (PREFER_ON_DEVICE)";
+          ? `Run Pack Scan (Blackout${sideSuffix})`
+          : `Run Hybrid Scan (PREFER_ON_DEVICE${sideSuffix})`;
     }
     const secs = (elapsedMs / 1000).toFixed(1);
     return routingMode === "cloud"
@@ -264,12 +386,12 @@ export function ScannerView({
             01 · Optical Pack Scanner
           </h2>
           <p className="text-xs text-slate-600">
-            Drag to crop tiny NAFDAC/EXP stamps, or scan full frame (auto-scaled 768px JPG).
+            Scan 1 or 2 sides, rotate upright, or drag tight around tiny NAFDAC/EXP stamps.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100">
             <Upload className="h-3.5 w-3.5" />
             Upload
             <input
@@ -280,11 +402,22 @@ export function ScannerView({
             />
           </label>
 
+          <button
+            type="button"
+            onClick={rotateActiveSlot}
+            disabled={!currentSlot.img}
+            title="Rotate current panel 90° clockwise"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100 disabled:opacity-40"
+          >
+            <RotateCw className="h-3.5 w-3.5" />
+            Rotate 90°
+          </button>
+
           {!cameraActive ? (
             <button
               type="button"
               onClick={startCamera}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100"
             >
               <Camera className="h-3.5 w-3.5" />
               Webcam
@@ -293,7 +426,7 @@ export function ScannerView({
             <button
               type="button"
               onClick={stopCamera}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E60023] bg-red-50 px-2.5 py-1.5 text-xs font-bold text-[#E60023]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E60023] bg-red-50 px-2.5 py-1.5 text-xs font-bold text-[#E60023]"
             >
               <StopCircle className="h-3.5 w-3.5" />
               Stop
@@ -324,25 +457,78 @@ export function ScannerView({
         </div>
       )}
 
+      {/* Compact Multi-Side Panel Tabs */}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {([0, 1] as const).map((idx) => {
+          const isActive = activeSlot === idx;
+          const loaded = Boolean(slots[idx].img);
+          return (
+            <div
+              key={idx}
+              className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+                isActive
+                  ? "border-[#0038FF] bg-blue-50/70 text-[#09090B]"
+                  : "border-slate-300 bg-[#F8FAFC] text-slate-700 hover:border-[#09090B]"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveSlot(idx)}
+                className="flex flex-1 items-center gap-1.5 text-left"
+              >
+                <span
+                  className={`inline-block h-2 w-2 shrink-0 rounded-full ${
+                    loaded ? "bg-[#00B85C]" : "bg-slate-300"
+                  }`}
+                />
+                <span className="truncate">{SLOT_TITLES[idx]}</span>
+              </button>
+              {idx === 1 && loaded && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearSlot(1);
+                    setActiveSlot(0);
+                  }}
+                  title="Remove Side 2 photo"
+                  className="ml-1 rounded p-0.5 text-slate-500 hover:bg-slate-200 hover:text-[#09090B]"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
       {/* Inspection Canvas */}
-      <div className="mt-3 overflow-hidden rounded-lg border border-[#09090B] bg-[#09090B]">
+      <div className="mt-2 overflow-hidden rounded-lg border border-[#09090B] bg-[#09090B]">
         <canvas
           ref={canvasRef}
           onMouseDown={(e) => {
-            if (!imageLoaded) return;
+            if (!currentSlot.img) return;
             const pt = toCanvasCoords(e.clientX, e.clientY);
             setIsDragging(true);
             setDragStart(pt);
-            setCropBox({ x: pt.x, y: pt.y, w: 0, h: 0 });
+            setSlots((prev) => {
+              const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+              next[activeSlot] = { ...prev[activeSlot], cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 } };
+              return next;
+            });
           }}
           onMouseMove={(e) => {
             if (!isDragging || !dragStart) return;
             const pt = toCanvasCoords(e.clientX, e.clientY);
-            setCropBox({
+            const nextCrop: CropBox = {
               x: Math.min(dragStart.x, pt.x),
               y: Math.min(dragStart.y, pt.y),
               w: Math.abs(pt.x - dragStart.x),
               h: Math.abs(pt.y - dragStart.y)
+            };
+            setSlots((prev) => {
+              const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+              next[activeSlot] = { ...prev[activeSlot], cropBox: nextCrop };
+              return next;
             });
           }}
           onMouseUp={() => setIsDragging(false)}
@@ -354,16 +540,24 @@ export function ScannerView({
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
         <span className="inline-flex items-center gap-1.5 font-mono-code text-xs">
           <Crop className="h-3.5 w-3.5 text-[#00B85C]" />
-          {imageLoaded
-            ? cropBox && cropBox.w > 12
-              ? `ROI Crop: ${Math.round(cropBox.w)}×${Math.round(cropBox.h)} px`
-              : `Full Frame (auto-scaled ≤768px) · ${imageLabel}`
-            : imageLabel}
+          {currentSlot.img
+            ? currentSlot.cropBox && currentSlot.cropBox.w > 12
+              ? `ROI Crop: ${Math.round(currentSlot.cropBox.w)}×${Math.round(currentSlot.cropBox.h)} px`
+              : `${loadedCount > 1 ? "2 sides queued · " : ""}Full Frame ≤${maxFullFrameDim}px · ${currentSlot.label}`
+            : loadedCount > 0
+              ? `Side ${activeSlot + 1} empty · ${loadedCount} side loaded`
+              : "No pack image loaded yet"}
         </span>
-        {cropBox && (
+        {currentSlot.cropBox && (
           <button
             type="button"
-            onClick={() => setCropBox(null)}
+            onClick={() =>
+              setSlots((prev) => {
+                const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                next[activeSlot] = { ...prev[activeSlot], cropBox: null };
+                return next;
+              })
+            }
             className="inline-flex items-center gap-1 text-xs font-bold text-[#09090B] underline"
           >
             <RotateCcw className="h-3 w-3" /> Reset Crop
@@ -371,7 +565,7 @@ export function ScannerView({
         )}
       </div>
 
-      {/* 4 Compact Sample Chips */}
+      {/* 4 Compact Synthetic Reference Sample Chips */}
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {samples.map((sample) => {
           const active = selectedSampleId === sample.id;
@@ -410,12 +604,53 @@ export function ScannerView({
         })}
       </div>
 
+      {/* 3 Real Multi-Side Physical Medicine Packs (User Camera Photos) */}
+      <div className="mt-2.5">
+        <div className="mb-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          Real Multi-Side Physical Packs (2 Photos)
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {realPacks.map((pack) => {
+            const active = selectedSampleId === pack.id;
+            const shortBrand =
+              pack.id === "real-dedeons-syrup"
+                ? "De-Deon's"
+                : pack.id === "real-erixyn-500"
+                  ? "Erixyn 500"
+                  : "M&B Para";
+            const statusHint = pack.referenceExtraction.nafdacRegNumber || "NO NRN";
+            return (
+              <button
+                key={pack.id}
+                type="button"
+                onClick={() => handleSampleClick(pack)}
+                className={`rounded-lg border p-2 text-left transition ${
+                  active
+                    ? "border-[#0038FF] bg-blue-50/70 ring-1 ring-[#0038FF]"
+                    : "border-slate-300 bg-[#F8FAFC] hover:border-[#09090B]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="truncate text-xs font-bold text-[#09090B]">{shortBrand}</span>
+                  <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-amber-900">
+                    2 SIDES
+                  </span>
+                </div>
+                <div className="mt-1 truncate font-mono-code text-xs text-slate-600">
+                  {statusHint} · {pack.referenceExtraction.expiryDate}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Primary Action Strip */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={handleRunScan}
-          disabled={!imageLoaded || scanning}
+          disabled={!anyImageLoaded || scanning}
           className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0038FF] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0029CC] disabled:opacity-45"
         >
           <Play className="h-3.5 w-3.5" />

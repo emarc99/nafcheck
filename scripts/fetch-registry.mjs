@@ -25,7 +25,10 @@ const NAFDAC_TERMS = [
   "Diclofenac",
   "Piriton",
   "Lisinopril",
-  "Lumefantrine"
+  "Lumefantrine",
+  "De-Deon",
+  "Erythromycin",
+  "May & Baker"
 ];
 
 const OPENFDA_BRAND_TERMS = [
@@ -41,6 +44,7 @@ const OPENFDA_BRAND_TERMS = [
 ];
 
 const OPENFDA_GENERIC_TERMS = ["Ibuprofen", "Acetaminophen", "Amoxicillin"];
+const OPENFDA_PINNED_NDCS = ["50090-0005"];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -123,6 +127,7 @@ async function fetchOpenFdaNdc() {
   const byNdc = new Map();
 
   const queries = [
+    ...OPENFDA_PINNED_NDCS.map((t) => ({ field: "product_ndc", term: t, limit: 1 })),
     ...OPENFDA_BRAND_TERMS.map((t) => ({ field: "brand_name", term: t, limit: 4 })),
     ...OPENFDA_GENERIC_TERMS.map((t) => ({ field: "generic_name", term: t, limit: 4 }))
   ];

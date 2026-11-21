@@ -163,12 +163,20 @@ export interface PharmacySearchOutput {
   notice?: string;
 }
 
+export interface ScanImageInput {
+  base64Data: string;
+  mimeType: "image/jpeg" | "image/png";
+  label?: string;
+}
+
 export interface SamplePackSpec {
   id: string;
   title: string;
   subtitle: string;
   expectedVerdict: VerificationVerdict;
   imagePath: string;
+  secondaryImagePath?: string;
+  isRealPhoto?: boolean;
   notes: string;
   referenceExtraction: PackExtraction;
 }

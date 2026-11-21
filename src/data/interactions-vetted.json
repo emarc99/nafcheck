@@ -133,6 +133,17 @@
       "englishWarning": "Severe drowsiness warning: sedating antihistamines (like Chlorpheniramine / Piriton or Diphenhydramine) combined with alcohol or sleep/pain sedatives impair driving and breathing.",
       "pidginWarning": "Heavy sleep warning: Piriton (Chlorpheniramine) or Benadryl plus hot drink or strong sleep/pain pill fit cause too much dizziness and danger if you drive.",
       "yorubaWarning": "Ikilo oorun nla: Piriton tabi Diphenhydramine pelu oti lile tabi ogun oorun le fa oorun asiwere ati ewu lori opopona."
+    },
+    {
+      "ruleId": "INT-013",
+      "severity": "major",
+      "title": "Erythromycin / Clarithromycin + Warfarin or Statins",
+      "drugsA": ["erythromycin", "clarithromycin"],
+      "drugsB": ["warfarin", "simvastatin", "atorvastatin", "lovastatin"],
+      "citation": "FDA Erythromycin Prescribing Information (CYP3A4 Inhibition & Elevated Anticoagulant / Myopathy Risk)",
+      "englishWarning": "Major metabolic interaction: Erythromycin and Clarithromycin inhibit CYP3A4 enzymes, sharply elevating blood-thinning Warfarin bleeding risk and statin muscle toxicity risk. Ask your prescriber or pharmacist before combining.",
+      "pidginWarning": "Serious drug clash: Erythromycin or Clarithromycin fit boost Warfarin bleeding risk and fit cause strong muscle pain if you join am with cholesterol medicine (statins). Check with your doktor or pharmacist first.",
+      "yorubaWarning": "Ikilo ilopo ogun: Erythromycin tabi Clarithromycin le mu ki Warfarin fa eje jijo pupo, o si le fa irora isan ara pelu ogun ora bi Simvastatin. Ba dokita tabi onisegun oyinbo soro."
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-11-20T03:11:02.019Z",
+  "fetchedAt": "2026-11-21T11:15:06.065Z",
   "counts": {
-    "total": 225,
-    "nafdacGreenbook": 179,
-    "openfdaNdc": 46
+    "total": 258,
+    "nafdacGreenbook": 209,
+    "openfdaNdc": 49
   },
   "sources": [
     {
@@ -2776,6 +2776,465 @@
       "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/406"
     },
     {
+      "id": "nafdac-5594",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-4042",
+      "brandName": "De-Deon's Syrup",
+      "genericIngredients": [
+        "Vitamin B12",
+        "Haemoglobin",
+        "Malt extract"
+      ],
+      "strength": "see Composition",
+      "dosageForm": "Syrup",
+      "manufacturer": "Daily-Need Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5594"
+    },
+    {
+      "id": "nafdac-134",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0263",
+      "brandName": "MeCure's Erythromycin Tablets",
+      "genericIngredients": [
+        "Erythromycin"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Me Cure Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/134"
+    },
+    {
+      "id": "nafdac-192",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1844",
+      "brandName": "Sivoryl 500",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Adpharm Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2021-12-02",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/192"
+    },
+    {
+      "id": "nafdac-319",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5026",
+      "brandName": "Erygen-125 Oral Suspension",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Ethylsuccinate)"
+      ],
+      "strength": "125 mg/5 mL",
+      "dosageForm": "Powder for suspension",
+      "manufacturer": "Geneith Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/319"
+    },
+    {
+      "id": "nafdac-320",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-5025",
+      "brandName": "Erygen-250 Oral Suspension",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Ethylsuccinate)"
+      ],
+      "strength": "250 mg/5 mL",
+      "dosageForm": "Powder for suspension",
+      "manufacturer": "Geneith Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/320"
+    },
+    {
+      "id": "nafdac-321",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-1976",
+      "brandName": "Erythrotex Caplet 500 mg",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Phamatex Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-06-24",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/321"
+    },
+    {
+      "id": "nafdac-378",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2574",
+      "brandName": "RGI Erythro Caplet",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Richygold International Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/378"
+    },
+    {
+      "id": "nafdac-1386",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100342",
+      "brandName": "Rythroped Tablets",
+      "genericIngredients": [
+        "Erythromycin"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Evergreen Morning Star Pharmaceutical Ind. Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1386"
+    },
+    {
+      "id": "nafdac-1740",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4381",
+      "brandName": "Eroceth-250",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "250 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Chez Resources Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1740"
+    },
+    {
+      "id": "nafdac-1741",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-4380",
+      "brandName": "Eroceth-500",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Chez Resources Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/1741"
+    },
+    {
+      "id": "nafdac-2557",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1393",
+      "brandName": "Erytop-250 Tablet",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "250 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Great Timec Pharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2557"
+    },
+    {
+      "id": "nafdac-3435",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1357",
+      "brandName": "Balerythro Tablet",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Onifam Laboratories Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3435"
+    },
+    {
+      "id": "nafdac-3437",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-6434",
+      "brandName": "Biopharma Erythromycin 500 Tablets",
+      "genericIngredients": [
+        "Erythromycin"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Biopharma Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3437"
+    },
+    {
+      "id": "nafdac-3438",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100030",
+      "brandName": "Cikamycin Tablets",
+      "genericIngredients": [
+        "Erythromycin"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Michelle Laboratories Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3438"
+    },
+    {
+      "id": "nafdac-3439",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1469",
+      "brandName": "EMPL Erythromycin Stearate Tablets",
+      "genericIngredients": [
+        "Erythromycin (Erythromycin Stearate)"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "E. Mekason Nig Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3439"
+    },
+    {
+      "id": "nafdac-3441",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1310",
+      "brandName": "Erycent 500 Tablets",
+      "genericIngredients": [
+        "Erythromycin"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Savocent Pharma Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-11-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3441"
+    },
+    {
+      "id": "nafdac-2798",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0930",
+      "brandName": "Artelum Tablet",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "strength": "80 mg; 480 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Active",
+      "approvalDate": "2025-01-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/2798"
+    },
+    {
+      "id": "nafdac-3184",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-9605",
+      "brandName": "Mepiryl Tablets",
+      "genericIngredients": [
+        "Glimepiride"
+      ],
+      "strength": "2 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3184"
+    },
+    {
+      "id": "nafdac-3352",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2662",
+      "brandName": "Bromatan 3 mg",
+      "genericIngredients": [
+        "Bromazepam"
+      ],
+      "strength": "3 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3352"
+    },
+    {
+      "id": "nafdac-4094",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-0839",
+      "brandName": "Ketovail Capsule",
+      "genericIngredients": [
+        "Ketoprofen"
+      ],
+      "strength": "200 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-03-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4094"
+    },
+    {
+      "id": "nafdac-4376",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2663",
+      "brandName": "Bromatan 1.5 mg",
+      "genericIngredients": [
+        "Bromazepam"
+      ],
+      "strength": "1.5 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4376"
+    },
+    {
+      "id": "nafdac-4983",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2583",
+      "brandName": "Lamivudine/Zidovudine",
+      "genericIngredients": [
+        "Lamivudine",
+        "Zidovudine"
+      ],
+      "strength": "Pending",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-05-07",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4983"
+    },
+    {
+      "id": "nafdac-5067",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7944",
+      "brandName": "Furoxicef Injection",
+      "genericIngredients": [
+        "Cefuroxime (Cefuroxime Axetil)"
+      ],
+      "strength": "750 mg",
+      "dosageForm": "Powder for injection",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Active",
+      "approvalDate": "2022-01-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5067"
+    },
+    {
+      "id": "nafdac-5171",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7943",
+      "brandName": "M & B Nifedipine Retard Tablet",
+      "genericIngredients": [
+        "Nifedipine"
+      ],
+      "strength": "20 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Active",
+      "approvalDate": "2023-02-23",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5171"
+    },
+    {
+      "id": "nafdac-5172",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7946",
+      "brandName": "M & B Nifedipine XL Tablet",
+      "genericIngredients": [
+        "Nifedipine"
+      ],
+      "strength": "30 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Active",
+      "approvalDate": "2023-02-23",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5172"
+    },
+    {
+      "id": "nafdac-5173",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0247",
+      "brandName": "M & B Paracetamol Syrup",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "strength": "120 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Active",
+      "approvalDate": "2022-01-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5173"
+    },
+    {
+      "id": "nafdac-5194",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100073",
+      "brandName": "Malact Tablet",
+      "genericIngredients": [
+        "Dihydroartemisinin",
+        "Piperaquine Phosphate"
+      ],
+      "strength": "40 mg; 320 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-03-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5194"
+    },
+    {
+      "id": "nafdac-5207",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-1213",
+      "brandName": "Maysedyl Expectorant",
+      "genericIngredients": [
+        "Diphenhydramine",
+        "Ammonium chloride",
+        "Sodium citrate",
+        "Menthol"
+      ],
+      "strength": "14 mg/5 mL; 135 mg/5 mL; 57 mg/5 mL; 1.1 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5207"
+    },
+    {
+      "id": "nafdac-5249",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-1163",
+      "brandName": "Nasodyne Syrup (with Promethazine & Carbocisteine)",
+      "genericIngredients": [
+        "Carbocisteine",
+        "Promethazine Hydrochloride"
+      ],
+      "strength": "100 mg/5 mL; 2.5 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5249"
+    },
+    {
+      "id": "nafdac-5865",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7945",
+      "brandName": "Diamet Tablet",
+      "genericIngredients": [
+        "Metformin Hydrochloride"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "May &amp; Baker Nigeria PLC",
+      "status": "Active",
+      "approvalDate": "2023-04-26",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5865"
+    },
+    {
       "id": "openfda-50090-0005",
       "registry": "OPENFDA_NDC",
       "regNumber": "50090-0005",
@@ -2791,43 +3250,63 @@
       "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-0005\""
     },
     {
-      "id": "openfda-50580-344",
+      "id": "openfda-50580-402",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50580-344",
-      "brandName": "Extra Strength TYLENOL Cold Plus Flu Multi-Action Day",
+      "regNumber": "50580-402",
+      "brandName": "TYLENOL Cold Plus Flu Severe",
       "genericIngredients": [
-        "DEXTROMETHORPHAN HYDROBROMIDE",
         "ACETAMINOPHEN",
-        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+        "DEXTROMETHORPHAN HYDROBROMIDE",
+        "GUAIFENESIN",
+        "PHENYLEPHRINE HYDROCHLORIDE"
       ],
-      "strength": "15 mg/1; 500 mg/1; 30 mg/1",
+      "strength": "325 mg/1; 10 mg/1; 200 mg/1; 5 mg/1",
       "dosageForm": "TABLET, FILM COATED",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20210621",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-344\""
+      "approvalDate": "20110901",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-402\""
     },
     {
-      "id": "openfda-50580-130",
+      "id": "openfda-66715-6557",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50580-130",
-      "brandName": "TYLENOL Cold plus Flu Multi-Symptom Liquid Gels Day",
+      "regNumber": "66715-6557",
+      "brandName": "Tylenol Sinus Severe, CVP HEALTH",
       "genericIngredients": [
-        "DEXTROMETHORPHAN HYDROBROMIDE",
-        "ACETAMINOPHEN"
+        "ACETAMINOPHEN",
+        "GUAIFENESIN",
+        "PHENYLEPHRINE HYDROCHLORIDE"
       ],
-      "strength": "10 mg/1; 325 mg/1",
-      "dosageForm": "CAPSULE, LIQUID FILLED",
+      "strength": "325 mg/1; 200 mg/1; 5 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Lil Drug Store Products, Inc",
+      "status": "Active",
+      "approvalDate": "20220506",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6557\""
+    },
+    {
+      "id": "openfda-50580-403",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-403",
+      "brandName": "TYLENOL COLD PLUS FLU SEVERE",
+      "genericIngredients": [
+        "ACETAMINOPHEN",
+        "DEXTROMETHORPHAN HYDROBROMIDE",
+        "GUAIFENESIN",
+        "PHENYLEPHRINE HYDROCHLORIDE"
+      ],
+      "strength": "650 mg/30mL; 20 mg/30mL; 400 mg/30mL; 10 mg/30mL",
+      "dosageForm": "SOLUTION",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20240925",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-130\""
+      "approvalDate": "20100705",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-403\""
     },
     {
-      "id": "openfda-50580-139",
+      "id": "openfda-50580-433",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50580-139",
-      "brandName": "CHILDRENS TYLENOL",
+      "regNumber": "50580-433",
+      "brandName": "Infants TYLENOL",
       "genericIngredients": [
         "ACETAMINOPHEN"
       ],
@@ -2835,104 +3314,121 @@
       "dosageForm": "SUSPENSION",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20250428",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-139\""
+      "approvalDate": "20170807",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-433\""
     },
     {
-      "id": "openfda-67751-148",
+      "id": "openfda-0573-0175",
       "registry": "OPENFDA_NDC",
-      "regNumber": "67751-148",
-      "brandName": "Advil Liquigels",
+      "regNumber": "0573-0175",
+      "brandName": "JUNIOR STRENGTH ADVIL",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "100 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Haleon US Holdings LLC",
+      "status": "Active",
+      "approvalDate": "20110621",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0573-0175\""
+    },
+    {
+      "id": "openfda-0573-0179",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0573-0179",
+      "brandName": "JUNIOR STRENGTH ADVIL",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "100 mg/1",
+      "dosageForm": "TABLET, CHEWABLE",
+      "manufacturer": "Haleon US Holdings LLC",
+      "status": "Active",
+      "approvalDate": "20110601",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0573-0179\""
+    },
+    {
+      "id": "openfda-29485-6533",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "29485-6533",
+      "brandName": "ADVIL PM- diphenhydramine citrate and ibuprofen tablet, coated",
+      "genericIngredients": [
+        "DIPHENHYDRAMINE CITRATE",
+        "IBUPROFEN"
+      ],
+      "strength": "38 mg/1; 200 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Lil Drug Store Products, Inc",
+      "status": "Active",
+      "approvalDate": "20170825",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"29485-6533\""
+    },
+    {
+      "id": "openfda-29485-6552",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "29485-6552",
+      "brandName": "Advil Liqui-Gels",
       "genericIngredients": [
         "IBUPROFEN"
       ],
       "strength": "200 mg/1",
       "dosageForm": "CAPSULE, LIQUID FILLED",
-      "manufacturer": "Navajo Manufacturing Company Inc.",
-      "status": "Active",
-      "approvalDate": "20160920",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67751-148\""
-    },
-    {
-      "id": "openfda-0573-0174",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "0573-0174",
-      "brandName": "CHILDRENS ADVIL",
-      "genericIngredients": [
-        "IBUPROFEN"
-      ],
-      "strength": "100 mg/5mL",
-      "dosageForm": "SUSPENSION",
-      "manufacturer": "Haleon US Holdings LLC",
-      "status": "Active",
-      "approvalDate": "19960627",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0573-0174\""
-    },
-    {
-      "id": "openfda-66715-6500",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "66715-6500",
-      "brandName": "Advil",
-      "genericIngredients": [
-        "IBUPROFEN"
-      ],
-      "strength": "200 mg/1",
-      "dosageForm": "TABLET, COATED",
       "manufacturer": "Lil' Drug Store Products, Inc.",
       "status": "Active",
-      "approvalDate": "20220506",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6500\""
+      "approvalDate": "20170825",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"29485-6552\""
     },
     {
-      "id": "openfda-67751-146",
+      "id": "openfda-50580-409",
       "registry": "OPENFDA_NDC",
-      "regNumber": "67751-146",
-      "brandName": "Advil",
-      "genericIngredients": [
-        "IBUPROFEN"
-      ],
-      "strength": "200 mg/1",
-      "dosageForm": "TABLET, COATED",
-      "manufacturer": "Navajo Manufacturing Company Inc.",
-      "status": "Active",
-      "approvalDate": "20160920",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67751-146\""
-    },
-    {
-      "id": "openfda-73097-028",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "73097-028",
+      "regNumber": "50580-409",
       "brandName": "Motrin IB",
       "genericIngredients": [
         "IBUPROFEN"
       ],
       "strength": "200 mg/1",
-      "dosageForm": "TABLET, FILM COATED",
-      "manufacturer": "Savings Distributors LLC",
-      "status": "Active",
-      "approvalDate": "20260101",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"73097-028\""
-    },
-    {
-      "id": "openfda-50580-120",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "50580-120",
-      "brandName": "Motrin IB Migraine",
-      "genericIngredients": [
-        "IBUPROFEN"
-      ],
-      "strength": "200 mg/1",
       "dosageForm": "CAPSULE, LIQUID FILLED",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20210118",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-120\""
+      "approvalDate": "20150126",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-409\""
     },
     {
-      "id": "openfda-50580-184",
+      "id": "openfda-50580-563",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50580-184",
-      "brandName": "Childrens Motrin",
+      "regNumber": "50580-563",
+      "brandName": "Motrin PM",
+      "genericIngredients": [
+        "IBUPROFEN",
+        "DIPHENHYDRAMINE CITRATE"
+      ],
+      "strength": "200 mg/1; 38 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20100111",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-563\""
+    },
+    {
+      "id": "openfda-50580-574",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-574",
+      "brandName": "MOTRIN ARTHRITIS PAIN",
+      "genericIngredients": [
+        "DICLOFENAC SODIUM"
+      ],
+      "strength": "9.3 mg/g",
+      "dosageForm": "GEL",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20220620",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-574\""
+    },
+    {
+      "id": "openfda-50580-601",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-601",
+      "brandName": "Childrens MOTRIN",
       "genericIngredients": [
         "IBUPROFEN"
       ],
@@ -2940,91 +3436,75 @@
       "dosageForm": "SUSPENSION",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20010901",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-184\""
+      "approvalDate": "19950901",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-601\""
     },
     {
-      "id": "openfda-50580-208",
+      "id": "openfda-50580-533",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50580-208",
-      "brandName": "Motrin Dual Action With Tylenol",
+      "regNumber": "50580-533",
+      "brandName": "Benadryl Allergy EXTRA STRENGTH",
       "genericIngredients": [
-        "IBUPROFEN",
-        "ACETAMINOPHEN"
+        "DIPHENHYDRAMINE HYDROCHLORIDE"
       ],
-      "strength": "125 mg/1; 250 mg/1",
+      "strength": "50 mg/1",
       "dosageForm": "TABLET, FILM COATED",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20230320",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-208\""
+      "approvalDate": "20220705",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-533\""
     },
     {
-      "id": "openfda-50580-341",
+      "id": "openfda-50580-534",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50580-341",
-      "brandName": "Childrens Benadryl Allergy Plus Congestion",
+      "regNumber": "50580-534",
+      "brandName": "Childrens Benadryl ALLERGY",
       "genericIngredients": [
-        "DIPHENHYDRAMINE HYDROCHLORIDE",
-        "PHENYLEPHRINE HYDROCHLORIDE"
+        "DIPHENHYDRAMINE HYDROCHLORIDE"
       ],
-      "strength": "12.5 mg/5mL; 5 mg/5mL",
+      "strength": "12.5 mg/5mL",
       "dosageForm": "SOLUTION",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20140930",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-341\""
+      "approvalDate": "20080701",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-534\""
     },
     {
-      "id": "openfda-71205-521",
+      "id": "openfda-69968-0459",
       "registry": "OPENFDA_NDC",
-      "regNumber": "71205-521",
-      "brandName": "Benadryl",
+      "regNumber": "69968-0459",
+      "brandName": "Benadryl Extra Strength Itch Relief",
+      "genericIngredients": [
+        "ZINC ACETATE",
+        "DIPHENHYDRAMINE HYDROCHLORIDE"
+      ],
+      "strength": "1 mg/mL; 20 mg/mL",
+      "dosageForm": "SOLUTION",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20190601",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"69968-0459\""
+    },
+    {
+      "id": "openfda-50580-535",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-535",
+      "brandName": "Childrens Benadryl DYE-FREE ALLERGY",
       "genericIngredients": [
         "DIPHENHYDRAMINE HYDROCHLORIDE"
       ],
-      "strength": "25 mg/1",
-      "dosageForm": "TABLET, FILM COATED",
-      "manufacturer": "Proficient Rx LP",
+      "strength": "12.5 mg/5mL",
+      "dosageForm": "SOLUTION",
+      "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20080901",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"71205-521\""
+      "approvalDate": "20080701",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-535\""
     },
     {
-      "id": "openfda-66715-6406",
+      "id": "openfda-50580-726",
       "registry": "OPENFDA_NDC",
-      "regNumber": "66715-6406",
-      "brandName": "Benadryl",
-      "genericIngredients": [
-        "DIPHENHYDRAMINE HYDROCHLORIDE"
-      ],
-      "strength": "25 mg/1",
-      "dosageForm": "TABLET, FILM COATED",
-      "manufacturer": "Lil' Drug Store Products, Inc.",
-      "status": "Active",
-      "approvalDate": "20220419",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6406\""
-    },
-    {
-      "id": "openfda-67414-226",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "67414-226",
-      "brandName": "Benadryl Allergy Ultratab",
-      "genericIngredients": [
-        "DIPHENHYDRAMINE HYDROCHLORIDE"
-      ],
-      "strength": "25 mg/1",
-      "dosageForm": "TABLET, FILM COATED",
-      "manufacturer": "Jones Healthcare Group - Packaging Services, Inc",
-      "status": "Active",
-      "approvalDate": "20180124",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67414-226\""
-    },
-    {
-      "id": "openfda-50580-116",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "50580-116",
-      "brandName": "ZYRTEC Hives",
+      "regNumber": "50580-726",
+      "brandName": "Zyrtec Allergy",
       "genericIngredients": [
         "CETIRIZINE HYDROCHLORIDE"
       ],
@@ -3032,103 +3512,105 @@
       "dosageForm": "TABLET, FILM COATED",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20250602",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-116\""
+      "approvalDate": "20080101",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-726\""
     },
     {
-      "id": "openfda-50090-6845",
+      "id": "openfda-50580-719",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50090-6845",
-      "brandName": "Childrens Zyrtec",
+      "regNumber": "50580-719",
+      "brandName": "ZYRTEC-D",
+      "genericIngredients": [
+        "CETIRIZINE HYDROCHLORIDE",
+        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+      ],
+      "strength": "5 mg/1; 120 mg/1",
+      "dosageForm": "TABLET, FILM COATED, EXTENDED RELEASE",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20230228",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-719\""
+    },
+    {
+      "id": "openfda-50580-721",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-721",
+      "brandName": "Childrens Zyrtec Allergy",
       "genericIngredients": [
         "CETIRIZINE HYDROCHLORIDE"
       ],
-      "strength": "2.5 mg/1",
+      "strength": "5 mg/5mL",
+      "dosageForm": "SYRUP",
+      "manufacturer": "Kenvue Brands LLC",
+      "status": "Active",
+      "approvalDate": "20090120",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-721\""
+    },
+    {
+      "id": "openfda-50580-753",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "50580-753",
+      "brandName": "Zyrtec",
+      "genericIngredients": [
+        "CETIRIZINE HYDROCHLORIDE"
+      ],
+      "strength": "10 mg/1",
       "dosageForm": "TABLET, CHEWABLE",
-      "manufacturer": "A-S Medication Solutions",
-      "status": "Active",
-      "approvalDate": "20210621",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-6845\""
-    },
-    {
-      "id": "openfda-50580-128",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "50580-128",
-      "brandName": "ZYRTEC HIVES",
-      "genericIngredients": [
-        "CETIRIZINE HYDROCHLORIDE"
-      ],
-      "strength": "1 mg/mL",
-      "dosageForm": "SOLUTION",
       "manufacturer": "Kenvue Brands LLC",
       "status": "Active",
-      "approvalDate": "20250402",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-128\""
+      "approvalDate": "20220620",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50580-753\""
     },
     {
-      "id": "openfda-67414-012",
+      "id": "openfda-11523-4330",
       "registry": "OPENFDA_NDC",
-      "regNumber": "67414-012",
-      "brandName": "Zyrtec Allergy Cetirizine HCl",
-      "genericIngredients": [
-        "CETIRIZINE HYDROCHLORIDE"
-      ],
-      "strength": "10 mg/1",
-      "dosageForm": "CAPSULE",
-      "manufacturer": "Jones Healthcare Group - Packaging Services, Inc",
-      "status": "Active",
-      "approvalDate": "20260630",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67414-012\""
-    },
-    {
-      "id": "openfda-11523-7202",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "11523-7202",
-      "brandName": "Claritin Reditabs",
-      "genericIngredients": [
-        "LORATADINE"
-      ],
-      "strength": "5 mg/1",
-      "dosageForm": "TABLET, ORALLY DISINTEGRATING",
-      "manufacturer": "Bayer HealthCare LLC",
-      "status": "Active",
-      "approvalDate": "20061212",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-7202\""
-    },
-    {
-      "id": "openfda-11523-7237",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "11523-7237",
+      "regNumber": "11523-4330",
       "brandName": "Claritin",
       "genericIngredients": [
         "LORATADINE"
       ],
-      "strength": "10 mg/1",
-      "dosageForm": "TABLET",
+      "strength": "5 mg/1",
+      "dosageForm": "TABLET, CHEWABLE",
       "manufacturer": "Bayer HealthCare LLC.",
       "status": "Active",
-      "approvalDate": "19930412",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-7237\""
+      "approvalDate": "20150925",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-4330\""
     },
     {
-      "id": "openfda-66715-6432",
+      "id": "openfda-11523-4331",
       "registry": "OPENFDA_NDC",
-      "regNumber": "66715-6432",
-      "brandName": "Claritin, BSX Non-Drowsy, 24 Hour",
+      "regNumber": "11523-4331",
+      "brandName": "Claritin",
       "genericIngredients": [
         "LORATADINE"
       ],
-      "strength": "10 mg/1",
-      "dosageForm": "TABLET",
-      "manufacturer": "Lil' Drug Store Products, Inc",
+      "strength": "5 mg/1",
+      "dosageForm": "TABLET, CHEWABLE",
+      "manufacturer": "Bayer HealthCare LLC.",
       "status": "Active",
-      "approvalDate": "20201103",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6432\""
+      "approvalDate": "20060823",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-4331\""
     },
     {
-      "id": "openfda-11523-0007",
+      "id": "openfda-11523-4332",
       "registry": "OPENFDA_NDC",
-      "regNumber": "11523-0007",
+      "regNumber": "11523-4332",
+      "brandName": "Claritin-D 24 Hour",
+      "genericIngredients": [
+        "LORATADINE",
+        "PSEUDOEPHEDRINE SULFATE"
+      ],
+      "strength": "10 mg/1; 240 mg/1",
+      "dosageForm": "TABLET, EXTENDED RELEASE",
+      "manufacturer": "Bayer HealthCare LLC.",
+      "status": "Active",
+      "approvalDate": "20091201",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-4332\""
+    },
+    {
+      "id": "openfda-11523-0800",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "11523-0800",
       "brandName": "Claritin",
       "genericIngredients": [
         "LORATADINE"
@@ -3138,149 +3620,162 @@
       "manufacturer": "Bayer HealthCare LLC.",
       "status": "Active",
       "approvalDate": "20201201",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-0007\""
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-0800\""
     },
     {
-      "id": "openfda-66715-6502",
+      "id": "openfda-0924-6000",
       "registry": "OPENFDA_NDC",
-      "regNumber": "66715-6502",
-      "brandName": "Aleve",
+      "regNumber": "0924-6000",
+      "brandName": "Bayer Aleve",
       "genericIngredients": [
         "NAPROXEN SODIUM"
       ],
       "strength": "220 mg/1",
       "dosageForm": "TABLET",
-      "manufacturer": "Lil' Drug Store Products, Inc",
+      "manufacturer": "Acme United Corporation",
       "status": "Active",
-      "approvalDate": "20220506",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"66715-6502\""
+      "approvalDate": "20230324",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0924-6000\""
     },
     {
-      "id": "openfda-0280-6045",
+      "id": "openfda-47682-488",
       "registry": "OPENFDA_NDC",
-      "regNumber": "0280-6045",
-      "brandName": "Aleve-D Sinus and Headache",
+      "regNumber": "47682-488",
+      "brandName": "Bayer Aleve",
       "genericIngredients": [
-        "NAPROXEN SODIUM",
-        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+        "NAPROXEN SODIUM"
       ],
-      "strength": "220 mg/1; 120 mg/1",
+      "strength": "220 mg/1",
       "dosageForm": "TABLET",
-      "manufacturer": "Bayer HealthCare LLC.",
+      "manufacturer": "Unifirst First Aid Corporation",
       "status": "Active",
-      "approvalDate": "20140101",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-6045\""
+      "approvalDate": "20140124",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"47682-488\""
     },
     {
-      "id": "openfda-0280-0041",
+      "id": "openfda-0280-0105",
       "registry": "OPENFDA_NDC",
-      "regNumber": "0280-0041",
+      "regNumber": "0280-0105",
+      "brandName": "Aleve liquid gels",
+      "genericIngredients": [
+        "NAPROXEN SODIUM"
+      ],
+      "strength": "220 mg/1",
+      "dosageForm": "CAPSULE, LIQUID FILLED",
+      "manufacturer": "Bayer Healthcare LLC",
+      "status": "Active",
+      "approvalDate": "20231201",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-0105\""
+    },
+    {
+      "id": "openfda-0280-8252",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0280-8252",
       "brandName": "Aleve Headache Pain",
       "genericIngredients": [
         "NAPROXEN SODIUM"
       ],
       "strength": "220 mg/1",
       "dosageForm": "TABLET",
-      "manufacturer": "Bayer HealthCare LLC",
-      "status": "Active",
-      "approvalDate": "20210601",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-0041\""
-    },
-    {
-      "id": "openfda-0280-6050",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "0280-6050",
-      "brandName": "Aleve Caplets - Easy Open Arthritis Cap",
-      "genericIngredients": [
-        "NAPROXEN SODIUM"
-      ],
-      "strength": "220 mg/1",
-      "dosageForm": "TABLET",
       "manufacturer": "Bayer HealthCare LLC.",
       "status": "Active",
-      "approvalDate": "20131111",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-6050\""
+      "approvalDate": "20230404",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0280-8252\""
     },
     {
-      "id": "openfda-54738-111",
+      "id": "openfda-16103-366",
       "registry": "OPENFDA_NDC",
-      "regNumber": "54738-111",
+      "regNumber": "16103-366",
+      "brandName": "Low Dose Aspirin",
+      "genericIngredients": [
+        "ASPIRIN"
+      ],
+      "strength": "81 mg/1",
+      "dosageForm": "TABLET, CHEWABLE",
+      "manufacturer": "Pharbest Pharmaceuticals, Inc.",
+      "status": "Active",
+      "approvalDate": "20070822",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"16103-366\""
+    },
+    {
+      "id": "openfda-42507-467",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "42507-467",
       "brandName": "Aspirin",
       "genericIngredients": [
         "ASPIRIN"
       ],
-      "strength": "325 mg/1",
-      "dosageForm": "TABLET",
-      "manufacturer": "Richmond Pharmaceuticals, Inc",
+      "strength": "81 mg/1",
+      "dosageForm": "TABLET, CHEWABLE",
+      "manufacturer": "HyVee Inc",
       "status": "Active",
-      "approvalDate": "20150501",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"54738-111\""
+      "approvalDate": "19951109",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"42507-467\""
     },
     {
-      "id": "openfda-63941-246",
+      "id": "openfda-49483-382",
       "registry": "OPENFDA_NDC",
-      "regNumber": "63941-246",
-      "brandName": "adult low dose aspirin",
+      "regNumber": "49483-382",
+      "brandName": "ASPIRIN EXTRA STRENGTH",
+      "genericIngredients": [
+        "ASPIRIN"
+      ],
+      "strength": "500 mg/5001",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Time-Cap Labs, Inc",
+      "status": "Active",
+      "approvalDate": "20130211",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"49483-382\""
+    },
+    {
+      "id": "openfda-0615-8613",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "0615-8613",
+      "brandName": "Adult Low Dose Aspirin",
       "genericIngredients": [
         "ASPIRIN"
       ],
       "strength": "81 mg/1",
       "dosageForm": "TABLET, DELAYED RELEASE",
-      "manufacturer": "VALU MERCHANDISERS COMPANY",
+      "manufacturer": "NCS HealthCare of KY, LLC dba Vangard Labs",
       "status": "Active",
-      "approvalDate": "20240501",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"63941-246\""
+      "approvalDate": "20250709",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0615-8613\""
     },
     {
-      "id": "openfda-0363-0691",
+      "id": "openfda-68084-572",
       "registry": "OPENFDA_NDC",
-      "regNumber": "0363-0691",
-      "brandName": "Aspirin 325",
+      "regNumber": "68084-572",
+      "brandName": "Mucinex",
       "genericIngredients": [
-        "ASPIRIN"
+        "GUAIFENESIN"
       ],
-      "strength": "325 mg/1",
-      "dosageForm": "TABLET, DELAYED RELEASE",
-      "manufacturer": "Walgreen Company",
+      "strength": "600 mg/1",
+      "dosageForm": "TABLET, EXTENDED RELEASE",
+      "manufacturer": "American Health Packaging",
       "status": "Active",
-      "approvalDate": "20170701",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0363-0691\""
+      "approvalDate": "20160219",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"68084-572\""
     },
     {
-      "id": "openfda-0363-6450",
+      "id": "openfda-50090-1340",
       "registry": "OPENFDA_NDC",
-      "regNumber": "0363-6450",
-      "brandName": "Aspirin Enteric Coated Low Dose",
+      "regNumber": "50090-1340",
+      "brandName": "Mucinex",
       "genericIngredients": [
-        "ASPIRIN"
+        "GUAIFENESIN"
       ],
-      "strength": "81 mg/1",
-      "dosageForm": "TABLET, DELAYED RELEASE",
-      "manufacturer": "Walgreen Company",
-      "status": "Active",
-      "approvalDate": "20140725",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0363-6450\""
-    },
-    {
-      "id": "openfda-50090-1075",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "50090-1075",
-      "brandName": "Mucinex D",
-      "genericIngredients": [
-        "GUAIFENESIN",
-        "PSEUDOEPHEDRINE HYDROCHLORIDE"
-      ],
-      "strength": "600 mg/1; 60 mg/1",
+      "strength": "600 mg/1",
       "dosageForm": "TABLET, EXTENDED RELEASE",
       "manufacturer": "A-S Medication Solutions",
       "status": "Active",
-      "approvalDate": "20120626",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1075\""
+      "approvalDate": "20120703",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1340\""
     },
     {
-      "id": "openfda-50090-1078",
+      "id": "openfda-85766-176",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50090-1078",
+      "regNumber": "85766-176",
       "brandName": "Mucinex DM",
       "genericIngredients": [
         "GUAIFENESIN",
@@ -3288,199 +3783,209 @@
       ],
       "strength": "600 mg/1; 30 mg/1",
       "dosageForm": "TABLET, EXTENDED RELEASE",
-      "manufacturer": "A-S Medication Solutions",
+      "manufacturer": "Sportpharm LLC",
       "status": "Active",
       "approvalDate": "20120626",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1078\""
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"85766-176\""
     },
     {
-      "id": "openfda-50090-1076",
+      "id": "openfda-63629-7115",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50090-1076",
-      "brandName": "MUCINEX D",
+      "regNumber": "63629-7115",
+      "brandName": "Mucinex",
       "genericIngredients": [
-        "GUAIFENESIN",
-        "PSEUDOEPHEDRINE HYDROCHLORIDE"
+        "GUAIFENESIN"
       ],
-      "strength": "600 mg/1; 60 mg/1",
+      "strength": "600 mg/1",
       "dosageForm": "TABLET, EXTENDED RELEASE",
-      "manufacturer": "A-S Medication Solutions",
+      "manufacturer": "Bryant Ranch Prepack",
       "status": "Active",
-      "approvalDate": "20120626",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1076\""
+      "approvalDate": "20120703",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"63629-7115\""
     },
     {
-      "id": "openfda-50090-1077",
+      "id": "openfda-53943-119",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50090-1077",
-      "brandName": "MUCINEX DM",
+      "regNumber": "53943-119",
+      "brandName": "Childrens Ibuprofen Oral Suspension",
       "genericIngredients": [
-        "GUAIFENESIN",
-        "DEXTROMETHORPHAN HYDROBROMIDE"
+        "IBUPROFEN"
       ],
-      "strength": "600 mg/1; 30 mg/1",
-      "dosageForm": "TABLET, EXTENDED RELEASE",
-      "manufacturer": "A-S Medication Solutions",
+      "strength": "100 mg/5mL",
+      "dosageForm": "SUSPENSION",
+      "manufacturer": "Discount Drug Mart",
       "status": "Active",
-      "approvalDate": "20120626",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-1077\""
+      "approvalDate": "20190816",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"53943-119\""
     },
     {
-      "id": "openfda-50090-6886",
+      "id": "openfda-54348-825",
       "registry": "OPENFDA_NDC",
-      "regNumber": "50090-6886",
+      "regNumber": "54348-825",
       "brandName": "Ibuprofen",
       "genericIngredients": [
         "IBUPROFEN"
       ],
       "strength": "800 mg/1",
-      "dosageForm": "TABLET",
-      "manufacturer": "A-S Medication Solutions",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "PharmPak, Inc.",
       "status": "Active",
-      "approvalDate": "20200508",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"50090-6886\""
+      "approvalDate": "20190711",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"54348-825\""
     },
     {
-      "id": "openfda-85534-0012",
+      "id": "openfda-61504-110",
       "registry": "OPENFDA_NDC",
-      "regNumber": "85534-0012",
-      "brandName": "Ibuprofen",
+      "regNumber": "61504-110",
+      "brandName": "IBUPROFEN",
       "genericIngredients": [
         "IBUPROFEN"
       ],
-      "strength": "600 mg/1",
+      "strength": "200 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "AMERIFOODS TRADING COMPANY",
+      "status": "Active",
+      "approvalDate": "20231030",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"61504-110\""
+    },
+    {
+      "id": "openfda-67091-368",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "67091-368",
+      "brandName": "Ibuprofen IB",
+      "genericIngredients": [
+        "IBUPROFEN"
+      ],
+      "strength": "200 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "WINCO FOODS, LLC",
+      "status": "Active",
+      "approvalDate": "20200401",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"67091-368\""
+    },
+    {
+      "id": "openfda-79481-0780",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "79481-0780",
+      "brandName": "Acetaminophen",
+      "genericIngredients": [
+        "ACETAMINOPHEN"
+      ],
+      "strength": "500 mg/1",
       "dosageForm": "TABLET",
-      "manufacturer": "HAWAII REPACK, INC.",
+      "manufacturer": "Meijer Distribution Inc",
       "status": "Active",
-      "approvalDate": "20200508",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"85534-0012\""
+      "approvalDate": "20260630",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"79481-0780\""
     },
     {
-      "id": "openfda-79481-0203",
+      "id": "openfda-0067-8204",
       "registry": "OPENFDA_NDC",
-      "regNumber": "79481-0203",
-      "brandName": "NITE TIME INTENSE FLU",
+      "regNumber": "0067-8204",
+      "brandName": "Theraflu Flu Relief Max Strength Daytime",
       "genericIngredients": [
         "ACETAMINOPHEN",
-        "DEXTROMETHORPHAN HYDROBROMIDE",
-        "DOXYLAMINE SUCCINATE"
+        "DEXTROMETHORPHAN HYDROBROMIDE"
       ],
-      "strength": "1000 mg/30mL; 30 mg/30mL; 12.5 mg/30mL",
-      "dosageForm": "SOLUTION",
-      "manufacturer": "Meijer, Inc.",
+      "strength": "1000 mg/30mL; 30 mg/30mL",
+      "dosageForm": "SYRUP",
+      "manufacturer": "Haleon US Holdings LLC",
       "status": "Active",
-      "approvalDate": "20260701",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"79481-0203\""
+      "approvalDate": "20220627",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"0067-8204\""
     },
     {
-      "id": "openfda-51114-0218",
+      "id": "openfda-83324-094",
       "registry": "OPENFDA_NDC",
-      "regNumber": "51114-0218",
-      "brandName": "acetaminophen",
+      "regNumber": "83324-094",
+      "brandName": "Sinus plus Headache",
+      "genericIngredients": [
+        "ACETAMINOPHEN",
+        "PHENYLEPHRINE HYDROCHLORIDE"
+      ],
+      "strength": "325 mg/1; 5 mg/1",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "CHAIN DRUG MARKETING ASSOCIATION, INC.",
+      "status": "Active",
+      "approvalDate": "20240806",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"83324-094\""
+    },
+    {
+      "id": "openfda-85828-341",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "85828-341",
+      "brandName": "Extra Strength Acetaminophen",
       "genericIngredients": [
         "ACETAMINOPHEN"
       ],
       "strength": "500 mg/1",
-      "dosageForm": "TABLET, EFFERVESCENT",
-      "manufacturer": "Vovantis Laboratories Private Limited",
-      "status": "Unfinished",
-      "approvalDate": "20150209",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"51114-0218\""
-    },
-    {
-      "id": "openfda-11523-4325",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "11523-4325",
-      "brandName": "Coricidin HBP Cold and Flu",
-      "genericIngredients": [
-        "ACETAMINOPHEN",
-        "CHLORPHENIRAMINE MALEATE"
-      ],
-      "strength": "325 mg/1; 2 mg/1",
-      "dosageForm": "TABLET, FILM COATED",
-      "manufacturer": "Bayer HealthCare LLC.",
+      "dosageForm": "TABLET, COATED",
+      "manufacturer": "Grocery Outlet, Inc.",
       "status": "Active",
-      "approvalDate": "20131001",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"11523-4325\""
+      "approvalDate": "20260312",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"85828-341\""
     },
     {
-      "id": "openfda-55758-385",
+      "id": "openfda-68788-8317",
       "registry": "OPENFDA_NDC",
-      "regNumber": "55758-385",
-      "brandName": "SanaTos Severe Cold Relief Nighttime",
-      "genericIngredients": [
-        "DIPHENHYDRAMINE HYDROCHLORIDE",
-        "PHENYLEPHRINE HYDROCHLORIDE",
-        "ACETAMINOPHEN"
-      ],
-      "strength": "25 mg/1; 10 mg/1; 650 mg/1",
-      "dosageForm": "GRANULE, FOR SOLUTION",
-      "manufacturer": "Pharmadel LLC",
-      "status": "Active",
-      "approvalDate": "20240331",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"55758-385\""
-    },
-    {
-      "id": "openfda-81964-350",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "81964-350",
-      "brandName": "AMOXICILLIN",
-      "genericIngredients": [
-        "AMOXICILLIN"
-      ],
-      "strength": "500 mg/1",
-      "dosageForm": "CAPSULE",
-      "manufacturer": "USAntibiotics, LLC",
-      "status": "Active",
-      "approvalDate": "20250515",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"81964-350\""
-    },
-    {
-      "id": "openfda-70518-0895",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "70518-0895",
-      "brandName": "Amoxicillin",
-      "genericIngredients": [
-        "AMOXICILLIN"
-      ],
-      "strength": "500 mg/1",
-      "dosageForm": "CAPSULE",
-      "manufacturer": "REMEDYREPACK INC.",
-      "status": "Active",
-      "approvalDate": "20171212",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"70518-0895\""
-    },
-    {
-      "id": "openfda-76420-192",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "76420-192",
-      "brandName": "Amoxicillin",
-      "genericIngredients": [
-        "AMOXICILLIN"
-      ],
-      "strength": "500 mg/1",
-      "dosageForm": "CAPSULE",
-      "manufacturer": "Asclemed USA, Inc.",
-      "status": "Active",
-      "approvalDate": "19940930",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"76420-192\""
-    },
-    {
-      "id": "openfda-81964-220",
-      "registry": "OPENFDA_NDC",
-      "regNumber": "81964-220",
+      "regNumber": "68788-8317",
       "brandName": "Amoxicillin and Clavulanate Potassium",
       "genericIngredients": [
         "AMOXICILLIN",
-        "CLAVULANATE POTASSIUM",
-        "AMOXICILLIN SODIUM"
+        "CLAVULANATE POTASSIUM"
       ],
-      "strength": "562.5 mg/1; 62.5 mg/1; 437.5 mg/1",
-      "dosageForm": "TABLET, FILM COATED, EXTENDED RELEASE",
-      "manufacturer": "USAntibiotics, LLC",
+      "strength": "500 mg/1; 125 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Preferred Pharmaceuticals Inc.",
       "status": "Active",
-      "approvalDate": "20251215",
-      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"81964-220\""
+      "approvalDate": "20221223",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"68788-8317\""
+    },
+    {
+      "id": "openfda-72162-2433",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "72162-2433",
+      "brandName": "AMOXICILLIN AND CLAVULANATE POTASSIUM",
+      "genericIngredients": [
+        "AMOXICILLIN",
+        "CLAVULANATE POTASSIUM"
+      ],
+      "strength": "500 mg/1; 125 mg/1",
+      "dosageForm": "TABLET, FILM COATED",
+      "manufacturer": "Bryant Ranch Prepack",
+      "status": "Active",
+      "approvalDate": "20170301",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"72162-2433\""
+    },
+    {
+      "id": "openfda-85534-0071",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "85534-0071",
+      "brandName": "Amoxicillin",
+      "genericIngredients": [
+        "AMOXICILLIN"
+      ],
+      "strength": "200 mg/5mL",
+      "dosageForm": "POWDER, FOR SUSPENSION",
+      "manufacturer": "HAWAII REPACK, INC.",
+      "status": "Active",
+      "approvalDate": "20070326",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"85534-0071\""
+    },
+    {
+      "id": "openfda-68071-2397",
+      "registry": "OPENFDA_NDC",
+      "regNumber": "68071-2397",
+      "brandName": "Amoxicillin",
+      "genericIngredients": [
+        "AMOXICILLIN"
+      ],
+      "strength": "250 mg/5mL",
+      "dosageForm": "POWDER, FOR SUSPENSION",
+      "manufacturer": "NuCare Pharmaceuticals,Inc.",
+      "status": "Active",
+      "approvalDate": "20140915",
+      "sourceUrl": "https://api.fda.gov/drug/ndc.json?search=product_ndc:\"68071-2397\""
     }
   ]
 }

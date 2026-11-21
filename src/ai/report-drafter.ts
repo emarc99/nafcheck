@@ -73,16 +73,22 @@ export async function draftMedSafetyReport(params: {
 
   if (ai && effectiveMode !== "blackout") {
     try {
-      const model = getGenerativeModel(ai, {
-        mode: effectiveMode === "cloud" ? InferenceMode.ONLY_IN_CLOUD : InferenceMode.PREFER_IN_CLOUD,
-        inCloudParams: { model: cloudModelName },
-        onDeviceParams: {
-          createOptions: {
-            expectedInputs: [{ type: "text" }],
-            expectedOutputs: [{ type: "text", languages: ["en"] }]
-          }
-        }
-      });
+      const model =
+        effectiveMode === "cloud"
+          ? getGenerativeModel(ai, {
+              mode: InferenceMode.ONLY_IN_CLOUD,
+              inCloudParams: { model: cloudModelName }
+            })
+          : getGenerativeModel(ai, {
+              mode: InferenceMode.PREFER_IN_CLOUD,
+              inCloudParams: { model: cloudModelName },
+              onDeviceParams: {
+                createOptions: {
+                  expectedInputs: [{ type: "text" }],
+                  expectedOutputs: [{ type: "text", languages: ["en"] }]
+                }
+              }
+            });
 
       const result = await model.generateContent(prompt);
       const rawText = result.response.text().trim();

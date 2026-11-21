@@ -17,3 +17,6 @@ npm-debug.log*
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Raw high-res camera dumps (kept locally, excluded from repo)
+public/images/

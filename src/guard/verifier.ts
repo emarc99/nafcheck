@@ -128,9 +128,9 @@ export function verifyPackExtraction(
     label: "Expiry & Shelf-Life Forensics",
     status: dateEval.expired || dateEval.impossibleOrder || dateEval.implausibleShelfLife
       ? "FAIL"
-      : dateEval.valid
-        ? "PASS"
-        : "WARN",
+      : !dateEval.valid || dateEval.expiringSoon
+        ? "WARN"
+        : "PASS",
     detail: dateEval.message,
     provenance: "CODE_VERIFIED"
   });
@@ -171,7 +171,7 @@ export function verifyPackExtraction(
   } else if (!matchedRecord) {
     verdict = "UNVERIFIED_NUMBER";
     headline = "VALID FORMAT — NOT IN OFFLINE SUBSET";
-    summary = `Registration #${normalizedReg.normalized} passes syntax checks but is absent from the bundled 225-record NAFDAC/OpenFDA subset. Verify online on Greenbook.`;
+    summary = `Registration #${normalizedReg.normalized} passes syntax checks but is absent from the bundled ${records.length}-record NAFDAC/OpenFDA subset. Verify online on Greenbook.`;
   } else if (inactiveRecord) {
     verdict = "INACTIVE_REGISTRATION";
     headline = "INACTIVE / LEGACY GREENBOOK STATUS";

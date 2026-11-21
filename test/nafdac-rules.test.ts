@@ -4,6 +4,7 @@ import {
   evaluateDates,
   normalizeIngredient,
   normalizeRegNumber,
+  parsePackDate,
   validateRegFormat
 } from "../src/guard/nafdac-rules";
 
@@ -82,6 +83,25 @@ describe("evaluateDates", () => {
     expect(tooLong.valid).toBe(false);
     expect(tooLong.implausibleShelfLife).toBe(true);
   });
+
+  it("parses space-separated M&B stamps and named-month De-Deon stamps cleanly", () => {
+    expect(parsePackDate("12 2029", "end")?.toISOString().slice(0, 10)).toBe("2029-12-31");
+    expect(parsePackDate("MAY 2026", "start")?.toISOString().slice(0, 10)).toBe("2026-05-01");
+    expect(parsePackDate("APR 2029", "end")?.toISOString().slice(0, 10)).toBe("2029-04-30");
+  });
+
+  it("flags expiringSoon within 30 days on Erixyn 11/2026 and expired after Nov 30", () => {
+    const nov21 = new Date("2026-11-21T12:00:00Z");
+    const nearExpiry = evaluateDates("12/2023", "11/2026", nov21);
+    expect(nearExpiry.valid).toBe(true);
+    expect(nearExpiry.expired).toBe(false);
+    expect(nearExpiry.expiringSoon).toBe(true);
+
+    const dec12 = new Date("2026-12-12T12:00:00Z");
+    const pastExpiry = evaluateDates("12/2023", "11/2026", dec12);
+    expect(pastExpiry.valid).toBe(false);
+    expect(pastExpiry.expired).toBe(true);
+  });
 });
 
 describe("normalizeIngredient & compareIngredientLists", () => {
@@ -93,5 +113,11 @@ describe("normalizeIngredient & compareIngredientLists", () => {
     const cmp = compareIngredientLists(["Acetaminophen"], ["Paracetamol"]);
     expect(cmp.overlapCount).toBe(1);
     expect(cmp.hasMismatch).toBe(false);
+  });
+
+  it("normalizes French accents, stearate/BP suffixes, and Cyanocobalamin (Vitamin B12)", () => {
+    expect(normalizeIngredient("Paracétamol")).toBe("paracetamol");
+    expect(normalizeIngredient("Erythromycin Stearate BP")).toBe("erythromycin");
+    expect(normalizeIngredient("Cyanocobalamin (Vitamin B12)")).toBe("vitamin b12");
   });
 });

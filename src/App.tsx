@@ -41,7 +41,8 @@ import type {
   QueuedAlertReport,
   RecallSearchOutput,
   RoutingMode,
-  SamplePackSpec
+  SamplePackSpec,
+  ScanImageInput
 } from "./types/verification";
 
 const EMPTY_EXTRACTION: PackExtraction = {
@@ -203,16 +204,12 @@ export default function App() {
     enterWorkbench();
   }
 
-  async function handleRunHybridScan(payload: {
-    base64Data: string;
-    mimeType: "image/jpeg" | "image/png";
-  }) {
+  async function handleRunHybridScan(payload: { images: ScanImageInput[] }) {
     setScanning(true);
     setScanError(null);
     try {
       const res = await scanPackWithHybridAI({
-        base64Data: payload.base64Data,
-        mimeType: payload.mimeType,
+        images: payload.images,
         routingMode
       });
       applyVerifiedExtraction(res.extraction, res.telemetry);
