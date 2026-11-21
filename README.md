@@ -67,7 +67,7 @@ npm run build
 ```
 
 ### 2. Enable On-Device Gemini Nano Multimodal in Chrome Desktop
-1. Open `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` → set to **Enabled** → **Relaunch**.
+1. Open `chrome://flags/#prompt-api-multimodal-input` (`#prompt-api-for-gemini-nano-multimodal-input` on Chrome 139–155) → set to **Enabled** → **Relaunch**.
 2. Start the dev server:
    ```bash
    npm run dev

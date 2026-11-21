@@ -5,7 +5,7 @@ import {
   Schema,
   type Part
 } from "firebase/ai";
-import type { InferenceTelemetry, PackExtraction } from "../types/verification";
+import type { InferenceTelemetry, PackExtraction, RoutingMode } from "../types/verification";
 import { getConfiguredCloudModel, getFirebaseAI } from "./firebase";
 
 export const packExtractSchema = Schema.object({
@@ -86,8 +86,10 @@ export async function scanPackWithHybridAI(params: {
   base64Data: string;
   mimeType: "image/jpeg" | "image/png";
   simulateOffline?: boolean;
+  routingMode?: RoutingMode;
 }): Promise<{ extraction: PackExtraction; telemetry: InferenceTelemetry }> {
-  const { base64Data, mimeType, simulateOffline = false } = params;
+  const { base64Data, mimeType, simulateOffline = false, routingMode } = params;
+  const effectiveMode: RoutingMode = routingMode ?? (simulateOffline ? "blackout" : "auto");
   const ai = getFirebaseAI();
   const cloudModelName = getConfiguredCloudModel(
     "nafcheck_scanner_cloud_model",
@@ -96,10 +98,19 @@ export async function scanPackWithHybridAI(params: {
 
   const t0 = performance.now();
 
+  if (effectiveMode === "cloud" && !ai) {
+    throw new Error(
+      "Force Cloud Fallback requires Firebase .env.local configuration and internet access."
+    );
+  }
+
   if (ai) {
-    const mode = simulateOffline
-      ? InferenceMode.ONLY_ON_DEVICE
-      : InferenceMode.PREFER_ON_DEVICE;
+    const mode =
+      effectiveMode === "blackout"
+        ? InferenceMode.ONLY_ON_DEVICE
+        : effectiveMode === "cloud"
+          ? InferenceMode.ONLY_IN_CLOUD
+          : InferenceMode.PREFER_ON_DEVICE;
 
     const model = getGenerativeModel(ai, {
       mode,
@@ -141,7 +152,12 @@ export async function scanPackWithHybridAI(params: {
       extraction,
       telemetry: {
         feature: "Pack Forensics Scanner",
-        mode: simulateOffline ? "ONLY_ON_DEVICE (Blackout)" : "PREFER_ON_DEVICE",
+        mode:
+          effectiveMode === "blackout"
+            ? "ONLY_ON_DEVICE (Blackout)"
+            : effectiveMode === "cloud"
+              ? "ONLY_IN_CLOUD (Simulated Non-Nano)"
+              : "PREFER_ON_DEVICE",
         inferenceSource: onDevice ? "ON_DEVICE" : "IN_CLOUD",
         modelName: onDevice ? "chrome-gemini-nano" : cloudModelName,
         latencyMs,
@@ -163,7 +179,7 @@ export async function scanPackWithHybridAI(params: {
   });
   if (avail === "unavailable") {
     throw new Error(
-      "Chrome multimodal Gemini Nano is unavailable (enable chrome://flags/#prompt-api-for-gemini-nano-multimodal-input) and Firebase .env.local is not configured."
+      "Chrome multimodal Gemini Nano is unavailable (enable chrome://flags/#prompt-api-multimodal-input) and Firebase .env.local is not configured."
     );
   }
 

@@ -178,7 +178,7 @@
           </div>
 
           <div class="flag-box">
-            <code class="mono" id="flagText">chrome://flags/#prompt-api-for-gemini-nano-multimodal-input</code>
+            <code class="mono" id="flagText">chrome://flags/#prompt-api-multimodal-input</code>
             <button class="btn" id="copyFlagBtn" type="button">Copy Flag</button>
           </div>
           <p class="muted">
@@ -490,7 +490,7 @@
             { responseConstraint: PACK_SCHEMA }
           );
           const ms = Math.round(performance.now() - t0);
-          $("latencyBadge").textContent = `Last run: ${ms} ms (ON_DEVICE CPU)`;
+          $("latencyBadge").textContent = `Last run: ${ms} ms (ON_DEVICE)`;
 
           let parsed = null;
           try {

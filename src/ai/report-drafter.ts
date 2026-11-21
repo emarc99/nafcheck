@@ -2,9 +2,18 @@ import { getGenerativeModel, InferenceMode, InferenceSource } from "firebase/ai"
 import type {
   InferenceTelemetry,
   PackExtraction,
-  ProvenVerificationReport
+  ProvenVerificationReport,
+  RoutingMode
 } from "../types/verification";
 import { getConfiguredCloudModel, getFirebaseAI } from "./firebase";
+
+function sanitizePlainText(raw: string): string {
+  return raw
+    .replace(/\*\*/g, "")
+    .replace(/^#+\s*/gm, "")
+    .replace(/`/g, "")
+    .trim();
+}
 
 function buildDeterministicReport(
   extraction: PackExtraction,
@@ -41,13 +50,16 @@ export async function draftMedSafetyReport(params: {
   report: ProvenVerificationReport;
   marketLocation: string;
   simulateOffline?: boolean;
+  routingMode?: RoutingMode;
 }): Promise<{ draftBody: string; telemetry: InferenceTelemetry }> {
-  const { extraction, report, marketLocation, simulateOffline = false } = params;
+  const { extraction, report, marketLocation, simulateOffline = false, routingMode } = params;
+  const effectiveMode: RoutingMode = routingMode ?? (simulateOffline ? "blackout" : "auto");
   const fallbackDraft = buildDeterministicReport(extraction, report, marketLocation);
   const t0 = performance.now();
 
   const prompt = [
     "Draft a concise, formal pharmacovigilance alert email addressed to NAFDAC Med Safety (sf.alerts@nafdac.gov.ng) based ONLY on the verified pack facts below.",
+    "Write clean plain text email prose only. Do NOT use Markdown formatting, bold asterisks (**), or backticks.",
     "Do NOT fabricate patient details or batch numbers not listed below.",
     "",
     fallbackDraft
@@ -59,10 +71,10 @@ export async function draftMedSafetyReport(params: {
     "gemini-3.8-flash"
   );
 
-  if (ai && !simulateOffline) {
+  if (ai && effectiveMode !== "blackout") {
     try {
       const model = getGenerativeModel(ai, {
-        mode: InferenceMode.PREFER_IN_CLOUD,
+        mode: effectiveMode === "cloud" ? InferenceMode.ONLY_IN_CLOUD : InferenceMode.PREFER_IN_CLOUD,
         inCloudParams: { model: cloudModelName },
         onDeviceParams: {
           createOptions: {
@@ -73,10 +85,11 @@ export async function draftMedSafetyReport(params: {
       });
 
       const result = await model.generateContent(prompt);
-      const text = result.response.text().trim();
-      if (!text || text.includes("On-device model is not available")) {
+      const rawText = result.response.text().trim();
+      if (!rawText || rawText.includes("On-device model is not available")) {
         throw new Error("On-device model stub unavailable");
       }
+      const text = sanitizePlainText(rawText);
       const latencyMs = Math.round(performance.now() - t0);
       const onDevice = result.response.inferenceSource === InferenceSource.ON_DEVICE;
 
@@ -84,7 +97,7 @@ export async function draftMedSafetyReport(params: {
         draftBody: text,
         telemetry: {
           feature: "Med Safety Report Drafter",
-          mode: "PREFER_IN_CLOUD",
+          mode: effectiveMode === "cloud" ? "ONLY_IN_CLOUD" : "PREFER_IN_CLOUD",
           inferenceSource: onDevice ? "ON_DEVICE" : "IN_CLOUD",
           modelName: onDevice ? "chrome-gemini-nano" : cloudModelName,
           latencyMs,
@@ -97,7 +110,7 @@ export async function draftMedSafetyReport(params: {
     }
   }
 
-  if (typeof window !== "undefined" && window.LanguageModel) {
+  if (effectiveMode !== "cloud" && typeof window !== "undefined" && window.LanguageModel) {
     try {
       const avail = await window.LanguageModel.availability({
         expectedInputs: [{ type: "text" }]
@@ -108,12 +121,12 @@ export async function draftMedSafetyReport(params: {
           expectedOutputs: [{ type: "text", languages: ["en"] }]
         });
         try {
-          const text = (
+          const rawText = (
             await session.prompt([{ role: "user", content: [{ type: "text", value: prompt }] }])
           ).trim();
-          if (text && !text.includes("On-device model is not available")) {
+          if (rawText && !rawText.includes("On-device model is not available")) {
             return {
-              draftBody: text,
+              draftBody: sanitizePlainText(rawText),
               telemetry: {
                 feature: "Med Safety Report Drafter",
                 mode: "PREFER_IN_CLOUD -> ON_DEVICE Fallback",

@@ -21,6 +21,8 @@ export type VerificationVerdict =
 
 export type VerificationLanguage = "en" | "pcm" | "yo";
 
+export type RoutingMode = "auto" | "blackout" | "cloud";
+
 export interface PackExtraction {
   brandName: string;
   genericIngredients: string[];
