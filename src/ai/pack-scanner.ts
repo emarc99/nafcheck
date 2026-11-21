@@ -50,15 +50,25 @@ const CHROME_JSON_CONSTRAINT = {
 const SINGLE_SIDE_PROMPT = [
   "Inspect this medicine packaging image carefully and return structured JSON.",
   "Read NAFDAC Reg No or US NDC character-by-character without guessing missing digits.",
-  "Use empty string when a text field is not visible and empty array when ingredients or anomalies are absent."
+  'Return empty string "" for any field that is not literally legible in pixels. NEVER invent placeholder strings like 00/00/00 or guess dates/numbers not visible.',
+  "Use empty array when ingredients or anomalies are absent."
 ].join(" ");
 
 const MULTI_SIDE_PROMPT = [
   "Inspect ALL attached sides of this same physical medicine carton and merge all visible text into ONE JSON object",
   "(combine Brand, Active Ingredients, and NAFDAC Reg No / US NDC from one side with Batch No, MFG Date, EXP Date, and Manufacturer from the other side).",
   "Read digits character-by-character without guessing missing digits.",
-  "Use empty string when a text field is not visible on any attached side and empty array when ingredients or anomalies are absent."
+  'Return empty string "" for any field that is not literally legible in pixels on any side. NEVER invent placeholder strings like 00/00/00 or guess dates/numbers not visible.',
+  "Use empty array when ingredients or anomalies are absent."
 ].join(" ");
+
+function stripPlaceholderDate(val: string): string {
+  return /^0+[/-]0+([/-]0+)?$/.test(val) ? "" : val;
+}
+
+function stripPlaceholderReg(val: string): string {
+  return /^0{5,}$/.test(val.replace(/[\s/-]/g, "")) ? "" : val;
+}
 
 function sanitizeExtraction(raw: Partial<PackExtraction>): PackExtraction {
   return {
@@ -67,10 +77,10 @@ function sanitizeExtraction(raw: Partial<PackExtraction>): PackExtraction {
       ? raw.genericIngredients.map((s) => String(s).trim()).filter(Boolean)
       : [],
     dosageStrength: String(raw.dosageStrength ?? "").trim(),
-    nafdacRegNumber: String(raw.nafdacRegNumber ?? "").trim(),
+    nafdacRegNumber: stripPlaceholderReg(String(raw.nafdacRegNumber ?? "").trim()),
     batchNumber: String(raw.batchNumber ?? "").trim(),
-    manufacturingDate: String(raw.manufacturingDate ?? "").trim(),
-    expiryDate: String(raw.expiryDate ?? "").trim(),
+    manufacturingDate: stripPlaceholderDate(String(raw.manufacturingDate ?? "").trim()),
+    expiryDate: stripPlaceholderDate(String(raw.expiryDate ?? "").trim()),
     manufacturerName: String(raw.manufacturerName ?? "").trim(),
     packagingAnomalies: Array.isArray(raw.packagingAnomalies)
       ? raw.packagingAnomalies.map((s) => String(s).trim()).filter(Boolean)

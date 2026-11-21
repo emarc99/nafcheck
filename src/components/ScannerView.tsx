@@ -7,6 +7,7 @@ import {
   RotateCcw,
   RotateCw,
   StopCircle,
+  Sun,
   Upload,
   X
 } from "lucide-react";
@@ -98,6 +99,7 @@ export function ScannerView({
 
   const [slots, setSlots] = useState<[PanelSlot, PanelSlot]>([EMPTY_SLOT, EMPTY_SLOT]);
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
+  const [lightingCondition, setLightingCondition] = useState<"shade" | "sunlight">("shade");
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
@@ -108,6 +110,7 @@ export function ScannerView({
   const [draft, setDraft] = useState<PackExtraction>(activeExtraction);
 
   const currentSlot = slots[activeSlot];
+  const activePackSpec = ALL_PACKS.find((s) => s.id === selectedSampleId) ?? null;
   const loadedCount = Number(Boolean(slots[0].img)) + Number(Boolean(slots[1].img));
   const anyImageLoaded = loadedCount > 0;
   const maxFullFrameDim = loadedCount > 1 ? 640 : 768;
@@ -219,12 +222,32 @@ export function ScannerView({
   function loadSampleIntoSlots(sample: SamplePackSpec) {
     syncedSampleIdRef.current = sample.id;
     setActiveSlot(0);
-    loadSlotImageUrl(0, sample.imagePath, `${sample.title} · Side 1`, false);
+    setLightingCondition("shade");
+    const initialPath = sample.lightingVariants ? sample.lightingVariants.shade : sample.imagePath;
+    loadSlotImageUrl(
+      0,
+      initialPath,
+      sample.lightingVariants ? `${sample.title} · Diffused Shade` : `${sample.title} · Side 1`,
+      false
+    );
     if (sample.secondaryImagePath) {
       loadSlotImageUrl(1, sample.secondaryImagePath, `${sample.title} · Side 2`, false);
     } else {
       clearSlot(1);
     }
+  }
+
+  function handleSwitchLighting(mode: "shade" | "sunlight") {
+    if (!activePackSpec?.lightingVariants) return;
+    stopCamera();
+    setLightingCondition(mode);
+    setActiveSlot(0);
+    loadSlotImageUrl(
+      0,
+      activePackSpec.lightingVariants[mode],
+      `${activePackSpec.title} · ${mode === "sunlight" ? "Direct Sunlight" : "Diffused Shade"}`,
+      false
+    );
   }
 
   // Keep canvas synced when a sample pack is preselected via Landing CTA
@@ -457,6 +480,47 @@ export function ScannerView({
         </div>
       )}
 
+      {/* Foil Lighting Switcher (Diffused Shade vs Direct Sunlight Glare) */}
+      {activePackSpec?.lightingVariants && (
+        <div className="mt-3 rounded-lg border border-[#09090B] bg-[#F8FAFC] p-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#09090B]">
+              <Sun className="h-3.5 w-3.5 text-amber-500" />
+              Foil Lighting:
+            </span>
+            <div className="inline-flex overflow-hidden rounded-lg border border-[#09090B] text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => handleSwitchLighting("shade")}
+                className={`px-2.5 py-1 transition ${
+                  lightingCondition === "shade"
+                    ? "bg-[#09090B] text-white"
+                    : "bg-white text-[#09090B] hover:bg-slate-100"
+                }`}
+              >
+                Diffused Shade
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSwitchLighting("sunlight")}
+                className={`border-l border-[#09090B] px-2.5 py-1 transition ${
+                  lightingCondition === "sunlight"
+                    ? "bg-amber-500 text-white"
+                    : "bg-white text-[#09090B] hover:bg-slate-100"
+                }`}
+              >
+                Direct Sunlight (Glare)
+              </button>
+            </div>
+          </div>
+          {lightingCondition === "sunlight" && (
+            <div className="mt-1.5 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-950">
+              Direct sunlight creates specular foil glare — compare with Diffused Shade or drag a tight crop box around NAFDAC Reg No.
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Compact Multi-Side Panel Tabs */}
       <div className="mt-3 grid grid-cols-2 gap-2">
         {([0, 1] as const).map((idx) => {
@@ -604,21 +668,36 @@ export function ScannerView({
         })}
       </div>
 
-      {/* 3 Real Multi-Side Physical Medicine Packs (User Camera Photos) */}
+      {/* 7 Real Physical Medicine Packs (3 Cartons · 2 Sides + 4 Foil Blisters · Shade/Sun) */}
       <div className="mt-2.5">
         <div className="mb-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-slate-500">
-          Real Multi-Side Physical Packs (2 Photos)
+          Real Physical Packs (Cartons · 2 Sides &amp; Blisters · Shade/Sun)
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {realPacks.map((pack) => {
             const active = selectedSampleId === pack.id;
-            const shortBrand =
-              pack.id === "real-dedeons-syrup"
-                ? "De-Deon's"
-                : pack.id === "real-erixyn-500"
-                  ? "Erixyn 500"
-                  : "M&B Para";
+            const shortBrandMap: Record<string, string> = {
+              "real-dedeons-syrup": "De-Deon's",
+              "real-erixyn-500": "Erixyn 500",
+              "real-mb-paracetamol": "M&B Para",
+              "real-emcap-500": "Emcap 500",
+              "real-metrone-400": "Metrone 400",
+              "real-emzor-cpm": "Emzor CPM",
+              "real-jucopan-10": "Jucopan 10"
+            };
+            const shortBrand = shortBrandMap[pack.id] ?? pack.title;
             const statusHint = pack.referenceExtraction.nafdacRegNumber || "NO NRN";
+            const isVerifiedActive = pack.expectedVerdict === "REGISTRY_VERIFIED";
+            const badgeText = isVerifiedActive
+              ? "ACTIVE"
+              : pack.lightingVariants
+                ? "SHADE/SUN"
+                : "2 SIDES";
+            const badgeCls = isVerifiedActive
+              ? "bg-[#ECFDF5] text-[#065F46] border border-[#00B85C]/40"
+              : pack.lightingVariants
+                ? "bg-sky-50 text-sky-900 border border-sky-200"
+                : "bg-amber-100 text-amber-900";
             return (
               <button
                 key={pack.id}
@@ -631,13 +710,17 @@ export function ScannerView({
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="truncate text-xs font-bold text-[#09090B]">{shortBrand}</span>
-                  <span className="rounded bg-amber-100 px-1.5 py-0.5 font-mono-code text-[10px] font-bold text-amber-900">
-                    2 SIDES
+                  <span className="inline-flex min-w-0 items-center gap-1 truncate text-xs font-bold text-[#09090B]">
+                    {isVerifiedActive && <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#00B85C]" />}
+                    <span className="truncate">{shortBrand}</span>
+                  </span>
+                  <span className={`shrink-0 rounded px-1 py-0.5 font-mono-code text-[10px] font-bold ${badgeCls}`}>
+                    {badgeText}
                   </span>
                 </div>
                 <div className="mt-1 truncate font-mono-code text-xs text-slate-600">
-                  {statusHint} · {pack.referenceExtraction.expiryDate}
+                  {statusHint}
+                  {pack.referenceExtraction.expiryDate ? ` · ${pack.referenceExtraction.expiryDate}` : ""}
                 </div>
               </button>
             );

@@ -1,14 +1,24 @@
 import { useState } from "react";
-import { AlertOctagon, AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, ExternalLink, FileWarning } from "lucide-react";
+import { AlertOctagon, AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, Cloud, ExternalLink, FileWarning } from "lucide-react";
 import type { PackExtraction, ProvenVerificationReport } from "../types/verification";
 
 interface VerificationCardProps {
   extraction: PackExtraction;
   report: ProvenVerificationReport | null;
+  canEscalateToCloud?: boolean;
+  escalating?: boolean;
+  onEscalateToCloud?: () => void;
   onDraftReport: () => void;
 }
 
-export function VerificationCard({ extraction, report, onDraftReport }: VerificationCardProps) {
+export function VerificationCard({
+  extraction,
+  report,
+  canEscalateToCloud = false,
+  escalating = false,
+  onEscalateToCloud,
+  onDraftReport
+}: VerificationCardProps) {
   const [detailsOpen, setDetailsOpen] = useState(false);
 
   if (!report) {
@@ -61,6 +71,28 @@ export function VerificationCard({ extraction, report, onDraftReport }: Verifica
 
       {/* Pack-vs-Registry Comparison Matrix */}
       <div className="p-4">
+        {canEscalateToCloud && (report.verdict === "FORMAT_INVALID" || !report.normalizedReg.normalized) && onEscalateToCloud && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-[1.5px] border-[#0038FF] bg-blue-50/80 px-3 py-2.5 text-xs">
+            <div className="min-w-0 flex-1 text-[#09090B]">
+              <div className="font-extrabold text-[#0038FF]">
+                Adaptive Hybrid Escalation · Low-Confidence Local OCR
+              </div>
+              <div className="mt-0.5 text-slate-700">
+                On-device Gemini Nano (0 KB sent) hit tiny print or foil glare — escalate this frame to Cloud Vision (~2s), or drag a tight crop box on the scanner for a 0 KB offline retry.
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onEscalateToCloud}
+              disabled={escalating}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0038FF] px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0029CC] disabled:opacity-50"
+            >
+              <Cloud className="h-3.5 w-3.5" />
+              {escalating ? "Escalating…" : "Escalate Frame to Cloud Vision (~2s)"}
+            </button>
+          </div>
+        )}
+
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>

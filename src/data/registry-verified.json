@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-11-21T11:15:06.065Z",
+  "fetchedAt": "2026-11-21T12:01:07.739Z",
   "counts": {
-    "total": 258,
-    "nafdacGreenbook": 209,
+    "total": 291,
+    "nafdacGreenbook": 242,
     "openfdaNdc": 49
   },
   "sources": [
@@ -3233,6 +3233,502 @@
       "status": "Active",
       "approvalDate": "2023-04-26",
       "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5865"
+    },
+    {
+      "id": "nafdac-4898",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-7579",
+      "brandName": "Emcap Suspension (duplicate, different product)",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "strength": "125 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2023-05-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4898"
+    },
+    {
+      "id": "nafdac-4899",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-7339",
+      "brandName": "Emcap Paracetamol Suspension",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "strength": "120 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2022-01-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4899"
+    },
+    {
+      "id": "nafdac-7355",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0261",
+      "brandName": "Emcap Paracetamol Caplet 500 mg",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Caplet",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2024-03-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/7355"
+    },
+    {
+      "id": "nafdac-7202",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-9620",
+      "brandName": "Metrone 200 mg Tablet (check pack size)",
+      "genericIngredients": [
+        "Metronidazole"
+      ],
+      "strength": "200 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Active",
+      "approvalDate": "2024-01-31",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/7202"
+    },
+    {
+      "id": "nafdac-7203",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0242",
+      "brandName": "Metrone Intravenous Infusion\tMetronidazole 500 mg (smpc null)",
+      "genericIngredients": [
+        "Metronidazole"
+      ],
+      "strength": "500 mg",
+      "dosageForm": "Intravenous infusion",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Active",
+      "approvalDate": "2024-01-31",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/7203"
+    },
+    {
+      "id": "nafdac-7204",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-8438",
+      "brandName": "Metrone Suspension",
+      "genericIngredients": [
+        "Metronidazole"
+      ],
+      "strength": "200 mg/5 mL",
+      "dosageForm": "Suspension",
+      "manufacturer": "Fidson Healthcare PLC",
+      "status": "Active",
+      "approvalDate": "2024-01-31",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/7204"
+    },
+    {
+      "id": "nafdac-182",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100343",
+      "brandName": "Rapifed Tablets",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Evergreen Morning Star Pharmaceutical Ind. Ltd",
+      "status": "Active",
+      "approvalDate": "2021-12-16",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/182"
+    },
+    {
+      "id": "nafdac-473",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100129",
+      "brandName": "ZH Chlorpheniramine Tablets",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Zadip Healthcare Ltd",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/473"
+    },
+    {
+      "id": "nafdac-489",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-1955",
+      "brandName": "Allergin Syrup",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "2 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Afrab-Chem Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/489"
+    },
+    {
+      "id": "nafdac-509",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100176",
+      "brandName": "Coldkris",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/509"
+    },
+    {
+      "id": "nafdac-559",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100155",
+      "brandName": "Krisfed",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/559"
+    },
+    {
+      "id": "nafdac-921",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0271",
+      "brandName": "Sam C.P.M.",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Sam Pharmaceutical Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/921"
+    },
+    {
+      "id": "nafdac-3673",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-8358",
+      "brandName": "Koyofed Tablet",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Nkoyo Chemists Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3673"
+    },
+    {
+      "id": "nafdac-3675",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-100244",
+      "brandName": "MeCure's Chlorpheniramine Tablets",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Me Cure Industries Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/3675"
+    },
+    {
+      "id": "nafdac-4751",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-0490",
+      "brandName": "Bond CPM Tablets",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Bond Chemical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2022-08-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4751"
+    },
+    {
+      "id": "nafdac-4890",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-0479",
+      "brandName": "Emzor Chlorpheniramine Syrup",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "2 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Emzor Pharmaceutical Industries Limited",
+      "status": "Active",
+      "approvalDate": "2023-02-23",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4890"
+    },
+    {
+      "id": "nafdac-5021",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1427",
+      "brandName": "Chlorpheniramine Maleate & Phenylephrine Capsules",
+      "genericIngredients": [
+        "Phenylephrine Hydrochloride",
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "5 mg; 4 mg",
+      "dosageForm": "Capsule",
+      "manufacturer": "Malven Medics International Company Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5021"
+    },
+    {
+      "id": "nafdac-5064",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-2686",
+      "brandName": "Fytecold Tablet",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Jimmi-Well International Company Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-27",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5064"
+    },
+    {
+      "id": "nafdac-6250",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-7355",
+      "brandName": "Valufed Tablets",
+      "genericIngredients": [
+        "Chlorphenamine Maleate"
+      ],
+      "strength": "4 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Value Life Pharmaceutical Limited",
+      "status": "Active",
+      "approvalDate": "2023-09-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/6250"
+    },
+    {
+      "id": "nafdac-938",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-1320",
+      "brandName": "Shreecopan",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Shree Aloe Pharmaceutical Company Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/938"
+    },
+    {
+      "id": "nafdac-4227",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-2573",
+      "brandName": "Moscine Elixir",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "5 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Richygold International Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-03-29",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4227"
+    },
+    {
+      "id": "nafdac-4229",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1506",
+      "brandName": "Nelb Hyoscine Butylbromide Tablets",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Chris Nelb Pharmaceutical Nigeria Limited",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4229"
+    },
+    {
+      "id": "nafdac-4230",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "B4-0496",
+      "brandName": "Savopan Tablets",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Savocent Pharma Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-11-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4230"
+    },
+    {
+      "id": "nafdac-4231",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1381",
+      "brandName": "Tamabusco Tablets",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Tamar &amp; Pharez Nig Ltd",
+      "status": "Inactive",
+      "approvalDate": "2020-12-21",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4231"
+    },
+    {
+      "id": "nafdac-4815",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-4045",
+      "brandName": "Colipan Tablet",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Sygen Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2023-07-06",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/4815"
+    },
+    {
+      "id": "nafdac-5673",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-5965",
+      "brandName": "Unipan Tablets",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Unicure Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2023-05-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/5673"
+    },
+    {
+      "id": "nafdac-6172",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "04-4044",
+      "brandName": "Colipan Elixir",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "5 mg/5 mL",
+      "dosageForm": "Syrup",
+      "manufacturer": "Sygen Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2023-02-23",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/6172"
+    },
+    {
+      "id": "nafdac-6441",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-100546",
+      "brandName": "Sastescine Injection",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Injection",
+      "manufacturer": "Sastek Mega Pharma &amp; Chemical Company Ltd",
+      "status": "Active",
+      "approvalDate": "2023-10-31",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/6441"
+    },
+    {
+      "id": "nafdac-8014",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-0135",
+      "brandName": "Hyoscine Butylbromide Injection",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "20mg/ml",
+      "dosageForm": "Solution for injection",
+      "manufacturer": "Embassy Pharmaceutical and Chemicals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-08-03",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8014"
+    },
+    {
+      "id": "nafdac-8349",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-7977",
+      "brandName": "Hanbet Hyoscine Butybromide 10 mg Injection",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg/mL",
+      "dosageForm": "Solution for injection",
+      "manufacturer": "Hanbet Pharmaceuticals Limited",
+      "status": "Active",
+      "approvalDate": "2024-04-30",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/8349"
+    },
+    {
+      "id": "nafdac-10183",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "C4-1912",
+      "brandName": "Hyoscine Butylbromide Tablet",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "PKN Pharmaceuticals Limited",
+      "status": "Inactive",
+      "approvalDate": "2021-10-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/10183"
+    },
+    {
+      "id": "nafdac-10768",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A4-5627",
+      "brandName": "MeCure's Hyoscine Butylbromide Tablet",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "10 mg",
+      "dosageForm": "Tablet",
+      "manufacturer": "Me Cure Industries Limited",
+      "status": "Active",
+      "approvalDate": "2024-09-25",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/10768"
+    },
+    {
+      "id": "nafdac-12515",
+      "registry": "NAFDAC_GREENBOOK",
+      "regNumber": "A11-101224",
+      "brandName": "BUSCOKRIS ELIXIR SYRUP $",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "strength": "5mg/5ml",
+      "dosageForm": "Syrup",
+      "manufacturer": "Krishat Pharma Industries Limited",
+      "status": "Active",
+      "approvalDate": "2026-04-28",
+      "sourceUrl": "https://greenbook.nafdac.gov.ng/products/details/12515"
     },
     {
       "id": "openfda-50090-0005",

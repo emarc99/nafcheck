@@ -85,6 +85,7 @@ export default function App() {
   const [activeExtraction, setActiveExtraction] = useState<PackExtraction>(EMPTY_EXTRACTION);
   const [verificationReport, setVerificationReport] = useState<ProvenVerificationReport | null>(null);
   const [lastTelemetry, setLastTelemetry] = useState<InferenceTelemetry | null>(null);
+  const [lastScannedImages, setLastScannedImages] = useState<ScanImageInput[]>([]);
 
   const [scanning, setScanning] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
@@ -188,6 +189,7 @@ export default function App() {
   function handleSelectSample(sample: SamplePackSpec) {
     setSelectedSampleId(sample.id);
     setScanError(null);
+    setLastScannedImages([]);
     applyVerifiedExtraction(sample.referenceExtraction, {
       feature: "Sample Reference Inspector",
       mode: "CODE_VERIFIED (Ready for Nano Scan)",
@@ -207,6 +209,7 @@ export default function App() {
   async function handleRunHybridScan(payload: { images: ScanImageInput[] }) {
     setScanning(true);
     setScanError(null);
+    setLastScannedImages(payload.images);
     try {
       const res = await scanPackWithHybridAI({
         images: payload.images,
@@ -220,8 +223,26 @@ export default function App() {
     }
   }
 
+  async function handleEscalateToCloudScan() {
+    if (lastScannedImages.length === 0) return;
+    setScanning(true);
+    setScanError(null);
+    try {
+      const res = await scanPackWithHybridAI({
+        images: lastScannedImages,
+        routingMode: "cloud"
+      });
+      applyVerifiedExtraction(res.extraction, res.telemetry);
+    } catch (err) {
+      setScanError(err instanceof Error ? err.message : "Cloud Vision escalation failed.");
+    } finally {
+      setScanning(false);
+    }
+  }
+
   function handleRunManualInspect(ext: PackExtraction) {
     setScanError(null);
+    setLastScannedImages([]);
     applyVerifiedExtraction(ext, {
       feature: "Manual Extraction Inspector",
       mode: "MANUAL_INSPECTOR",
@@ -488,6 +509,13 @@ export default function App() {
               <VerificationCard
                 extraction={activeExtraction}
                 report={verificationReport}
+                canEscalateToCloud={
+                  firebaseReady &&
+                  lastScannedImages.length > 0 &&
+                  lastTelemetry?.inferenceSource === "ON_DEVICE"
+                }
+                escalating={scanning}
+                onEscalateToCloud={handleEscalateToCloudScan}
                 onDraftReport={handleDraftReport}
               />
             </div>

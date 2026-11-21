@@ -28,7 +28,11 @@ const NAFDAC_TERMS = [
   "Lumefantrine",
   "De-Deon",
   "Erythromycin",
-  "May & Baker"
+  "May & Baker",
+  "Emcap",
+  "Metrone",
+  "Chlorpheniramine",
+  "Hyoscine"
 ];
 
 const OPENFDA_BRAND_TERMS = [

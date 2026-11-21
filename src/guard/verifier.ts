@@ -179,7 +179,10 @@ export function verifyPackExtraction(
   } else {
     verdict = "REGISTRY_VERIFIED";
     headline = "VERIFIED BY CODE AGAINST OFFICIAL REGISTRY";
-    summary = `Matches active ${matchedRecord.registry === "NAFDAC_GREENBOOK" ? "NAFDAC Greenbook" : "US OpenFDA NDC"} record #${matchedRecord.regNumber} (${matchedRecord.brandName}), active ingredients align, and expiry (${dateEval.parsedExp ?? extraction.expiryDate}) is valid.`;
+    const resolvedExpiry = dateEval.parsedExp ?? extraction.expiryDate;
+    summary = resolvedExpiry
+      ? `Matches active ${matchedRecord.registry === "NAFDAC_GREENBOOK" ? "NAFDAC Greenbook" : "US OpenFDA NDC"} record #${matchedRecord.regNumber} (${matchedRecord.brandName}), active ingredients align, and expiry (${resolvedExpiry}) is valid.`
+      : `Matches active ${matchedRecord.registry === "NAFDAC_GREENBOOK" ? "NAFDAC Greenbook" : "US OpenFDA NDC"} record #${matchedRecord.regNumber} (${matchedRecord.brandName}) and active ingredients align; no expiry stamp was visible in frame — check the physical blister crimp before use.`;
   }
 
   return {

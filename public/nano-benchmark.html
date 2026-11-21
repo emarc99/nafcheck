@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NafCheck · Chrome Gemini Nano Multimodal CPU Benchmark</title>
+    <title>NafCheck · Chrome Gemini Nano Multimodal Benchmark</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -153,9 +153,9 @@
     <div class="wrap">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
         <div>
-          <h1>NafCheck · Chrome Gemini Nano Multimodal CPU Benchmark</h1>
+          <h1>NafCheck · Chrome Gemini Nano Multimodal Benchmark</h1>
           <p class="sub">
-            Localhost-only diagnostic for Windows Chrome Desktop (<code>i5-1135G7</code> CPU path). Measure true latency (ms) and small-print NAFDAC/EXP OCR before coding full flows.
+            Localhost-only diagnostic for Windows Chrome Desktop (GPU/CPU path, auto-scaled ≤768px unless cropped). Measure true latency (ms) and small-print NAFDAC/EXP OCR before deploying.
           </p>
         </div>
         <a href="/" class="btn" style="text-decoration:none">← Open NafCheck App</a>
@@ -199,7 +199,22 @@
           <h2>2. Real Medicine Photo + ROI Cropper</h2>
           <div class="dropzone" id="dropzone">
             <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" />
-            <div class="muted mt-12">Drop a real carton/foil photo or pick a sample PNG from <code>/samples/</code> once generated.</div>
+            <div class="row-actions mt-12" style="justify-content:center">
+              <select id="presetSelect" aria-label="Load real physical pack photo">
+                <option value="">— Quick-load real medicine pack —</option>
+                <option value="/samples/real/emcap-shade.jpg">Emcap 500mg Foil (Shade · 04-0261 Active)</option>
+                <option value="/samples/real/emcap-sunlight.jpg">Emcap 500mg Foil (Sunlight Glare)</option>
+                <option value="/samples/real/dedeons-front.jpg">De-Deon's Syrup Front (04-4042 Inactive)</option>
+                <option value="/samples/real/erixyn-front.jpg">Erixyn 500 Front (A4-4392)</option>
+                <option value="/samples/real/mb-paracetamol-side.jpg">M&B Paracetamol NAFDAC Side (04-0633)</option>
+                <option value="/samples/real/metrone-shade.jpg">Metrone 400 Foil (Shade · A11-0400)</option>
+                <option value="/samples/real/chlorpheniramine-shade.jpg">Emzor CPM 4mg Foil (Shade · 04-4054)</option>
+                <option value="/samples/real/chlorpheniramine-sunlight.jpg">Emzor CPM 4mg Foil (Sunlight Glare)</option>
+                <option value="/samples/real/jucopan-shade.jpg">Jucopan 10mg Foil (Shade · A4-5024)</option>
+              </select>
+              <button class="btn" id="loadPresetBtn" type="button">Load Photo</button>
+            </div>
+            <div class="muted mt-12">Drop any pack photo or pick one above. Uncropped full frames auto-scale to ≤768px for faster Nano inference.</div>
           </div>
 
           <div class="row-actions" style="margin-bottom:10px">
@@ -207,8 +222,9 @@
               <input type="checkbox" id="useFullToggle" />
               Use Full Image (ignore crop box)
             </label>
+            <button class="btn" id="rotateBtn" type="button">Rotate 90°</button>
             <button class="btn" id="resetCropBtn" type="button">Reset Crop Box</button>
-            <button class="btn btn-emerald" id="runScanBtn" type="button" disabled>Run CPU OCR Benchmark</button>
+            <button class="btn btn-emerald" id="runScanBtn" type="button" disabled>Run Nano OCR Benchmark</button>
           </div>
 
           <div class="canvas-wrap">
@@ -288,10 +304,12 @@
 
       let activeSession = null;
       let loadedImage = null;
-      let cropRect = null; // { x, y, w, h } in natural image pixels
+      let rotationDeg = 0;
+      let cropRect = null; // { x, y, w, h } in oriented canvas pixels
       let isDragging = false;
       let dragStart = null;
       let lastRun = null;
+      const MAX_FULL_FRAME_DIM = 768;
 
       const $ = (id) => document.getElementById(id);
       const canvas = $("roiCanvas");
@@ -370,6 +388,22 @@
         }
       }
 
+      function getOrientedDims(img) {
+        const swap = rotationDeg === 90 || rotationDeg === 270;
+        return {
+          w: swap ? img.naturalHeight : img.naturalWidth,
+          h: swap ? img.naturalWidth : img.naturalHeight
+        };
+      }
+
+      function drawOrientedTo(targetCtx, img, ow, oh) {
+        targetCtx.save();
+        targetCtx.translate(ow / 2, oh / 2);
+        targetCtx.rotate((rotationDeg * Math.PI) / 180);
+        targetCtx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+        targetCtx.restore();
+      }
+
       function drawPreview() {
         if (!loadedImage) {
           ctx.fillStyle = "#0f172a";
@@ -380,9 +414,10 @@
           ctx.fillText("Load a medicine pack photo to inspect & crop", canvas.width / 2, canvas.height / 2);
           return;
         }
-        canvas.width = loadedImage.naturalWidth;
-        canvas.height = loadedImage.naturalHeight;
-        ctx.drawImage(loadedImage, 0, 0);
+        const dims = getOrientedDims(loadedImage);
+        canvas.width = dims.w;
+        canvas.height = dims.h;
+        drawOrientedTo(ctx, loadedImage, dims.w, dims.h);
 
         if (!$("useFullToggle").checked && cropRect && cropRect.w > 12 && cropRect.h > 12) {
           ctx.save();
@@ -396,9 +431,9 @@
           ctx.lineWidth = Math.max(3, Math.round(canvas.width / 240));
           ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
           ctx.restore();
-          $("cropMeta").textContent = `Active crop: ${Math.round(cropRect.w)} × ${Math.round(cropRect.h)} px (source ${loadedImage.naturalWidth} × ${loadedImage.naturalHeight})`;
+          $("cropMeta").textContent = `Active crop: ${Math.round(cropRect.w)} × ${Math.round(cropRect.h)} px (full resolution preserved)`;
         } else {
-          $("cropMeta").textContent = `Using full frame: ${loadedImage.naturalWidth} × ${loadedImage.naturalHeight} px`;
+          $("cropMeta").textContent = `Full frame (${dims.w} × ${dims.h} px, auto-scaled ≤${MAX_FULL_FRAME_DIM}px for Nano scan)`;
         }
       }
 
@@ -435,30 +470,50 @@
         isDragging = false;
       });
 
-      function loadFile(file) {
-        if (!file) return;
-        const url = URL.createObjectURL(file);
+      function loadImageSrc(srcUrl, revokeAfter) {
         const img = new Image();
+        img.crossOrigin = "anonymous";
         img.onload = () => {
           loadedImage = img;
+          rotationDeg = 0;
           cropRect = null;
           drawPreview();
           $("runScanBtn").disabled = false;
-          URL.revokeObjectURL(url);
+          if (revokeAfter) URL.revokeObjectURL(srcUrl);
         };
-        img.src = url;
+        img.src = srcUrl;
+      }
+
+      function loadFile(file) {
+        if (!file) return;
+        loadImageSrc(URL.createObjectURL(file), true);
       }
 
       function buildScanCanvas() {
-        const out = document.createElement("canvas");
+        const dims = getOrientedDims(loadedImage);
+        const oriented = document.createElement("canvas");
+        oriented.width = dims.w;
+        oriented.height = dims.h;
+        drawOrientedTo(oriented.getContext("2d"), loadedImage, dims.w, dims.h);
+
         const useCrop = !$("useFullToggle").checked && cropRect && cropRect.w > 12 && cropRect.h > 12;
         const sx = useCrop ? Math.round(cropRect.x) : 0;
         const sy = useCrop ? Math.round(cropRect.y) : 0;
-        const sw = useCrop ? Math.round(cropRect.w) : loadedImage.naturalWidth;
-        const sh = useCrop ? Math.round(cropRect.h) : loadedImage.naturalHeight;
-        out.width = sw;
-        out.height = sh;
-        out.getContext("2d").drawImage(loadedImage, sx, sy, sw, sh, 0, 0, sw, sh);
+        const sw = useCrop ? Math.round(cropRect.w) : dims.w;
+        const sh = useCrop ? Math.round(cropRect.h) : dims.h;
+
+        let targetW = sw;
+        let targetH = sh;
+        if (!useCrop && Math.max(sw, sh) > MAX_FULL_FRAME_DIM) {
+          const ratio = MAX_FULL_FRAME_DIM / Math.max(sw, sh);
+          targetW = Math.round(sw * ratio);
+          targetH = Math.round(sh * ratio);
+        }
+
+        const out = document.createElement("canvas");
+        out.width = targetW;
+        out.height = targetH;
+        out.getContext("2d").drawImage(oriented, sx, sy, sw, sh, 0, 0, targetW, targetH);
         return out;
       }
 
@@ -469,14 +524,14 @@
           if (!activeSession) return;
         }
         $("runScanBtn").disabled = true;
-        $("latencyBadge").textContent = "Running on-device Nano CPU inference…";
+        $("latencyBadge").textContent = "Running on-device Nano inference…";
         $("outputJson").textContent = "Running…";
 
         const scanCanvas = buildScanCanvas();
         const t0 = performance.now();
         try {
           const promptText =
-            "Extract all medicine packaging fields visible in this image. Read NAFDAC Reg No or NDC carefully character-by-character. Use empty string if a field is unreadable.";
+            'Extract all medicine packaging fields visible in this image. Read NAFDAC Reg No or NDC carefully character-by-character. Return empty string "" for any field not literally legible in pixels — NEVER invent placeholder strings like 00/00/00 or guess unprinted numbers.';
           const rawText = await activeSession.prompt(
             [
               {
@@ -552,6 +607,20 @@
       });
       $("recheckBtn").addEventListener("click", checkAvailability);
       $("warmupBtn").addEventListener("click", warmUpNano);
+      $("loadPresetBtn").addEventListener("click", () => {
+        const val = $("presetSelect").value;
+        if (val) loadImageSrc(val, false);
+      });
+      $("presetSelect").addEventListener("change", () => {
+        const val = $("presetSelect").value;
+        if (val) loadImageSrc(val, false);
+      });
+      $("rotateBtn").addEventListener("click", () => {
+        if (!loadedImage) return;
+        rotationDeg = (rotationDeg + 90) % 360;
+        cropRect = null;
+        drawPreview();
+      });
       $("resetCropBtn").addEventListener("click", () => {
         cropRect = null;
         drawPreview();

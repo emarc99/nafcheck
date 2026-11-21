@@ -70,5 +70,117 @@
       "manufacturerName": "May & Baker Nigeria PLC",
       "packagingAnomalies": []
     }
+  },
+  {
+    "id": "real-emcap-500",
+    "title": "Emcap 500mg (Real Foil · Active)",
+    "subtitle": "Real Active Greenbook #04-0261 · Shade / Sun",
+    "expectedVerdict": "REGISTRY_VERIFIED",
+    "imagePath": "/samples/real/emcap-shade.jpg",
+    "lightingVariants": {
+      "shade": "/samples/real/emcap-shade.jpg",
+      "sunlight": "/samples/real/emcap-sunlight.jpg"
+    },
+    "isRealPhoto": true,
+    "notes": "Real purple metallic Emzor Emcap foil strip photographed in diffused shade and direct sunlight glare. Matches live Active NAFDAC Greenbook #04-0261 (nafdac-7355). Cut 2-caplet strip omits outer expiry crimp.",
+    "referenceExtraction": {
+      "brandName": "Emcap Paracetamol Caplets",
+      "genericIngredients": [
+        "Paracetamol"
+      ],
+      "dosageStrength": "500 mg",
+      "nafdacRegNumber": "04-0261",
+      "batchNumber": "",
+      "manufacturingDate": "",
+      "expiryDate": "",
+      "manufacturerName": "Emzor Pharmaceutical Industries Ltd.",
+      "packagingAnomalies": [
+        "Cut 2-caplet foil strip — outer expiry crimp not on fragment"
+      ]
+    }
+  },
+  {
+    "id": "real-metrone-400",
+    "title": "Metrone 400 (Real Foil · Shade/Sun)",
+    "subtitle": "Real #A11-0400 · Metronidazole 400mg",
+    "expectedVerdict": "UNVERIFIED_NUMBER",
+    "imagePath": "/samples/real/metrone-shade.jpg",
+    "lightingVariants": {
+      "shade": "/samples/real/metrone-shade.jpg",
+      "sunlight": "/samples/real/metrone-sunlight.jpg"
+    },
+    "isRealPhoto": true,
+    "notes": "Real Fidson Metrone 400 foil blister photographed in shade vs direct sunlight. A11-0400 returns 0 rows on live Greenbook (only 200mg/IV/suspension are listed). Triggers INT-007 vs Warfarin.",
+    "referenceExtraction": {
+      "brandName": "METRONE 400",
+      "genericIngredients": [
+        "Metronidazole"
+      ],
+      "dosageStrength": "400 mg",
+      "nafdacRegNumber": "A11-0400",
+      "batchNumber": "",
+      "manufacturingDate": "",
+      "expiryDate": "",
+      "manufacturerName": "Fidson Healthcare Plc",
+      "packagingAnomalies": [
+        "Embossed silver crimp date hard to read under direct sunlight glare"
+      ]
+    }
+  },
+  {
+    "id": "real-emzor-cpm",
+    "title": "Emzor CPM 4mg (Real Foil · Shade/Sun)",
+    "subtitle": "Real #04-4054 · Chlorpheniramine 4mg",
+    "expectedVerdict": "UNVERIFIED_NUMBER",
+    "imagePath": "/samples/real/chlorpheniramine-shade.jpg",
+    "lightingVariants": {
+      "shade": "/samples/real/chlorpheniramine-shade.jpg",
+      "sunlight": "/samples/real/chlorpheniramine-sunlight.jpg"
+    },
+    "isRealPhoto": true,
+    "notes": "Real Emzor Chlorpheniramine 4mg aluminum blister comparing harsh sunlight glare (obscures 04-4054) vs diffused shade (crisp 04-4054). Triggers INT-012 sedative warning.",
+    "referenceExtraction": {
+      "brandName": "Emzor Chlorpheniramine Tablets",
+      "genericIngredients": [
+        "Chlorpheniramine"
+      ],
+      "dosageStrength": "4 mg",
+      "nafdacRegNumber": "04-4054",
+      "batchNumber": "",
+      "manufacturingDate": "",
+      "expiryDate": "",
+      "manufacturerName": "Emzor Pharmaceutical Industries Ltd.",
+      "packagingAnomalies": [
+        "Reflective silver foil causes specular glare under direct sunlight"
+      ]
+    }
+  },
+  {
+    "id": "real-jucopan-10",
+    "title": "Jucopan 10mg (Real Foil · Shade/Sun)",
+    "subtitle": "Real #A4-5024 · Hyoscine 10mg · EXP 07/2028",
+    "expectedVerdict": "UNVERIFIED_NUMBER",
+    "imagePath": "/samples/real/jucopan-shade.jpg",
+    "lightingVariants": {
+      "shade": "/samples/real/jucopan-shade.jpg",
+      "sunlight": "/samples/real/jucopan-sunlight.jpg"
+    },
+    "isRealPhoto": true,
+    "notes": "Real Jucopan (Hyoscine Butylbromide 10mg) foil blister in shade vs direct sunlight. Embossed top BT25052, inverted bottom 07/2028; A4-5024 returns 0 rows on live Greenbook.",
+    "referenceExtraction": {
+      "brandName": "JUCOPAN",
+      "genericIngredients": [
+        "Hyoscine Butylbromide"
+      ],
+      "dosageStrength": "10 mg",
+      "nafdacRegNumber": "A4-5024",
+      "batchNumber": "BT25052",
+      "manufacturingDate": "",
+      "expiryDate": "07/2028",
+      "manufacturerName": "Juma Pharm Co. Ltd.",
+      "packagingAnomalies": [
+        "Inverted embossed expiry on bottom foil crimp (07/2028)"
+      ]
+    }
   }
 ]

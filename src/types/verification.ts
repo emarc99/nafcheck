@@ -176,6 +176,7 @@ export interface SamplePackSpec {
   expectedVerdict: VerificationVerdict;
   imagePath: string;
   secondaryImagePath?: string;
+  lightingVariants?: { shade: string; sunlight: string };
   isRealPhoto?: boolean;
   notes: string;
   referenceExtraction: PackExtraction;

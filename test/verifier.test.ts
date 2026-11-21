@@ -143,9 +143,9 @@ describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
     }
   });
 
-  it("verifies all 3 real physical medicine packs against expanded Greenbook & rules", () => {
+  it("verifies all 7 real physical medicine packs against expanded Greenbook & rules", () => {
     const reals = realPacksJson as SamplePackSpec[];
-    expect(reals).toHaveLength(3);
+    expect(reals).toHaveLength(7);
     const nov21 = new Date("2026-11-21T12:00:00Z");
 
     const deDeons = reals.find((p) => p.id === "real-dedeons-syrup")!;
@@ -164,9 +164,21 @@ describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
     expect(mbReport.verdict).toBe("UNVERIFIED_NUMBER");
     expect(mbReport.checks.find((c) => c.id === "format-grammar")?.status).toBe("PASS");
     expect(mbReport.checks.find((c) => c.id === "shelf-life-math")?.status).toBe("PASS");
+
+    const emcap = reals.find((p) => p.id === "real-emcap-500")!;
+    const emcapReport = verifyPackExtraction(emcap.referenceExtraction, { now: nov21 });
+    expect(emcapReport.verdict).toBe("REGISTRY_VERIFIED");
+    expect(emcapReport.isSafeToTrust).toBe(true);
+    expect(emcapReport.matchedRecord?.id).toBe("nafdac-7355");
+
+    for (const unverifiedId of ["real-metrone-400", "real-emzor-cpm", "real-jucopan-10"]) {
+      const pack = reals.find((p) => p.id === unverifiedId)!;
+      const rep = verifyPackExtraction(pack.referenceExtraction, { now: nov21 });
+      expect(rep.verdict).toBe("UNVERIFIED_NUMBER");
+    }
   });
 
-  it("detects real-pack interactions (Erythromycin + Coartem INT-001, Warfarin INT-013, French Paracétamol INT-002)", () => {
+  it("detects real-pack interactions (Erythromycin + Coartem INT-001, Warfarin INT-013, Metronidazole INT-007, French Paracétamol INT-002)", () => {
     const cabinet: CabinetItem[] = [
       { id: "c1", name: "Coartem 80/480", kind: "medication", addedAt: "2026-11-21T00:00:00Z" },
       { id: "c2", name: "Warfarin 5mg", kind: "medication", addedAt: "2026-11-21T00:00:00Z" },
@@ -177,6 +189,9 @@ describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
     const eryIds = eryMatches.map((m) => m.ruleId);
     expect(eryIds).toContain("INT-001");
     expect(eryIds).toContain("INT-013");
+
+    const metroneMatches = checkPrivateInteractions(["Metronidazole"], cabinet);
+    expect(metroneMatches.map((m) => m.ruleId)).toContain("INT-007");
 
     const paraMatches = checkPrivateInteractions(["Paracétamol"], cabinet);
     expect(paraMatches.map((m) => m.ruleId)).toContain("INT-002");
