@@ -161,7 +161,8 @@ describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
 
     const mbPara = reals.find((p) => p.id === "real-mb-paracetamol")!;
     const mbReport = verifyPackExtraction(mbPara.referenceExtraction, { now: nov21 });
-    expect(mbReport.verdict).toBe("FORMAT_INVALID");
+    expect(mbReport.verdict).toBe("UNVERIFIED_NUMBER");
+    expect(mbReport.checks.find((c) => c.id === "format-grammar")?.status).toBe("PASS");
     expect(mbReport.checks.find((c) => c.id === "shelf-life-math")?.status).toBe("PASS");
   });
 

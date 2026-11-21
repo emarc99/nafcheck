@@ -50,27 +50,25 @@
   },
   {
     "id": "real-mb-paracetamol",
-    "title": "M&B Paracetamol (Real · French + Stamp)",
-    "subtitle": "Real 500mg · BN B250064 · EXP 12 2029",
-    "expectedVerdict": "FORMAT_INVALID",
-    "imagePath": "/samples/real/mb-paracetamol-front.jpg",
+    "title": "M&B Paracetamol (Real · 2 Sides)",
+    "subtitle": "Real #04-0633 · BN B250064 · EXP 12 2029",
+    "expectedVerdict": "UNVERIFIED_NUMBER",
+    "imagePath": "/samples/real/mb-paracetamol-side.jpg",
     "secondaryImagePath": "/samples/real/mb-paracetamol-expiry.jpg",
     "isRealPhoto": true,
-    "notes": "Real dual-language May & Baker carton photographed on the French front face (Paracétamol 500mg B.P.) and end-flap stamp (BN B250064, MFD 01 2025, EXP 12 2029). No NAFDAC Reg No is printed on these faces (check the English face).",
+    "notes": "Real May & Baker Nigeria PLC carton across 2 sides: English side prints Paracetamol B.P. 500mg & NAFDAC Reg. No. 04-0633; End flap prints BN B250064, MFD 01 2025, EXP 12 2029. Live Greenbook lists M&B Paracetamol Syrup (04-0247) but returns 0 rows for 04-0633.",
     "referenceExtraction": {
       "brandName": "M&B Paracetamol",
       "genericIngredients": [
-        "Paracétamol"
+        "Paracetamol"
       ],
       "dosageStrength": "500 mg",
-      "nafdacRegNumber": "",
+      "nafdacRegNumber": "04-0633",
       "batchNumber": "B250064",
       "manufacturingDate": "01 2025",
       "expiryDate": "12 2029",
       "manufacturerName": "May & Baker Nigeria PLC",
-      "packagingAnomalies": [
-        "French face and end-flap uploaded; flip to English panel for NAFDAC Reg No"
-      ]
+      "packagingAnomalies": []
     }
   }
 ]
