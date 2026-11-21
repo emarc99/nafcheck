@@ -2,10 +2,15 @@
 
 :root {
   --bg-alabaster: #f8fafc;
-  --ink-obsidian: #0f172a;
-  --accent-emerald: #059669;
-  --forensic-crimson: #dc2626;
+  --ink-obsidian: #09090b;
+  --klein-blue: #0038ff;
+  --accent-emerald: #00b85c;
+  --forensic-crimson: #e60023;
   --caution-amber: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -16,4 +21,5 @@ body {
 
 .font-mono-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
 }

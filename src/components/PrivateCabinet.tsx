@@ -45,115 +45,159 @@ export function PrivateCabinet({
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-            <Lock className="h-4 w-4 text-emerald-600" />
-            3. Zero-Leak Private Health Cabinet{" "}
-            <span className="font-mono-code text-xs font-normal text-slate-500">(ONLY_ON_DEVICE)</span>
+    <section
+      id="step-private"
+      className="flex h-full flex-col justify-between rounded-xl border-[1.5px] border-[#09090B] bg-white p-4"
+    >
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+            <Lock className="h-4 w-4 text-[#00B85C]" />
+            03 · Private Guard
           </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
-            Stored strictly in browser IndexedDB. Never uploaded to cloud Gemini, Firestore, or recall endpoints.
-          </p>
+          <span className="rounded bg-[#09090B] px-2 py-0.5 font-mono-code text-xs font-bold text-[#00E676]">
+            ONLY_ON_DEVICE · 0 KB
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-slate-600">
+          Personal meds &amp; allergies stay in browser IndexedDB — never sent to Cloud Gemini or Firestore.
+        </p>
+
+        {/* Presets */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {PRESETS.map((preset) => (
+            <button
+              key={preset.name}
+              type="button"
+              onClick={() => onAddItem(preset)}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-[#09090B] hover:border-[#09090B]"
+            >
+              <Plus className="h-3 w-3 text-[#00B85C]" />
+              {preset.name}
+            </button>
+          ))}
         </div>
 
-        {cabinetItems.length > 0 && (
-          <button
-            type="button"
-            onClick={onClearAll}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-red-50 hover:text-red-700"
+        <form onSubmit={handleSubmit} className="mt-2.5 flex flex-wrap gap-1.5">
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Add med or allergy…"
+            className="min-w-[140px] flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+          />
+          <select
+            value={kind}
+            onChange={(e) => setKind(e.target.value as CabinetItem["kind"])}
+            className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
           >
-            <Trash2 className="h-3.5 w-3.5" />
-            Wipe Cabinet
-          </button>
-        )}
-      </div>
-
-      {/* Quick Presets */}
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {PRESETS.map((preset) => (
+            <option value="medication">Med</option>
+            <option value="allergy">Allergy</option>
+            <option value="condition">Cond.</option>
+          </select>
           <button
-            key={preset.name}
-            type="button"
-            onClick={() => onAddItem(preset)}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+            type="submit"
+            className="rounded-lg bg-[#09090B] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0038FF]"
           >
-            <Plus className="h-3 w-3 text-emerald-600" />
-            {preset.name}
+            Add
           </button>
-        ))}
-      </div>
+        </form>
 
-      <form onSubmit={handleSubmit} className="mt-3 flex flex-wrap gap-2">
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Add personal med or allergy (e.g. Ciprofloxacin, Penicillin allergy)"
-          className="min-w-[220px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
-        />
-        <select
-          value={kind}
-          onChange={(e) => setKind(e.target.value as CabinetItem["kind"])}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-        >
-          <option value="medication">Medication</option>
-          <option value="allergy">Allergy</option>
-          <option value="condition">Condition</option>
-        </select>
-        <button
-          type="submit"
-          className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
-        >
-          Save Locally
-        </button>
-      </form>
-
-      {/* Saved Items */}
-      <div className="mt-3 flex flex-wrap gap-2">
-        {cabinetItems.length === 0 ? (
-          <span className="text-xs text-slate-400">
-            Cabinet empty. Add Azithromycin or Penicillin allergy to test interaction detection.
-          </span>
-        ) : (
-          cabinetItems.map((item) => (
-            <span
-              key={item.id}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs"
-            >
-              <span className="font-mono-code text-[10px] uppercase text-slate-500">{item.kind}</span>
-              <span className="font-medium text-slate-800">{item.name}</span>
+        {/* Saved Items */}
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          {cabinetItems.length === 0 ? (
+            <span className="text-xs text-slate-400">
+              Empty cabinet — add Azithromycin or Penicillin allergy to test.
+            </span>
+          ) : (
+            <>
+              {cabinetItems.map((item) => (
+                <span
+                  key={item.id}
+                  className="inline-flex items-center gap-1.5 rounded border border-[#09090B] bg-[#F8FAFC] px-2 py-0.5 text-xs font-semibold"
+                >
+                  <span>{item.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveItem(item.id)}
+                    className="text-slate-500 hover:text-[#E60023]"
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
               <button
                 type="button"
-                onClick={() => onRemoveItem(item.id)}
-                className="text-slate-400 hover:text-red-600"
-                aria-label={`Remove ${item.name}`}
+                onClick={onClearAll}
+                className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#E60023]"
               >
-                ×
+                <Trash2 className="h-3 w-3" /> Wipe
               </button>
-            </span>
-          ))
+            </>
+          )}
+        </div>
+
+        {/* Result Area */}
+        {guardOutput && (
+          <div className="mt-3 space-y-2">
+            <div className="rounded-lg border border-slate-300 bg-[#F8FAFC] p-2.5 text-xs text-[#09090B]">
+              <div className="mb-1 flex items-center justify-between font-mono-code text-xs text-slate-500">
+                <span>{guardOutput.telemetry.inferenceSource}</span>
+                <span>0 KB · {guardOutput.telemetry.latencyMs} ms</span>
+              </div>
+              <p className="leading-relaxed">{guardOutput.canonicalEnglishSummary}</p>
+            </div>
+
+            {guardOutput.matches.map((match) => {
+              const localizedText =
+                lang === "pcm"
+                  ? match.pidginWarning
+                  : lang === "yo"
+                    ? match.yorubaWarning
+                    : match.englishWarning;
+
+              return (
+                <div
+                  key={`${match.ruleId}-${match.matchedCabinetItem}`}
+                  className={`rounded-lg border p-2.5 text-xs ${
+                    match.severity === "major"
+                      ? "border-[#E60023] bg-red-50 text-red-950"
+                      : "border-amber-400 bg-amber-50 text-amber-950"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-1 font-bold">
+                    <span>{match.title}</span>
+                    <span className="rounded bg-white px-1.5 py-0.5 font-mono-code text-xs">
+                      {match.ruleId} · {lang.toUpperCase()}
+                    </span>
+                  </div>
+                  <p className="mt-1 leading-relaxed">{localizedText}</p>
+                  <div className="mt-1 font-mono-code text-xs opacity-75">{match.citation}</div>
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+      {/* Bottom Controls */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3">
         <button
           type="button"
           onClick={onRunPrivacyCheck}
           disabled={checking || extractedIngredients.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B85C] px-3 py-2 text-xs font-extrabold text-white transition hover:bg-[#059669] disabled:opacity-45"
         >
           <ShieldAlert className="h-3.5 w-3.5" />
-          {checking ? "Running ONLY_ON_DEVICE Check…" : "Check Interactions Locally (0 KB Cloud Data)"}
+          {checking ? "Checking Locally…" : "Check Interactions (0 KB)"}
         </button>
 
-        {/* Deterministic Language Toggle (static vetted warnings mapped by ruleId) */}
-        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold">
+        <div className="inline-flex overflow-hidden rounded border border-[#09090B] text-xs font-bold">
           {(
             [
-              ["en", "English"],
-              ["pcm", "Nigerian Pidgin"],
+              ["en", "EN"],
+              ["pcm", "Pidgin"],
               ["yo", "Yoruba"]
             ] as const
           ).map(([code, label]) => (
@@ -161,8 +205,8 @@ export function PrivateCabinet({
               key={code}
               type="button"
               onClick={() => setLang(code)}
-              className={`rounded-md px-2.5 py-1 transition ${
-                lang === code ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+              className={`px-2.5 py-1 transition ${
+                lang === code ? "bg-[#09090B] text-white" : "bg-white text-[#09090B] hover:bg-slate-100"
               }`}
             >
               {label}
@@ -170,51 +214,6 @@ export function PrivateCabinet({
           ))}
         </div>
       </div>
-
-      {guardOutput && (
-        <div className="mt-3 space-y-2.5">
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800">
-            <div className="mb-1 flex items-center justify-between font-mono-code text-[10px] text-slate-500">
-              <span>CANONICAL ENGLISH SUMMARY ({guardOutput.telemetry.inferenceSource})</span>
-              <span>0 KB cloud data · {guardOutput.telemetry.latencyMs} ms</span>
-            </div>
-            <p className="leading-relaxed">{guardOutput.canonicalEnglishSummary}</p>
-          </div>
-
-          {guardOutput.matches.map((match) => {
-            const localizedText =
-              lang === "pcm"
-                ? match.pidginWarning
-                : lang === "yo"
-                  ? match.yorubaWarning
-                  : match.englishWarning;
-
-            return (
-              <div
-                key={`${match.ruleId}-${match.matchedCabinetItem}`}
-                className={`rounded-lg border p-3 text-xs ${
-                  match.severity === "major"
-                    ? "border-red-200 bg-red-50 text-red-950"
-                    : "border-amber-200 bg-amber-50 text-amber-950"
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold">
-                    {match.title} ({match.matchedPackIngredient} × {match.matchedCabinetItem})
-                  </span>
-                  <span className="rounded bg-white/80 px-1.5 py-0.5 font-mono-code text-[10px] font-bold uppercase">
-                    {match.ruleId} · Static Vetted ({lang.toUpperCase()})
-                  </span>
-                </div>
-                <p className="mt-1.5 leading-relaxed">{localizedText}</p>
-                <div className="mt-1 font-mono-code text-[10px] opacity-75">
-                  Source: {match.citation}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
     </section>
   );
 }
