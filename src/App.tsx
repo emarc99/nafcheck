@@ -1,5 +1,17 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Database, ExternalLink, Globe, Moon, Search, Sun } from "lucide-react";
+import {
+  ArrowLeft,
+  Database,
+  ExternalLink,
+  FileWarning,
+  Globe,
+  Lock,
+  Moon,
+  ScanLine,
+  Search,
+  ShieldCheck,
+  Sun
+} from "lucide-react";
 import {
   getChromeNanoAvailability,
   warmUpOnDeviceModel,
@@ -12,7 +24,7 @@ import { scanPackWithHybridAI } from "./ai/pack-scanner";
 import { runPrivateInteractionGuard, type PrivacyGuardOutput } from "./ai/privacy-guard";
 import { draftMedSafetyReport } from "./ai/report-drafter";
 import { HybridTelemetryBar } from "./components/HybridTelemetryBar";
-import { LandingPage, type ShellTheme } from "./components/LandingPage";
+import { LandingPage, type ShellTheme, type WorkbenchRoute } from "./components/LandingPage";
 import { PharmacyMapLinks } from "./components/PharmacyMapLinks";
 import { PrivateCabinet } from "./components/PrivateCabinet";
 import { RecallGrounding } from "./components/RecallGrounding";
@@ -26,6 +38,7 @@ import {
   getCabinetItems,
   getQueuedReports,
   getRegistryMetadata,
+  getVerifiedRegistryRecords,
   removeCabinetItem,
   searchRegistryRecords,
   seedRegistryIfEmpty
@@ -45,6 +58,8 @@ import type {
   ScanImageInput
 } from "./types/verification";
 
+type AppRoute = "landing" | WorkbenchRoute;
+
 const EMPTY_EXTRACTION: PackExtraction = {
   brandName: "",
   genericIngredients: [],
@@ -61,11 +76,29 @@ const CLONED_SAMPLE = (samplePacksJson as SamplePackSpec[]).find(
   (s) => s.id === "sample-counterfeit-cloned"
 )!;
 
+function parseRouteFromHash(hash: string): AppRoute {
+  const clean = hash.replace(/^#\/?/, "").toLowerCase();
+  if (clean === "scan" || clean === "workbench") return "scan";
+  if (clean === "verdict") return "verdict";
+  if (clean === "private") return "private";
+  if (clean === "grounding") return "grounding";
+  if (clean === "report") return "report";
+  if (clean === "registry") return "registry";
+  return "landing";
+}
+
+const PAGE_TITLES: Record<WorkbenchRoute, string> = {
+  scan: "01 · Optical Pack Scanner",
+  verdict: "02 · Pack-vs-Registry Forensic Diff",
+  private: "03 · Zero-Leak Private Health Vault",
+  grounding: "04 · Cloud Recalls & Pharmacy Grounding",
+  report: "05 · NAFDAC Med Safety Alert Drafter",
+  registry: "06 · Verifiable Offline Registry Index"
+};
+
 export default function App() {
-  const [pageView, setPageView] = useState<"landing" | "workbench">(() =>
-    typeof window !== "undefined" && window.location.hash === "#workbench"
-      ? "workbench"
-      : "landing"
+  const [route, setRoute] = useState<AppRoute>(() =>
+    typeof window !== "undefined" ? parseRouteFromHash(window.location.hash) : "landing"
   );
 
   const [theme, setTheme] = useState<ShellTheme>(() => {
@@ -74,7 +107,6 @@ export default function App() {
     return saved === "light" ? "light" : "obsidian";
   });
 
-  const [activeStep, setActiveStep] = useState("01");
   const [nanoStatus, setNanoStatus] = useState<NanoAvailability>("unavailable");
   const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
   const [warmingUp, setWarmingUp] = useState(false);
@@ -108,8 +140,15 @@ export default function App() {
   const [queuedReports, setQueuedReports] = useState<QueuedAlertReport[]>([]);
 
   const [registryQuery, setRegistryQuery] = useState("");
+  const [registryFilter, setRegistryFilter] = useState<"ALL" | "NAFDAC_GREENBOOK" | "OPENFDA_NDC">("ALL");
+
   const registryMeta = getRegistryMetadata();
-  const registryPreview = searchRegistryRecords(registryQuery, undefined, 8);
+  const allRegistryRecords = getVerifiedRegistryRecords();
+  const sourceFiltered =
+    registryFilter === "ALL"
+      ? allRegistryRecords
+      : allRegistryRecords.filter((r) => r.registry === registryFilter);
+  const registryPreview = searchRegistryRecords(registryQuery, sourceFiltered, 25);
 
   const isBlackout = routingMode === "blackout";
 
@@ -121,6 +160,27 @@ export default function App() {
     getQueuedReports().then(setQueuedReports);
   }, []);
 
+  useEffect(() => {
+    function handleHashChange() {
+      setRoute(parseRouteFromHash(window.location.hash));
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  function navigateTo(nextRoute: AppRoute) {
+    setRoute(nextRoute);
+    if (typeof window !== "undefined") {
+      if (nextRoute === "landing") {
+        window.history.pushState(null, "", window.location.pathname);
+      } else {
+        window.location.hash = `#${nextRoute}`;
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
   function toggleTheme() {
     setTheme((prev) => {
       const next: ShellTheme = prev === "obsidian" ? "light" : "obsidian";
@@ -131,30 +191,6 @@ export default function App() {
       }
       return next;
     });
-  }
-
-  function enterWorkbench(scrollTarget?: string) {
-    setPageView("workbench");
-    if (typeof window !== "undefined") {
-      window.location.hash = "#workbench";
-    }
-    if (scrollTarget) {
-      window.setTimeout(() => {
-        document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth" });
-      }, 60);
-    }
-  }
-
-  function returnToLanding() {
-    setPageView("landing");
-    if (typeof window !== "undefined") {
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-  }
-
-  function handleStepJump(num: string, targetId: string) {
-    setActiveStep(num);
-    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
   }
 
   async function handleWarmUp() {
@@ -183,7 +219,6 @@ export default function App() {
     setVerificationReport(report);
     setRecallOutput(null);
     setReportDraft("");
-    setActiveStep("02");
   }
 
   function handleSelectSample(sample: SamplePackSpec) {
@@ -203,7 +238,7 @@ export default function App() {
 
   function handleTryClonedDemo() {
     handleSelectSample(CLONED_SAMPLE);
-    enterWorkbench();
+    navigateTo("verdict");
   }
 
   async function handleRunHybridScan(payload: { images: ScanImageInput[] }) {
@@ -272,7 +307,6 @@ export default function App() {
 
   async function handleRunPrivacyCheck() {
     setCheckingPrivacy(true);
-    setActiveStep("03");
     try {
       const res = await runPrivateInteractionGuard({
         extractedIngredients: activeExtraction.genericIngredients,
@@ -287,7 +321,6 @@ export default function App() {
 
   async function handleCheckRecalls() {
     setCheckingRecalls(true);
-    setActiveStep("04");
     setCloudTab("recalls");
     try {
       const res = await checkLiveRecalls({
@@ -313,7 +346,6 @@ export default function App() {
 
   async function handleFindPharmacies(lat: number, lng: number) {
     setCheckingPharmacies(true);
-    setActiveStep("04");
     setCloudTab("pharmacies");
     try {
       const res = await findNearbyVerifiedPharmacies({
@@ -340,7 +372,6 @@ export default function App() {
   async function handleDraftReport() {
     if (!verificationReport) return;
     setDraftingReport(true);
-    setActiveStep("05");
     try {
       const res = await draftMedSafetyReport({
         extraction: activeExtraction,
@@ -373,7 +404,7 @@ export default function App() {
     setQueuedReports(updated);
   }
 
-  if (pageView === "landing") {
+  if (route === "landing") {
     return (
       <LandingPage
         theme={theme}
@@ -381,65 +412,141 @@ export default function App() {
         firebaseReady={firebaseReady}
         registryCounts={registryMeta.counts}
         onToggleTheme={toggleTheme}
-        onEnterWorkbench={enterWorkbench}
+        onEnterWorkbench={(page = "scan") => navigateTo(page)}
         onTryClonedDemo={handleTryClonedDemo}
       />
     );
   }
 
   const isObsidian = theme === "obsidian";
+  const currentWorkbenchRoute = route as WorkbenchRoute;
 
-  const RAIL_STEPS = [
-    ["01", "Scan Pack", "step-scanner"],
-    ["02", "Verdict", "step-verdict"],
-    ["03", "Private 0 KB", "step-private"],
-    ["04", "Recalls & Maps", "step-cloud"],
-    ["05", "Alert Draft", "step-report"]
-  ] as const;
+  const NAV_ITEMS: Array<{
+    id: WorkbenchRoute;
+    num: string;
+    label: string;
+    icon: typeof ScanLine;
+    badge?: string | null;
+    badgeTone?: "green" | "red" | "amber" | "blue";
+  }> = [
+    { id: "scan", num: "01", label: "Scan Pack", icon: ScanLine },
+    {
+      id: "verdict",
+      num: "02",
+      label: "Forensic Diff",
+      icon: ShieldCheck,
+      badge: verificationReport ? (verificationReport.isSafeToTrust ? "OK" : "FLAG") : null,
+      badgeTone: verificationReport?.verdict === "REGISTRY_VERIFIED"
+        ? "green"
+        : verificationReport?.verdict === "CLONED_NUMBER_SUSPECTED"
+          ? "red"
+          : "amber"
+    },
+    {
+      id: "private",
+      num: "03",
+      label: "Private 0 KB",
+      icon: Lock,
+      badge:
+        privacyGuardOutput && privacyGuardOutput.matches.length > 0
+          ? String(privacyGuardOutput.matches.length)
+          : null,
+      badgeTone: "red"
+    },
+    { id: "grounding", num: "04", label: "Recalls & Maps", icon: Globe },
+    {
+      id: "report",
+      num: "05",
+      label: "Alert Draft",
+      icon: FileWarning,
+      badge: queuedReports.length > 0 ? String(queuedReports.length) : null,
+      badgeTone: "blue"
+    },
+    { id: "registry", num: "06", label: "Registry Index", icon: Database }
+  ];
+
+  const activePackLabel = activeExtraction.brandName
+    ? `${activeExtraction.brandName}${
+        verificationReport?.normalizedReg.normalized
+          ? ` (${verificationReport.normalizedReg.normalized})`
+          : ""
+      }`
+    : verificationReport?.normalizedReg.normalized || null;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#09090B] grid grid-cols-1 lg:grid-cols-[176px_1fr]">
-      {/* Slim Left Bauhaus Navigation Rail (Obsidian III <-> White I) */}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#09090B] grid grid-cols-1 lg:grid-cols-[216px_1fr]">
+      {/* Dedicated Left App Navigation Rail (Workbench Only) */}
       <aside
-        className={`flex flex-col justify-between gap-4 p-3 lg:sticky lg:top-0 lg:h-screen ${
+        className={`flex flex-col justify-between gap-4 p-3.5 lg:sticky lg:top-0 lg:h-screen ${
           isObsidian
-            ? "bg-[#09090B] text-white border-b-[1.5px] lg:border-b-0 border-[#27272A]"
-            : "bg-white text-[#09090B] border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-[#09090B]"
+            ? "bg-[#09090B] text-white border-b border-[#27272A] lg:border-b-0"
+            : "bg-white text-[#09090B] border-b border-slate-200 lg:border-b-0 lg:border-r"
         }`}
       >
-        <div className="space-y-3">
-          <button
-            type="button"
-            onClick={returnToLanding}
-            className={`w-full inline-flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-extrabold transition ${
-              isObsidian
-                ? "border-[#27272A] bg-[#18181B] text-white hover:border-white/40"
-                : "border-[#09090B] bg-white text-[#09090B] hover:bg-slate-100"
-            }`}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <ArrowLeft className="h-3.5 w-3.5" /> Overview
-            </span>
-          </button>
+        <div className="space-y-4">
+          {/* Brand + Back to Overview */}
+          <div className="flex items-center justify-between gap-2 px-1">
+            <div className="flex items-center gap-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0038FF] font-mono-code text-xs font-extrabold text-white">
+                N
+              </div>
+              <span className="text-sm font-extrabold tracking-tight">NAFCHECK</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigateTo("landing")}
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold transition ${
+                isObsidian
+                  ? "text-slate-400 hover:bg-[#18181B] hover:text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-[#09090B]"
+              }`}
+            >
+              <ArrowLeft className="h-3 w-3" /> Home
+            </button>
+          </div>
 
-          <nav className="grid grid-cols-2 gap-1.5 sm:grid-cols-5 lg:grid-cols-1">
-            {RAIL_STEPS.map(([num, label, targetId]) => {
-              const active = activeStep === num;
+          <nav className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = currentWorkbenchRoute === item.id;
+              const pillCls =
+                item.badgeTone === "green"
+                  ? "bg-[#00B85C] text-white"
+                  : item.badgeTone === "red"
+                    ? "bg-[#E60023] text-white"
+                    : item.badgeTone === "blue"
+                      ? "bg-[#0038FF] text-white"
+                      : "bg-amber-500 text-white";
+
               return (
                 <button
-                  key={num}
+                  key={item.id}
                   type="button"
-                  onClick={() => handleStepJump(num, targetId)}
-                  className={`rounded-lg border px-3 py-2 text-left text-xs font-bold transition ${
+                  onClick={() => navigateTo(item.id)}
+                  className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                     active
-                      ? "border-[#0038FF] bg-[#0038FF] text-white"
+                      ? "bg-[#0038FF] text-white shadow-xs"
                       : isObsidian
-                        ? "border-[#27272A] bg-[#18181B]/60 text-slate-200 hover:border-white/40"
-                        : "border-[#09090B] bg-white text-[#09090B] hover:bg-slate-100"
+                        ? "text-slate-300 hover:bg-[#18181B] hover:text-white"
+                        : "text-slate-700 hover:bg-slate-100 hover:text-[#09090B]"
                   }`}
                 >
-                  <div className="font-mono-code opacity-80">{num}</div>
-                  <div className="truncate">{label}</div>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Icon className="h-3.5 w-3.5 shrink-0 opacity-85" />
+                    <span className="truncate">
+                      <span className="mr-1 font-mono-code opacity-65">{item.num}</span>
+                      {item.label}
+                    </span>
+                  </span>
+                  {item.badge && (
+                    <span
+                      className={`shrink-0 rounded px-1.5 py-0.5 font-mono-code text-[10px] font-bold ${
+                        active ? "bg-white/20 text-white" : pillCls
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -452,12 +559,16 @@ export default function App() {
             onClick={toggleTheme}
             className={`w-full inline-flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-bold transition ${
               isObsidian
-                ? "border-[#27272A] bg-[#18181B] text-white hover:border-white/40"
-                : "border-[#09090B] bg-[#F8FAFC] text-[#09090B] hover:bg-slate-100"
+                ? "border-[#27272A] bg-[#18181B] text-white hover:border-white/30"
+                : "border-slate-200 bg-[#F8FAFC] text-[#09090B] hover:bg-slate-100"
             }`}
           >
             <span className="inline-flex items-center gap-1.5">
-              {isObsidian ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5" />}
+              {isObsidian ? (
+                <Sun className="h-3.5 w-3.5 text-amber-400" />
+              ) : (
+                <Moon className="h-3.5 w-3.5 text-slate-700" />
+              )}
               {isObsidian ? "Light Rail (I)" : "Obsidian (III)"}
             </span>
           </button>
@@ -466,18 +577,23 @@ export default function App() {
             className={`rounded-lg border p-2.5 text-xs ${
               isObsidian
                 ? "border-[#27272A] bg-[#18181B] text-slate-300"
-                : "border-[#09090B] bg-[#F8FAFC] text-slate-700"
+                : "border-slate-200 bg-[#F8FAFC] text-slate-600"
             }`}
           >
-            <div className="font-mono-code font-bold text-[#00B85C]">APP CHECK ON</div>
+            <div className="font-mono-code font-bold text-[#00B85C]">
+              {firebaseReady ? "APP CHECK ON" : "LOCAL READY"}
+            </div>
             <div className="mt-0.5">{registryMeta.counts.total} Verified Rows</div>
           </div>
         </div>
       </aside>
 
-      {/* Main Clinical Workspace */}
+      {/* Main Dedicated Single-Page Container */}
       <div className="flex min-w-0 flex-col">
         <HybridTelemetryBar
+          pageTitle={PAGE_TITLES[currentWorkbenchRoute]}
+          activePackLabel={activePackLabel}
+          activeVerdict={verificationReport?.verdict ?? null}
           nanoStatus={nanoStatus}
           downloadProgress={downloadProgress}
           warmingUp={warmingUp}
@@ -489,109 +605,112 @@ export default function App() {
           onChangeRoutingMode={setRoutingMode}
         />
 
-        <main className="mx-auto w-full max-w-[1400px] space-y-5 px-4 py-5 sm:px-6">
-          {/* Row 1: Balanced 5/7 Split (Scanner + Forensic Verdict) */}
-          <div className="grid items-start gap-5 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <ScannerView
-                scanning={scanning}
-                scanError={scanError}
-                routingMode={routingMode}
-                activeExtraction={activeExtraction}
-                selectedSampleId={selectedSampleId}
-                onSelectSample={handleSelectSample}
-                onRunHybridScan={handleRunHybridScan}
-                onRunManualInspect={handleRunManualInspect}
-              />
-            </div>
+        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-8">
+          {currentWorkbenchRoute === "scan" && (
+            <ScannerView
+              scanning={scanning}
+              scanError={scanError}
+              routingMode={routingMode}
+              activeExtraction={activeExtraction}
+              report={verificationReport}
+              selectedSampleId={selectedSampleId}
+              onSelectSample={handleSelectSample}
+              onRunHybridScan={handleRunHybridScan}
+              onRunManualInspect={handleRunManualInspect}
+              onOpenVerdict={() => navigateTo("verdict")}
+            />
+          )}
 
-            <div className="lg:col-span-7">
-              <VerificationCard
-                extraction={activeExtraction}
-                report={verificationReport}
-                canEscalateToCloud={
-                  firebaseReady &&
-                  lastScannedImages.length > 0 &&
-                  lastTelemetry?.inferenceSource === "ON_DEVICE"
-                }
-                escalating={scanning}
-                onEscalateToCloud={handleEscalateToCloudScan}
-                onDraftReport={handleDraftReport}
-              />
-            </div>
-          </div>
+          {currentWorkbenchRoute === "verdict" && (
+            <VerificationCard
+              extraction={activeExtraction}
+              report={verificationReport}
+              canEscalateToCloud={
+                firebaseReady &&
+                lastScannedImages.length > 0 &&
+                lastTelemetry?.inferenceSource === "ON_DEVICE"
+              }
+              escalating={scanning}
+              onEscalateToCloud={handleEscalateToCloudScan}
+              onDraftReport={() => {
+                navigateTo("report");
+                handleDraftReport();
+              }}
+              onBackToScanner={() => navigateTo("scan")}
+              onOpenPrivateGuard={() => navigateTo("private")}
+              onOpenCloudGrounding={() => navigateTo("grounding")}
+            />
+          )}
 
-          {/* Row 2: Equal-Height 3-Column Architectural Band (Zero Empty Dead Space) */}
-          <div className="grid items-stretch gap-5 lg:grid-cols-3">
+          {currentWorkbenchRoute === "private" && (
             <PrivateCabinet
               cabinetItems={cabinetItems}
               extractedIngredients={activeExtraction.genericIngredients}
+              activeBrandName={activeExtraction.brandName}
               guardOutput={privacyGuardOutput}
               checking={checkingPrivacy}
               onAddItem={handleAddCabinetItem}
               onRemoveItem={handleRemoveCabinetItem}
               onClearAll={handleClearCabinet}
               onRunPrivacyCheck={handleRunPrivacyCheck}
+              onOpenScanner={() => navigateTo("scan")}
             />
+          )}
 
-            {/* Tabbed Cloud Grounding Card (04 · Recalls + Maps) */}
-            <section
-              id="step-cloud"
-              className="flex h-full flex-col justify-between rounded-xl border-[1.5px] border-[#09090B] bg-white p-4"
-            >
-              <div className="flex h-full flex-col">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
-                    <Globe className="h-4 w-4 text-[#0038FF]" />
-                    04 · Cloud Grounding
-                  </h2>
-                  <div className="inline-flex overflow-hidden rounded border border-[#09090B] text-xs font-bold">
-                    <button
-                      type="button"
-                      onClick={() => setCloudTab("recalls")}
-                      className={`px-2.5 py-1 transition ${
-                        cloudTab === "recalls"
-                          ? "bg-[#0038FF] text-white"
-                          : "bg-white text-[#09090B] hover:bg-slate-100"
-                      }`}
-                    >
-                      Recalls
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCloudTab("pharmacies")}
-                      className={`px-2.5 py-1 transition ${
-                        cloudTab === "pharmacies"
-                          ? "bg-[#0038FF] text-white"
-                          : "bg-white text-[#09090B] hover:bg-slate-100"
-                      }`}
-                    >
-                      Pharmacies
-                    </button>
-                  </div>
+          {currentWorkbenchRoute === "grounding" && (
+            <div className="space-y-5">
+              {/* Sub-view Switcher: Live Recalls vs Verified Pharmacies Map */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex overflow-hidden rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold shadow-xs">
+                  <button
+                    type="button"
+                    onClick={() => setCloudTab("recalls")}
+                    className={`rounded-md px-4 py-2 transition ${
+                      cloudTab === "recalls"
+                        ? "bg-[#0038FF] text-white"
+                        : "text-slate-700 hover:text-[#09090B]"
+                    }`}
+                  >
+                    Live Recalls (googleSearch)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCloudTab("pharmacies")}
+                    className={`rounded-md px-4 py-2 transition ${
+                      cloudTab === "pharmacies"
+                        ? "bg-[#0038FF] text-white"
+                        : "text-slate-700 hover:text-[#09090B]"
+                    }`}
+                  >
+                    Verified Pharmacies Map (googleMaps)
+                  </button>
                 </div>
 
-                <div className="mt-3 flex-1">
-                  {cloudTab === "recalls" ? (
-                    <RecallGrounding
-                      output={recallOutput}
-                      loading={checkingRecalls}
-                      hasPack={Boolean(
-                        activeExtraction.brandName || activeExtraction.nafdacRegNumber
-                      )}
-                      onCheckRecalls={handleCheckRecalls}
-                    />
-                  ) : (
-                    <PharmacyMapLinks
-                      output={pharmacyOutput}
-                      loading={checkingPharmacies}
-                      onFindPharmacies={handleFindPharmacies}
-                    />
-                  )}
-                </div>
+                <span className="font-mono-code text-xs text-slate-500">
+                  Mode: ONLY_IN_CLOUD · Auto free-tier/offline fallback
+                </span>
               </div>
-            </section>
 
+              {cloudTab === "recalls" ? (
+                <RecallGrounding
+                  output={recallOutput}
+                  loading={checkingRecalls}
+                  hasPack={Boolean(activeExtraction.brandName || activeExtraction.nafdacRegNumber)}
+                  activePackTitle={activePackLabel ?? undefined}
+                  onCheckRecalls={handleCheckRecalls}
+                  onOpenScanner={() => navigateTo("scan")}
+                />
+              ) : (
+                <PharmacyMapLinks
+                  output={pharmacyOutput}
+                  loading={checkingPharmacies}
+                  onFindPharmacies={handleFindPharmacies}
+                />
+              )}
+            </div>
+          )}
+
+          {currentWorkbenchRoute === "report" && (
             <ReportDrafterPanel
               draftBody={reportDraft}
               telemetry={reportTelemetry}
@@ -603,89 +722,122 @@ export default function App() {
               onDraftReport={handleDraftReport}
               onQueueAlert={handleQueueAlert}
               onFlushQueue={handleFlushQueue}
+              onOpenScanner={() => navigateTo("scan")}
             />
-          </div>
+          )}
 
-          {/* Row 3: Offline Verifiable Registry Index */}
-          <section className="rounded-xl border-[1.5px] border-[#09090B] bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
-                  <Database className="h-4 w-4 text-[#09090B]" />
-                  Verifiable Offline Registry Index ({registryMeta.counts.total} rows:{" "}
-                  {registryMeta.counts.nafdacGreenbook} NAFDAC + {registryMeta.counts.openfdaNdc}{" "}
-                  OpenFDA)
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-600">
-                  Zero synthetic rows — extracted via <span className="font-mono-code">scripts/fetch-registry.mjs</span> ({registryMeta.fetchedAt.slice(0, 10)}).
-                </p>
+          {currentWorkbenchRoute === "registry" && (
+            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                  <h2 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+                    <Database className="h-4 w-4 text-[#0038FF]" />
+                    Verifiable Offline Registry Explorer ({registryMeta.counts.total} rows)
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Fetched cleanly via{" "}
+                    <span className="font-mono-code">scripts/fetch-registry.mjs</span> (
+                    {registryMeta.fetchedAt.slice(0, 10)}). Zero AI-invented records.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex overflow-hidden rounded-lg border border-slate-200 bg-[#F8FAFC] p-0.5 text-xs font-bold">
+                    {(
+                      [
+                        ["ALL", `All (${registryMeta.counts.total})`],
+                        ["NAFDAC_GREENBOOK", `NAFDAC (${registryMeta.counts.nafdacGreenbook})`],
+                        ["OPENFDA_NDC", `OpenFDA (${registryMeta.counts.openfdaNdc})`]
+                      ] as const
+                    ).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setRegistryFilter(key)}
+                        className={`rounded-md px-3 py-1.5 transition ${
+                          registryFilter === key
+                            ? "bg-[#09090B] text-white shadow-xs"
+                            : "text-slate-600 hover:text-[#09090B]"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="relative min-w-[240px]">
+                    <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                    <input
+                      type="text"
+                      value={registryQuery}
+                      onChange={(e) => setRegistryQuery(e.target.value)}
+                      placeholder="Search NRN, NDC, brand, or active…"
+                      className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-8 pr-3 text-xs"
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div className="relative min-w-[250px]">
-                <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
-                <input
-                  type="text"
-                  value={registryQuery}
-                  onChange={(e) => setRegistryQuery(e.target.value)}
-                  placeholder="Search NRN, NDC, brand, or active…"
-                  className="w-full rounded-lg border border-[#09090B] bg-white py-1.5 pl-8 pr-3 text-xs"
-                />
-              </div>
-            </div>
-
-            <div className="mt-3 overflow-x-auto rounded-lg border border-slate-300">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-300 bg-[#F8FAFC] font-mono-code text-xs uppercase text-slate-600">
-                  <tr>
-                    <th className="px-3 py-2">Reg / NDC</th>
-                    <th className="px-3 py-2">Product Brand</th>
-                    <th className="px-3 py-2">Active Ingredients</th>
-                    <th className="px-3 py-2">Manufacturer</th>
-                    <th className="px-3 py-2">Status</th>
-                    <th className="px-3 py-2">Source</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {registryPreview.map((r) => (
-                    <tr key={r.id} className="hover:bg-slate-50">
-                      <td className="px-3 py-2 font-mono-code font-bold text-[#09090B]">
-                        {r.regNumber}
-                      </td>
-                      <td className="px-3 py-2 font-semibold text-[#09090B]">{r.brandName}</td>
-                      <td className="px-3 py-2 text-slate-600">{r.genericIngredients.join(", ")}</td>
-                      <td className="px-3 py-2 text-slate-600">{r.manufacturer}</td>
-                      <td className="px-3 py-2">
-                        <span
-                          className={`rounded px-1.5 py-0.5 font-mono-code text-xs font-bold ${
-                            r.status === "Active"
-                              ? "bg-[#ECFDF5] text-[#065F46]"
-                              : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {r.status}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2">
-                        <a
-                          href={r.sourceUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-0.5 font-bold text-[#0038FF] underline"
-                        >
-                          {r.registry === "NAFDAC_GREENBOOK" ? "Greenbook" : "OpenFDA"}
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </td>
+              <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-[#F8FAFC] font-mono-code text-xs uppercase text-slate-500">
+                    <tr>
+                      <th className="px-3.5 py-2.5">Reg / NDC</th>
+                      <th className="px-3.5 py-2.5">Product Brand</th>
+                      <th className="px-3.5 py-2.5">Active Ingredients</th>
+                      <th className="px-3.5 py-2.5">Manufacturer</th>
+                      <th className="px-3.5 py-2.5">Status</th>
+                      <th className="px-3.5 py-2.5">Source</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {registryPreview.map((r) => (
+                      <tr key={r.id} className="hover:bg-slate-50">
+                        <td className="px-3.5 py-2.5 font-mono-code font-bold text-[#09090B]">
+                          {r.regNumber}
+                        </td>
+                        <td className="px-3.5 py-2.5 font-semibold text-[#09090B]">
+                          {r.brandName}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-slate-600">
+                          {r.genericIngredients.join(", ")}
+                        </td>
+                        <td className="px-3.5 py-2.5 text-slate-600">{r.manufacturer}</td>
+                        <td className="px-3.5 py-2.5">
+                          <span
+                            className={`rounded px-2 py-0.5 font-mono-code text-xs font-bold ${
+                              r.status === "Active"
+                                ? "bg-[#ECFDF5] text-[#065F46]"
+                                : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
+                            {r.status}
+                          </span>
+                        </td>
+                        <td className="px-3.5 py-2.5">
+                          <a
+                            href={r.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-bold text-[#0038FF] underline"
+                          >
+                            {r.registry === "NAFDAC_GREENBOOK" ? "Greenbook" : "OpenFDA"}
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
         </main>
 
-        <footer className="mt-auto border-t-[1.5px] border-[#09090B] bg-white px-6 py-4 text-center text-xs text-slate-600">
-          NafCheck is an educational verification and counterfeit-awareness aid, not medical advice, emergency triage, or a substitute for a licensed pharmacist or NAFDAC testing. · Apache-2.0 Open Source
+        <footer className="mt-auto border-t border-slate-200 bg-white px-6 py-4 text-center text-xs text-slate-500">
+          NafCheck is an educational verification and counterfeit-awareness aid, not medical advice,
+          emergency triage, or a substitute for a licensed pharmacist or NAFDAC testing. · Apache-2.0
+          Open Source
         </footer>
       </div>
     </div>

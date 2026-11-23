@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import {
+  ArrowRight,
   Camera,
+  CheckCircle2,
   Crop,
   FileSearch,
   Play,
@@ -15,6 +17,7 @@ import realPacksJson from "../data/real-packs.json";
 import samplePacksJson from "../data/sample-packs.json";
 import type {
   PackExtraction,
+  ProvenVerificationReport,
   RoutingMode,
   SamplePackSpec,
   ScanImageInput
@@ -28,6 +31,7 @@ interface CropBox {
 }
 
 type RotationDeg = 0 | 90 | 180 | 270;
+type LibraryTab = "blisters" | "cartons" | "demos";
 
 interface PanelSlot {
   img: HTMLImageElement | null;
@@ -50,15 +54,27 @@ interface ScannerViewProps {
   scanError: string | null;
   routingMode: RoutingMode;
   activeExtraction: PackExtraction;
+  report: ProvenVerificationReport | null;
   selectedSampleId: string | null;
   onSelectSample: (sample: SamplePackSpec) => void;
   onRunHybridScan: (payload: { images: ScanImageInput[] }) => void;
   onRunManualInspect: (extraction: PackExtraction) => void;
+  onOpenVerdict: () => void;
 }
 
 const samples = samplePacksJson as SamplePackSpec[];
 const realPacks = realPacksJson as SamplePackSpec[];
+const realBlisters = realPacks.filter((p) => Boolean(p.lightingVariants));
+const realCartons = realPacks.filter((p) => !p.lightingVariants);
 const ALL_PACKS: SamplePackSpec[] = [...samples, ...realPacks];
+
+function getLibraryTabForSample(id: string | null): LibraryTab {
+  const found = ALL_PACKS.find((s) => s.id === id);
+  if (!found) return "demos";
+  if (found.lightingVariants) return "blisters";
+  if (found.isRealPhoto) return "cartons";
+  return "demos";
+}
 
 function getOrientedSize(img: HTMLImageElement, rotation: RotationDeg) {
   const swap = rotation === 90 || rotation === 270;
@@ -87,10 +103,12 @@ export function ScannerView({
   scanError,
   routingMode,
   activeExtraction,
+  report,
   selectedSampleId,
   onSelectSample,
   onRunHybridScan,
-  onRunManualInspect
+  onRunManualInspect,
+  onOpenVerdict
 }: ScannerViewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -100,6 +118,9 @@ export function ScannerView({
   const [slots, setSlots] = useState<[PanelSlot, PanelSlot]>([EMPTY_SLOT, EMPTY_SLOT]);
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
   const [lightingCondition, setLightingCondition] = useState<"shade" | "sunlight">("shade");
+  const [libraryTab, setLibraryTab] = useState<LibraryTab>(() =>
+    getLibraryTabForSample(selectedSampleId)
+  );
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
@@ -155,7 +176,7 @@ export function ScannerView({
       ctx.textAlign = "center";
       ctx.fillText(
         activeSlot === 0
-          ? "Select a pack below, upload Side 1 (Front/NAFDAC), or capture via webcam"
+          ? "Pick a pack from the library, upload Side 1 (Front/NAFDAC), or capture via webcam"
           : "Optional Side 2: Upload Back/Stamp face to merge EXP & Batch in one scan",
         canvas.width / 2,
         canvas.height / 2
@@ -235,6 +256,14 @@ export function ScannerView({
     } else {
       clearSlot(1);
     }
+
+    if (sample.lightingVariants) {
+      setLibraryTab("blisters");
+    } else if (sample.isRealPhoto) {
+      setLibraryTab("cartons");
+    } else {
+      setLibraryTab("demos");
+    }
   }
 
   function handleSwitchLighting(mode: "shade" | "sunlight") {
@@ -250,7 +279,7 @@ export function ScannerView({
     );
   }
 
-  // Keep canvas synced when a sample pack is preselected via Landing CTA
+  // Keep canvas synced when a sample pack was selected elsewhere (e.g. Landing CTA)
   useEffect(() => {
     if (!selectedSampleId || syncedSampleIdRef.current === selectedSampleId) return;
     const found = ALL_PACKS.find((s) => s.id === selectedSampleId);
@@ -370,7 +399,6 @@ export function ScannerView({
     out.height = targetH;
     out.getContext("2d")?.drawImage(orientedCanvas, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
-    // ChromeAdapterImpl only accepts image/jpeg or image/png
     const dataUrl = out.toDataURL("image/jpeg", 0.88);
     const base64Data = dataUrl.split(",")[1] ?? "";
     return { base64Data, mimeType: "image/jpeg", label: slotLabel };
@@ -392,7 +420,7 @@ export function ScannerView({
       return routingMode === "cloud"
         ? `Run Pack Scan (Force Cloud${sideSuffix})`
         : routingMode === "blackout"
-          ? `Run Pack Scan (Blackout${sideSuffix})`
+          ? `Run Pack Scan (Blackout 0 KB${sideSuffix})`
           : `Run Hybrid Scan (PREFER_ON_DEVICE${sideSuffix})`;
     }
     const secs = (elapsedMs / 1000).toFixed(1);
@@ -401,443 +429,508 @@ export function ScannerView({
       : `Scanning On-Device… ${secs}s · 0 KB sent`;
   })();
 
+  const activeTabItems =
+    libraryTab === "blisters"
+      ? realBlisters
+      : libraryTab === "cartons"
+        ? realCartons
+        : samples;
+
+  const previewBadgeCls =
+    report?.verdict === "CLONED_NUMBER_SUSPECTED"
+      ? "bg-[#E60023] text-white"
+      : report?.verdict === "REGISTRY_VERIFIED"
+        ? "bg-[#00B85C] text-white"
+        : "bg-amber-600 text-white";
+
   return (
-    <section id="step-scanner" className="rounded-xl border-[1.5px] border-[#09090B] bg-white p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
-            01 · Optical Pack Scanner
-          </h2>
-          <p className="text-xs text-slate-600">
-            Scan 1 or 2 sides, rotate upright, or drag tight around tiny NAFDAC/EXP stamps.
-          </p>
-        </div>
+    <div className="grid items-start gap-6 lg:grid-cols-12">
+      {/* Left 7 Columns: Optical Pack Scanner Workstation */}
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+              Optical Inspection Stage
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Scan 1 or 2 sides, rotate upright, or drag tight around tiny NAFDAC/EXP stamps.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100">
-            <Upload className="h-3.5 w-3.5" />
-            Upload
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={handleFileChange}
-            />
-          </label>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50">
+              <Upload className="h-3.5 w-3.5" />
+              Upload
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="hidden"
+                onChange={handleFileChange}
+              />
+            </label>
 
-          <button
-            type="button"
-            onClick={rotateActiveSlot}
-            disabled={!currentSlot.img}
-            title="Rotate current panel 90° clockwise"
-            className="inline-flex items-center gap-1 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100 disabled:opacity-40"
-          >
-            <RotateCw className="h-3.5 w-3.5" />
-            Rotate 90°
-          </button>
-
-          {!cameraActive ? (
             <button
               type="button"
-              onClick={startCamera}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-bold text-[#09090B] hover:bg-slate-100"
+              onClick={rotateActiveSlot}
+              disabled={!currentSlot.img}
+              title="Rotate current panel 90° clockwise"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50 disabled:opacity-40"
             >
-              <Camera className="h-3.5 w-3.5" />
-              Webcam
+              <RotateCw className="h-3.5 w-3.5" />
+              Rotate 90°
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={stopCamera}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#E60023] bg-red-50 px-2.5 py-1.5 text-xs font-bold text-[#E60023]"
-            >
-              <StopCircle className="h-3.5 w-3.5" />
-              Stop
-            </button>
-          )}
-        </div>
-      </div>
 
-      {cameraError && (
-        <div className="mt-3 rounded-lg border border-[#E60023] bg-red-50 px-3 py-2 text-xs text-red-900">
-          {cameraError}
-        </div>
-      )}
-
-      {cameraActive && (
-        <div className="mt-3 overflow-hidden rounded-lg border border-[#09090B] bg-[#09090B] p-2">
-          <video ref={videoRef} className="max-h-60 w-full rounded object-contain" muted playsInline />
-          <div className="mt-2 flex justify-end">
-            <button
-              type="button"
-              onClick={captureWebcamFrame}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B85C] px-3 py-1.5 text-xs font-bold text-white"
-            >
-              <Camera className="h-3.5 w-3.5" />
-              Capture Frame
-            </button>
+            {!cameraActive ? (
+              <button
+                type="button"
+                onClick={startCamera}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50"
+              >
+                <Camera className="h-3.5 w-3.5" />
+                Webcam
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={stopCamera}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E60023] bg-red-50 px-3 py-1.5 text-xs font-bold text-[#E60023]"
+              >
+                <StopCircle className="h-3.5 w-3.5" />
+                Stop Camera
+              </button>
+            )}
           </div>
         </div>
-      )}
 
-      {/* Foil Lighting Switcher (Diffused Shade vs Direct Sunlight Glare) */}
-      {activePackSpec?.lightingVariants && (
-        <div className="mt-3 rounded-lg border border-[#09090B] bg-[#F8FAFC] p-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#09090B]">
-              <Sun className="h-3.5 w-3.5 text-amber-500" />
-              Foil Lighting:
-            </span>
-            <div className="inline-flex overflow-hidden rounded-lg border border-[#09090B] text-xs font-bold">
+        {cameraError && (
+          <div className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-900">
+            {cameraError}
+          </div>
+        )}
+
+        {cameraActive && (
+          <div className="mt-3 overflow-hidden rounded-lg border border-slate-300 bg-[#09090B] p-2">
+            <video ref={videoRef} className="max-h-72 w-full rounded object-contain" muted playsInline />
+            <div className="mt-2 flex justify-end">
               <button
                 type="button"
-                onClick={() => handleSwitchLighting("shade")}
-                className={`px-2.5 py-1 transition ${
-                  lightingCondition === "shade"
-                    ? "bg-[#09090B] text-white"
-                    : "bg-white text-[#09090B] hover:bg-slate-100"
-                }`}
+                onClick={captureWebcamFrame}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B85C] px-3 py-1.5 text-xs font-bold text-white"
               >
-                Diffused Shade
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSwitchLighting("sunlight")}
-                className={`border-l border-[#09090B] px-2.5 py-1 transition ${
-                  lightingCondition === "sunlight"
-                    ? "bg-amber-500 text-white"
-                    : "bg-white text-[#09090B] hover:bg-slate-100"
-                }`}
-              >
-                Direct Sunlight (Glare)
+                <Camera className="h-3.5 w-3.5" />
+                Capture Frame
               </button>
             </div>
           </div>
-          {lightingCondition === "sunlight" && (
-            <div className="mt-1.5 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-950">
-              Direct sunlight creates specular foil glare — compare with Diffused Shade or drag a tight crop box around NAFDAC Reg No.
-            </div>
-          )}
-        </div>
-      )}
+        )}
 
-      {/* Compact Multi-Side Panel Tabs */}
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        {([0, 1] as const).map((idx) => {
-          const isActive = activeSlot === idx;
-          const loaded = Boolean(slots[idx].img);
-          return (
-            <div
-              key={idx}
-              className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
-                isActive
-                  ? "border-[#0038FF] bg-blue-50/70 text-[#09090B]"
-                  : "border-slate-300 bg-[#F8FAFC] text-slate-700 hover:border-[#09090B]"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveSlot(idx)}
-                className="flex flex-1 items-center gap-1.5 text-left"
-              >
-                <span
-                  className={`inline-block h-2 w-2 shrink-0 rounded-full ${
-                    loaded ? "bg-[#00B85C]" : "bg-slate-300"
-                  }`}
-                />
-                <span className="truncate">{SLOT_TITLES[idx]}</span>
-              </button>
-              {idx === 1 && loaded && (
+        {/* Foil Lighting Switcher (Diffused Shade vs Direct Sunlight Glare) */}
+        {activePackSpec?.lightingVariants && (
+          <div className="mt-3 rounded-lg border border-slate-200 bg-[#F8FAFC] p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#09090B]">
+                <Sun className="h-3.5 w-3.5 text-amber-500" />
+                Foil Lighting Condition
+              </span>
+              <div className="inline-flex overflow-hidden rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold">
                 <button
                   type="button"
-                  onClick={() => {
-                    clearSlot(1);
-                    setActiveSlot(0);
-                  }}
-                  title="Remove Side 2 photo"
-                  className="ml-1 rounded p-0.5 text-slate-500 hover:bg-slate-200 hover:text-[#09090B]"
+                  onClick={() => handleSwitchLighting("shade")}
+                  className={`rounded-md px-2.5 py-1 transition ${
+                    lightingCondition === "shade"
+                      ? "bg-[#09090B] text-white"
+                      : "text-slate-700 hover:text-[#09090B]"
+                  }`}
                 >
-                  <X className="h-3 w-3" />
+                  Diffused Shade
                 </button>
-              )}
+                <button
+                  type="button"
+                  onClick={() => handleSwitchLighting("sunlight")}
+                  className={`rounded-md px-2.5 py-1 transition ${
+                    lightingCondition === "sunlight"
+                      ? "bg-amber-500 text-white"
+                      : "text-slate-700 hover:text-[#09090B]"
+                  }`}
+                >
+                  Direct Sunlight (Glare)
+                </button>
+              </div>
             </div>
-          );
-        })}
-      </div>
-
-      {/* Inspection Canvas */}
-      <div className="mt-2 overflow-hidden rounded-lg border border-[#09090B] bg-[#09090B]">
-        <canvas
-          ref={canvasRef}
-          onMouseDown={(e) => {
-            if (!currentSlot.img) return;
-            const pt = toCanvasCoords(e.clientX, e.clientY);
-            setIsDragging(true);
-            setDragStart(pt);
-            setSlots((prev) => {
-              const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-              next[activeSlot] = { ...prev[activeSlot], cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 } };
-              return next;
-            });
-          }}
-          onMouseMove={(e) => {
-            if (!isDragging || !dragStart) return;
-            const pt = toCanvasCoords(e.clientX, e.clientY);
-            const nextCrop: CropBox = {
-              x: Math.min(dragStart.x, pt.x),
-              y: Math.min(dragStart.y, pt.y),
-              w: Math.abs(pt.x - dragStart.x),
-              h: Math.abs(pt.y - dragStart.y)
-            };
-            setSlots((prev) => {
-              const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-              next[activeSlot] = { ...prev[activeSlot], cropBox: nextCrop };
-              return next;
-            });
-          }}
-          onMouseUp={() => setIsDragging(false)}
-          onMouseLeave={() => setIsDragging(false)}
-          className="block max-h-64 w-full cursor-crosshair object-contain"
-        />
-      </div>
-
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <span className="inline-flex items-center gap-1.5 font-mono-code text-xs">
-          <Crop className="h-3.5 w-3.5 text-[#00B85C]" />
-          {currentSlot.img
-            ? currentSlot.cropBox && currentSlot.cropBox.w > 12
-              ? `ROI Crop: ${Math.round(currentSlot.cropBox.w)}×${Math.round(currentSlot.cropBox.h)} px`
-              : `${loadedCount > 1 ? "2 sides queued · " : ""}Full Frame ≤${maxFullFrameDim}px · ${currentSlot.label}`
-            : loadedCount > 0
-              ? `Side ${activeSlot + 1} empty · ${loadedCount} side loaded`
-              : "No pack image loaded yet"}
-        </span>
-        {currentSlot.cropBox && (
-          <button
-            type="button"
-            onClick={() =>
-              setSlots((prev) => {
-                const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-                next[activeSlot] = { ...prev[activeSlot], cropBox: null };
-                return next;
-              })
-            }
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#09090B] underline"
-          >
-            <RotateCcw className="h-3 w-3" /> Reset Crop
-          </button>
+            {lightingCondition === "sunlight" && (
+              <div className="mt-2 rounded border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-950">
+                Direct sunlight creates specular foil glare — compare with Diffused Shade or drag a tight crop box around NAFDAC Reg No.
+              </div>
+            )}
+          </div>
         )}
-      </div>
 
-      {/* 4 Compact Synthetic Reference Sample Chips */}
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {samples.map((sample) => {
-          const active = selectedSampleId === sample.id;
-          const dotCls =
-            sample.expectedVerdict === "CLONED_NUMBER_SUSPECTED"
-              ? "bg-[#E60023]"
-              : sample.expectedVerdict === "REGISTRY_VERIFIED"
-                ? "bg-[#00B85C]"
-                : "bg-amber-500";
-          const shortTag =
-            sample.expectedVerdict === "CLONED_NUMBER_SUSPECTED"
-              ? "CLONED"
-              : sample.expectedVerdict === "REGISTRY_VERIFIED"
-                ? "VERIFIED"
-                : "EXPIRED";
-          return (
-            <button
-              key={sample.id}
-              type="button"
-              onClick={() => handleSampleClick(sample)}
-              className={`rounded-lg border p-2 text-left transition ${
-                active
-                  ? "border-[#0038FF] bg-blue-50/70 ring-1 ring-[#0038FF]"
-                  : "border-slate-300 bg-white hover:border-[#09090B]"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-1">
-                <span className={`inline-block h-2 w-2 rounded-full ${dotCls}`} />
-                <span className="font-mono-code text-xs font-bold text-[#09090B]">{shortTag}</span>
-              </div>
-              <div className="mt-1 truncate font-mono-code text-xs text-slate-600">
-                {sample.referenceExtraction.nafdacRegNumber}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* 7 Real Physical Medicine Packs (3 Cartons · 2 Sides + 4 Foil Blisters · Shade/Sun) */}
-      <div className="mt-2.5">
-        <div className="mb-1.5 font-mono-code text-[11px] font-bold uppercase tracking-wider text-slate-500">
-          Real Physical Packs (Cartons · 2 Sides &amp; Blisters · Shade/Sun)
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {realPacks.map((pack) => {
-            const active = selectedSampleId === pack.id;
-            const shortBrandMap: Record<string, string> = {
-              "real-dedeons-syrup": "De-Deon's",
-              "real-erixyn-500": "Erixyn 500",
-              "real-mb-paracetamol": "M&B Para",
-              "real-emcap-500": "Emcap 500",
-              "real-metrone-400": "Metrone 400",
-              "real-emzor-cpm": "Emzor CPM",
-              "real-jucopan-10": "Jucopan 10"
-            };
-            const shortBrand = shortBrandMap[pack.id] ?? pack.title;
-            const statusHint = pack.referenceExtraction.nafdacRegNumber || "NO NRN";
-            const isVerifiedActive = pack.expectedVerdict === "REGISTRY_VERIFIED";
-            const badgeText = isVerifiedActive
-              ? "ACTIVE"
-              : pack.lightingVariants
-                ? "SHADE/SUN"
-                : "2 SIDES";
-            const badgeCls = isVerifiedActive
-              ? "bg-[#ECFDF5] text-[#065F46] border border-[#00B85C]/40"
-              : pack.lightingVariants
-                ? "bg-sky-50 text-sky-900 border border-sky-200"
-                : "bg-amber-100 text-amber-900";
+        {/* Compact Multi-Side Panel Tabs */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {([0, 1] as const).map((idx) => {
+            const isActive = activeSlot === idx;
+            const loaded = Boolean(slots[idx].img);
             return (
-              <button
-                key={pack.id}
-                type="button"
-                onClick={() => handleSampleClick(pack)}
-                className={`rounded-lg border p-2 text-left transition ${
-                  active
-                    ? "border-[#0038FF] bg-blue-50/70 ring-1 ring-[#0038FF]"
-                    : "border-slate-300 bg-[#F8FAFC] hover:border-[#09090B]"
+              <div
+                key={idx}
+                className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs font-bold transition ${
+                  isActive
+                    ? "border-[#0038FF] bg-blue-50/70 text-[#09090B]"
+                    : "border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-slate-300"
                 }`}
               >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="inline-flex min-w-0 items-center gap-1 truncate text-xs font-bold text-[#09090B]">
-                    {isVerifiedActive && <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#00B85C]" />}
-                    <span className="truncate">{shortBrand}</span>
-                  </span>
-                  <span className={`shrink-0 rounded px-1 py-0.5 font-mono-code text-[10px] font-bold ${badgeCls}`}>
-                    {badgeText}
-                  </span>
-                </div>
-                <div className="mt-1 truncate font-mono-code text-xs text-slate-600">
-                  {statusHint}
-                  {pack.referenceExtraction.expiryDate ? ` · ${pack.referenceExtraction.expiryDate}` : ""}
-                </div>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlot(idx)}
+                  className="flex flex-1 items-center gap-2 text-left"
+                >
+                  <span
+                    className={`inline-block h-2 w-2 shrink-0 rounded-full ${
+                      loaded ? "bg-[#00B85C]" : "bg-slate-300"
+                    }`}
+                  />
+                  <span className="truncate">{SLOT_TITLES[idx]}</span>
+                </button>
+                {idx === 1 && loaded && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearSlot(1);
+                      setActiveSlot(0);
+                    }}
+                    title="Remove Side 2 photo"
+                    className="ml-1 rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-[#09090B]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             );
           })}
         </div>
-      </div>
 
-      {/* Primary Action Strip */}
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={handleRunScan}
-          disabled={!anyImageLoaded || scanning}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0038FF] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0029CC] disabled:opacity-45"
-        >
-          <Play className="h-3.5 w-3.5" />
-          {scanButtonLabel}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onRunManualInspect(draft)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#09090B] bg-white px-3 py-2.5 text-xs font-bold text-[#09090B] hover:bg-slate-100"
-        >
-          <FileSearch className="h-3.5 w-3.5" />
-          Verify Fields
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setManualOpen((v) => !v)}
-          className="text-xs font-bold text-slate-600 underline hover:text-[#09090B]"
-        >
-          {manualOpen ? "Hide Fields" : "Edit Fields"}
-        </button>
-      </div>
-
-      {scanError && (
-        <div className="mt-3 rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-950">
-          <strong>Extraction Notice:</strong> {scanError}{" "}
-          <span className="text-amber-900">Use <strong>Verify Fields</strong> to run the Code Guard directly.</span>
+        {/* Inspection Canvas */}
+        <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-300 bg-[#09090B]">
+          <canvas
+            ref={canvasRef}
+            onMouseDown={(e) => {
+              if (!currentSlot.img) return;
+              const pt = toCanvasCoords(e.clientX, e.clientY);
+              setIsDragging(true);
+              setDragStart(pt);
+              setSlots((prev) => {
+                const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                next[activeSlot] = { ...prev[activeSlot], cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 } };
+                return next;
+              });
+            }}
+            onMouseMove={(e) => {
+              if (!isDragging || !dragStart) return;
+              const pt = toCanvasCoords(e.clientX, e.clientY);
+              const nextCrop: CropBox = {
+                x: Math.min(dragStart.x, pt.x),
+                y: Math.min(dragStart.y, pt.y),
+                w: Math.abs(pt.x - dragStart.x),
+                h: Math.abs(pt.y - dragStart.y)
+              };
+              setSlots((prev) => {
+                const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                next[activeSlot] = { ...prev[activeSlot], cropBox: nextCrop };
+                return next;
+              });
+            }}
+            onMouseUp={() => setIsDragging(false)}
+            onMouseLeave={() => setIsDragging(false)}
+            className="block max-h-[380px] w-full cursor-crosshair object-contain"
+          />
         </div>
-      )}
 
-      {manualOpen && (
-        <div className="mt-3 rounded-lg border border-slate-300 bg-[#F8FAFC] p-3">
-          <div className="mb-2 text-xs font-bold text-[#09090B]">
-            Manual / Reference Inspector <span className="font-mono-code font-normal text-slate-500">(MANUAL_INSPECTOR)</span>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <label className="text-xs">
-              <span className="font-semibold text-slate-600">NAFDAC / US NDC</span>
-              <input
-                type="text"
-                value={draft.nafdacRegNumber}
-                onChange={(e) => setDraft({ ...draft, nafdacRegNumber: e.target.value })}
-                className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 font-mono-code text-xs"
-              />
-            </label>
-            <label className="text-xs">
-              <span className="font-semibold text-slate-600">Brand Name</span>
-              <input
-                type="text"
-                value={draft.brandName}
-                onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
-                className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-              />
-            </label>
-            <label className="text-xs">
-              <span className="font-semibold text-slate-600">Active Ingredients (comma-separated)</span>
-              <input
-                type="text"
-                value={draft.genericIngredients.join(", ")}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    genericIngredients: e.target.value
-                      .split(",")
-                      .map((s) => s.trim())
-                      .filter(Boolean)
-                  })
-                }
-                className="mt-1 w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-              />
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              <label className="text-xs">
-                <span className="font-semibold text-slate-600">MFG</span>
-                <input
-                  type="text"
-                  value={draft.manufacturingDate ?? ""}
-                  onChange={(e) => setDraft({ ...draft, manufacturingDate: e.target.value })}
-                  className="mt-1 w-full rounded border border-slate-300 bg-white px-2 py-1.5 font-mono-code text-xs"
-                />
-              </label>
-              <label className="text-xs">
-                <span className="font-semibold text-slate-600">EXP</span>
-                <input
-                  type="text"
-                  value={draft.expiryDate}
-                  onChange={(e) => setDraft({ ...draft, expiryDate: e.target.value })}
-                  className="mt-1 w-full rounded border border-slate-300 bg-white px-2 py-1.5 font-mono-code text-xs"
-                />
-              </label>
-            </div>
-          </div>
-          <div className="mt-2.5 flex justify-end">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span className="inline-flex items-center gap-1.5 font-mono-code text-xs">
+            <Crop className="h-3.5 w-3.5 text-[#00B85C]" />
+            {currentSlot.img
+              ? currentSlot.cropBox && currentSlot.cropBox.w > 12
+                ? `ROI Crop: ${Math.round(currentSlot.cropBox.w)}×${Math.round(currentSlot.cropBox.h)} px`
+                : `${loadedCount > 1 ? "2 sides queued · " : ""}Full Frame ≤${maxFullFrameDim}px · ${currentSlot.label}`
+              : loadedCount > 0
+                ? `Side ${activeSlot + 1} empty · ${loadedCount} side loaded`
+                : "No pack image loaded yet"}
+          </span>
+          {currentSlot.cropBox && (
             <button
               type="button"
-              onClick={() => onRunManualInspect(draft)}
-              className="rounded-lg bg-[#09090B] px-3 py-1.5 text-xs font-bold text-white"
+              onClick={() =>
+                setSlots((prev) => {
+                  const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                  next[activeSlot] = { ...prev[activeSlot], cropBox: null };
+                  return next;
+                })
+              }
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#09090B] underline"
             >
-              Run Code Verification
+              <RotateCcw className="h-3 w-3" /> Reset Crop
             </button>
+          )}
+        </div>
+
+        {/* Primary Action Strip */}
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+          <button
+            type="button"
+            onClick={handleRunScan}
+            disabled={!anyImageLoaded || scanning}
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0038FF] px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-[#0029CC] disabled:opacity-45"
+          >
+            <Play className="h-3.5 w-3.5" />
+            {scanButtonLabel}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onRunManualInspect(draft)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50"
+          >
+            <FileSearch className="h-3.5 w-3.5" />
+            Verify Fields
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setManualOpen((v) => !v)}
+            className="px-2 text-xs font-semibold text-slate-600 underline hover:text-[#09090B]"
+          >
+            {manualOpen ? "Hide Fields" : "Edit Fields"}
+          </button>
+        </div>
+
+        {scanError && (
+          <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950">
+            <strong>Extraction Notice:</strong> {scanError}{" "}
+            <span className="text-amber-900">
+              Use <strong>Verify Fields</strong> to run the Code Guard directly.
+            </span>
+          </div>
+        )}
+
+        {manualOpen && (
+          <div className="mt-4 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3.5">
+            <div className="mb-2.5 text-xs font-bold text-[#09090B]">
+              Manual / Reference Inspector{" "}
+              <span className="font-mono-code font-normal text-slate-500">(MANUAL_INSPECTOR)</span>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="text-xs">
+                <span className="font-semibold text-slate-600">NAFDAC / US NDC</span>
+                <input
+                  type="text"
+                  value={draft.nafdacRegNumber}
+                  onChange={(e) => setDraft({ ...draft, nafdacRegNumber: e.target.value })}
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono-code text-xs"
+                />
+              </label>
+              <label className="text-xs">
+                <span className="font-semibold text-slate-600">Brand Name</span>
+                <input
+                  type="text"
+                  value={draft.brandName}
+                  onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </label>
+              <label className="text-xs">
+                <span className="font-semibold text-slate-600">
+                  Active Ingredients (comma-separated)
+                </span>
+                <input
+                  type="text"
+                  value={draft.genericIngredients.join(", ")}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      genericIngredients: e.target.value
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean)
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="text-xs">
+                  <span className="font-semibold text-slate-600">MFG</span>
+                  <input
+                    type="text"
+                    value={draft.manufacturingDate ?? ""}
+                    onChange={(e) => setDraft({ ...draft, manufacturingDate: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono-code text-xs"
+                  />
+                </label>
+                <label className="text-xs">
+                  <span className="font-semibold text-slate-600">EXP</span>
+                  <input
+                    type="text"
+                    value={draft.expiryDate}
+                    onChange={(e) => setDraft({ ...draft, expiryDate: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono-code text-xs"
+                  />
+                </label>
+              </div>
+            </div>
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => onRunManualInspect(draft)}
+                className="rounded-lg bg-[#09090B] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0038FF]"
+              >
+                Run Code Verification
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Right 5 Columns: Tabbed Pack Library + Instant Verdict Preview */}
+      <aside className="space-y-5 lg:col-span-5">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+              Pack Test Library
+            </h2>
+            <span className="font-mono-code text-xs text-slate-500">11 verified fixtures</span>
+          </div>
+
+          {/* 3 Clean Category Tabs */}
+          <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 text-xs font-bold">
+            {(
+              [
+                ["demos", `Demos (${samples.length})`],
+                ["blisters", `Blisters (${realBlisters.length})`],
+                ["cartons", `Cartons (${realCartons.length})`]
+              ] as const
+            ).map(([tabKey, tabLabel]) => {
+              const active = libraryTab === tabKey;
+              return (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => setLibraryTab(tabKey)}
+                  className={`rounded-md px-2 py-1.5 ${
+                    active
+                      ? "bg-[#09090B] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#09090B]"
+                  }`}
+                >
+                  {tabLabel}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Tab Pack List */}
+          <div className="mt-3 space-y-2">
+            {activeTabItems.map((pack) => {
+              const active = selectedSampleId === pack.id;
+              const isVerified = pack.expectedVerdict === "REGISTRY_VERIFIED";
+              const isCloned = pack.expectedVerdict === "CLONED_NUMBER_SUSPECTED";
+
+              const tagText = isCloned
+                ? "CLONED"
+                : isVerified
+                  ? "ACTIVE"
+                  : pack.lightingVariants
+                    ? "SHADE/SUN"
+                    : pack.secondaryImagePath
+                      ? "2 SIDES"
+                      : "EXPIRED";
+
+              const tagCls = isCloned
+                ? "bg-red-50 text-[#E60023] border-red-200"
+                : isVerified
+                  ? "bg-[#ECFDF5] text-[#065F46] border-[#00B85C]/30"
+                  : pack.lightingVariants
+                    ? "bg-sky-50 text-sky-900 border-sky-200"
+                    : "bg-amber-50 text-amber-900 border-amber-200";
+
+              return (
+                <button
+                  key={pack.id}
+                  type="button"
+                  onClick={() => handleSampleClick(pack)}
+                  className={`w-full rounded-lg border p-3 text-left transition ${
+                    active
+                      ? "border-[#0038FF] bg-blue-50/60 ring-1 ring-[#0038FF]"
+                      : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-xs font-extrabold text-[#09090B]">
+                      {pack.title}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded border px-1.5 py-0.5 font-mono-code text-[10px] font-bold ${tagCls}`}
+                    >
+                      {tagText}
+                    </span>
+                  </div>
+                  <div className="mt-1 truncate font-mono-code text-xs text-slate-500">
+                    {pack.subtitle}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
-      )}
-    </section>
+
+        {/* Instant Forensic Verdict Preview Card */}
+        {report && (
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+            <div className={`flex items-center justify-between gap-2 px-4 py-2.5 ${previewBadgeCls}`}>
+              <div className="flex min-w-0 items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span className="truncate text-xs font-extrabold">{report.headline}</span>
+              </div>
+              <span className="shrink-0 rounded bg-black/20 px-2 py-0.5 font-mono-code text-[11px] font-bold">
+                {report.verdict}
+              </span>
+            </div>
+
+            <div className="space-y-3 p-4 text-xs">
+              <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-100 bg-[#F8FAFC] p-2.5">
+                <div>
+                  <div className="text-[11px] text-slate-500">Reg / NDC</div>
+                  <div className="truncate font-mono-code font-bold text-[#09090B]">
+                    {report.normalizedReg.normalized || "Missing"}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-500">Claimed Brand</div>
+                  <div className="truncate font-bold text-[#09090B]">
+                    {activeExtraction.brandName || "—"}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-500">Expiry</div>
+                  <div className="truncate font-mono-code font-bold text-[#09090B]">
+                    {activeExtraction.expiryDate || "Not printed"}
+                  </div>
+                </div>
+              </div>
+
+              <p className="line-clamp-2 leading-relaxed text-slate-600">{report.summary}</p>
+
+              <button
+                type="button"
+                onClick={onOpenVerdict}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#09090B] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0038FF]"
+              >
+                Open Full Forensic Diff
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
   );
 }
