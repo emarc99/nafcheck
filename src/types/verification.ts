@@ -133,6 +133,7 @@ export interface InferenceTelemetry {
 export interface GroundingLink {
   title: string;
   uri: string;
+  placeId?: string;
 }
 
 export interface RecallSearchOutput {
@@ -151,6 +152,7 @@ export interface PharmacySearchOutput {
   provenance: ProvenanceTag;
   inferenceSource: InferenceSourceTag;
   latencyMs: number;
+  queryCoords?: { latitude: number; longitude: number };
   mapChunks: GroundingLink[];
   fallbackDirectories: Array<{
     name: string;

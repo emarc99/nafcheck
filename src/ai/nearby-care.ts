@@ -25,6 +25,7 @@ export async function findNearbyVerifiedPharmacies(params: {
       provenance: "OFFLINE_LOCAL_INDEX",
       inferenceSource: "LOCAL_DETERMINISTIC",
       latencyMs: Math.round(performance.now() - t0),
+      queryCoords: { latitude, longitude },
       mapChunks: [],
       fallbackDirectories: fallbackDirectory.directories,
       notice: simulateOffline
@@ -62,21 +63,23 @@ export async function findNearbyVerifiedPharmacies(params: {
     const grounding = result.response.candidates?.[0]?.groundingMetadata;
     const mapChunks: GroundingLink[] = (grounding?.groundingChunks ?? [])
       .map((chunk) => chunk.maps)
-      .filter((m): m is { uri?: string; title?: string; text?: string } => Boolean(m))
+      .filter((m): m is { uri?: string; title?: string; placeId?: string } => Boolean(m))
       .map((m) => ({
         title: m.title ?? "Google Maps Place",
-        uri: m.uri ?? "https://maps.google.com/"
+        uri: m.uri ?? "https://maps.google.com/",
+        placeId: m.placeId
       }));
 
     return {
-      summary: result.response.text().trim(),
+      summary: result.response.text().replace(/\*\*/g, "").trim(),
       provenance: "CLOUD_GROUNDED",
       inferenceSource: "IN_CLOUD",
       latencyMs: Math.round(performance.now() - t0),
+      queryCoords: { latitude, longitude },
       mapChunks,
       fallbackDirectories: fallbackDirectory.directories,
       notice:
-        "Google Maps Grounding links rendered directly (contextual Maps JS widgets shut down in Firebase SDK v13.0.0)."
+        "Google Maps Grounding place links & interactive map card (contextual Maps JS widget tokens were deprecated in Firebase SDK v13.0.0)."
     };
   } catch (err) {
     return {
@@ -85,6 +88,7 @@ export async function findNearbyVerifiedPharmacies(params: {
       provenance: "FREE_TIER_FALLBACK",
       inferenceSource: "LOCAL_DETERMINISTIC",
       latencyMs: Math.round(performance.now() - t0),
+      queryCoords: { latitude, longitude },
       mapChunks: [],
       fallbackDirectories: fallbackDirectory.directories,
       notice: `Maps Grounding fallback active (${err instanceof Error ? err.message : "billing/quota required"}).`

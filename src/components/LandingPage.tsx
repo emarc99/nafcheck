@@ -234,7 +234,7 @@ export function LandingPage({
                 "Ongoing FDA enforcement snapshots paired with NAFDAC & WHO portals"
               ],
               [
-                "12 Vetted Rules",
+                "13 Vetted Rules",
                 "Deterministic interaction checks with static EN, Pidgin & Yoruba alerts"
               ]
             ].map(([stat, desc]) => (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
 import type { PharmacySearchOutput } from "../types/verification";
 
@@ -16,7 +16,12 @@ const PRESET_COORDS = [
 
 export function PharmacyMapLinks({ output, loading, onFindPharmacies }: PharmacyMapLinksProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [selectedPlaceIdx, setSelectedPlaceIdx] = useState(0);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedPlaceIdx(0);
+  }, [output]);
 
   function handleLookup() {
     const preset = PRESET_COORDS[selectedIdx];
@@ -37,6 +42,15 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
       () => setGeoStatus("GPS denied; using selected hub.")
     );
   }
+
+  const isCloudGrounded = output?.provenance === "CLOUD_GROUNDED";
+  const focused = isCloudGrounded ? output.mapChunks[selectedPlaceIdx] ?? null : null;
+  const lat = output?.queryCoords?.latitude ?? PRESET_COORDS[selectedIdx].lat;
+  const lng = output?.queryCoords?.longitude ?? PRESET_COORDS[selectedIdx].lng;
+  const queryText = focused
+    ? `${focused.title} ${lat.toFixed(4)},${lng.toFixed(4)}`
+    : `pharmacy ${lat.toFixed(4)},${lng.toFixed(4)}`;
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(queryText)}&z=15&output=embed`;
 
   return (
     <div className="flex h-full flex-col justify-between gap-3">
@@ -81,20 +95,77 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
               {output.provenance} · {output.inferenceSource} · {output.latencyMs} ms
             </div>
 
+            {isCloudGrounded && (
+              <div className="overflow-hidden rounded-lg border-[1.5px] border-[#09090B] bg-white">
+                <div className="flex items-center justify-between gap-2 border-b border-[#09090B] bg-[#09090B] px-2.5 py-1.5 text-white">
+                  <span className="truncate font-mono-code text-xs font-bold">
+                    {focused?.title ?? "Grounded Area Map"}
+                  </span>
+                  {focused?.uri && (
+                    <a
+                      href={focused.uri}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1 font-mono-code text-xs font-bold text-blue-300 hover:text-white"
+                    >
+                      Open
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+                <iframe
+                  title="Grounded Pharmacy Map"
+                  src={mapEmbedUrl}
+                  className="h-44 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            )}
+
             {output.mapChunks.length > 0 && (
               <div className="space-y-1.5">
-                {output.mapChunks.slice(0, 4).map((chunk, i) => (
-                  <a
-                    key={`${chunk.uri}-${i}`}
-                    href={chunk.uri}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-[#09090B] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0038FF] hover:bg-blue-50"
-                  >
-                    <span className="truncate">{chunk.title}</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                ))}
+                {output.mapChunks.slice(0, 5).map((chunk, i) => {
+                  const selected = i === selectedPlaceIdx;
+                  return (
+                    <div
+                      key={`${chunk.placeId ?? chunk.uri}-${i}`}
+                      className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition ${
+                        selected
+                          ? "border-[#0038FF] bg-blue-50/70 ring-1 ring-[#0038FF]"
+                          : "border-[#09090B] bg-white hover:bg-slate-50"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPlaceIdx(i)}
+                        className="flex min-w-0 flex-1 items-center gap-1.5 text-left font-semibold text-[#09090B]"
+                      >
+                        <MapPin
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            selected ? "text-[#0038FF]" : "text-slate-500"
+                          }`}
+                        />
+                        <span className="truncate">{chunk.title}</span>
+                      </button>
+                      <a
+                        href={chunk.uri}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={`Open ${chunk.title} in Google Maps`}
+                        className="shrink-0 rounded p-1 text-[#0038FF] hover:bg-blue-100"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {output.summary && (
+              <div className="max-h-24 overflow-auto whitespace-pre-line rounded-lg border border-slate-200 bg-[#F8FAFC] p-2.5 text-xs leading-relaxed text-slate-700">
+                {output.summary}
               </div>
             )}
 
@@ -115,13 +186,13 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
           </div>
         ) : (
           <div className="mt-4 rounded-lg border border-dashed border-slate-300 bg-[#F8FAFC] p-3 text-xs text-slate-500">
-            Informational licensed-pharmacy verification only (not emergency triage). Uses raw <span className="font-mono-code">groundingChunks</span> Maps links + official PCN/NAFDAC directories.
+            Informational licensed-pharmacy verification only (not emergency triage). Uses Google Maps Grounding place cards + interactive map embed online, and official PCN/NAFDAC directories offline.
           </div>
         )}
       </div>
 
       <div className="border-t border-slate-200 pt-2 font-mono-code text-xs text-slate-500">
-        Data © Google Maps · Informational pharmacy lookup only
+        {output?.notice ? `${output.notice} · ` : ""}Data © Google Maps · Informational pharmacy lookup only
       </div>
     </div>
   );
