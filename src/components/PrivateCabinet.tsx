@@ -51,24 +51,33 @@ export function PrivateCabinet({
   return (
     <div className="grid items-start gap-6 lg:grid-cols-12">
       {/* Left 5 Columns: Local IndexedDB Meds & Allergies Vault */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5">
+      <section className="nc-card p-5 lg:col-span-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
-            <Lock className="h-4 w-4 text-[#00B85C]" />
+          <h2
+            className="flex items-center gap-1.5 text-sm font-semibold tracking-tight"
+            style={{ color: "var(--ink)" }}
+          >
+            <Lock className="h-4 w-4" style={{ color: "var(--ok)" }} />
             Personal Health Vault
           </h2>
-          <span className="rounded bg-[#09090B] px-2.5 py-0.5 font-mono-code text-xs font-bold text-[#00E676]">
+          <span
+            className="rounded-full px-2.5 py-0.5 font-mono-code text-xs font-semibold"
+            style={{ background: "var(--ok-soft)", color: "var(--ok)" }}
+          >
             ONLY_ON_DEVICE · 0 KB
           </span>
         </div>
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+        <p className="mt-1.5 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
           Your personal medications and allergies stay strictly inside browser IndexedDB — never
           uploaded to Cloud Gemini or Firestore.
         </p>
 
         {/* Quick-Add Presets */}
         <div className="mt-4">
-          <div className="mb-1.5 font-mono-code text-[11px] font-bold uppercase text-slate-400">
+          <div
+            className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase"
+            style={{ color: "var(--ink-muted)" }}
+          >
             Quick Presets
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -77,9 +86,9 @@ export function PrivateCabinet({
                 key={preset.name}
                 type="button"
                 onClick={() => onAddItem(preset)}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-[#09090B] transition hover:border-[#09090B]"
+                className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 text-xs"
               >
-                <Plus className="h-3 w-3 text-[#00B85C]" />
+                <Plus className="h-3 w-3" style={{ color: "var(--ok)" }} />
                 {preset.name}
               </button>
             ))}
@@ -93,36 +102,37 @@ export function PrivateCabinet({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Add med or allergy…"
-            className="min-w-[140px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs"
+            className="nc-input min-w-[140px] flex-1 px-3 py-2 text-xs"
           />
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as CabinetItem["kind"])}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+            className="nc-input px-2.5 py-2 text-xs"
           >
             <option value="medication">Med</option>
             <option value="allergy">Allergy</option>
             <option value="condition">Cond.</option>
           </select>
-          <button
-            type="submit"
-            className="rounded-lg bg-[#09090B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#0038FF]"
-          >
+          <button type="submit" className="nc-btn-primary cursor-pointer px-4 py-2 text-xs">
             Add
           </button>
         </form>
 
         {/* Saved Items List */}
-        <div className="mt-4 border-t border-slate-100 pt-4">
+        <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--line)" }}>
           <div className="mb-2 flex items-center justify-between">
-            <span className="font-mono-code text-[11px] font-bold uppercase text-slate-500">
+            <span
+              className="font-mono-code text-[11px] font-semibold uppercase"
+              style={{ color: "var(--ink-muted)" }}
+            >
               Stored Locally ({cabinetItems.length})
             </span>
             {cabinetItems.length > 0 && (
               <button
                 type="button"
                 onClick={onClearAll}
-                className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#E60023]"
+                className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold"
+                style={{ color: "var(--danger)" }}
               >
                 <Trash2 className="h-3 w-3" /> Wipe All
               </button>
@@ -131,20 +141,26 @@ export function PrivateCabinet({
 
           <div className="flex flex-wrap items-center gap-1.5">
             {cabinetItems.length === 0 ? (
-              <span className="text-xs text-slate-400">
+              <span className="text-xs" style={{ color: "var(--ink-muted)" }}>
                 Empty cabinet — add Warfarin 5mg, Azithromycin 500mg, or Penicillin allergy to test.
               </span>
             ) : (
               cabinetItems.map((item) => (
                 <span
                   key={item.id}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-[#09090B]"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+                  style={{
+                    background: "var(--surface-alt)",
+                    border: "1px solid var(--line)",
+                    color: "var(--ink)"
+                  }}
                 >
                   <span>{item.name}</span>
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
-                    className="text-slate-400 hover:text-[#E60023]"
+                    className="cursor-pointer font-bold"
+                    style={{ color: "var(--ink-muted)" }}
                     aria-label={`Remove ${item.name}`}
                   >
                     ×
@@ -157,56 +173,81 @@ export function PrivateCabinet({
       </section>
 
       {/* Right 7 Columns: On-Device Screening Controls & Multilingual Safety Cards */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <section className="nc-card p-5 lg:col-span-7">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 pb-4"
+          style={{ borderBottom: "1px solid var(--line)" }}
+        >
           <div>
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+            <h2 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
               Local Interaction Screening (INT-001 – INT-013)
             </h2>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
               {activeBrandName
                 ? `Comparing against scanned medicine: ${activeBrandName}`
                 : "Select or scan a pack first to populate active ingredients."}
             </p>
           </div>
 
-          <div className="inline-flex overflow-hidden rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs font-bold">
+          <div
+            className="inline-flex rounded-full p-1 text-xs"
+            style={{ background: "var(--surface-alt)", border: "1px solid var(--line)" }}
+          >
             {(
               [
                 ["en", "EN"],
                 ["pcm", "Pidgin"],
                 ["yo", "Yoruba"]
               ] as const
-            ).map(([code, label]) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`rounded-md px-3 py-1 transition ${
-                  lang === code ? "bg-[#09090B] text-white shadow-xs" : "text-slate-700 hover:text-[#09090B]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            ).map(([code, label]) => {
+              const active = lang === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className="cursor-pointer rounded-full px-3 py-1 transition-colors"
+                  style={{
+                    background: active ? "var(--surface)" : "transparent",
+                    color: active ? "var(--ink)" : "var(--ink-muted)",
+                    fontWeight: active ? 600 : 500,
+                    border: active ? "1px solid var(--line)" : "1px solid transparent"
+                  }}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Active Pack Ingredients + Run CTA */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3">
+        <div className="nc-card-alt mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono-code text-xs font-bold text-slate-500">Pack Actives:</span>
+            <span
+              className="font-mono-code text-xs font-semibold"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              Pack Actives:
+            </span>
             {extractedIngredients.length > 0 ? (
               extractedIngredients.map((ing) => (
                 <span
                   key={ing}
-                  className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 font-mono-code text-xs font-bold text-[#09090B]"
+                  className="rounded-full px-2.5 py-0.5 font-mono-code text-xs font-semibold"
+                  style={{
+                    background: "var(--surface)",
+                    border: "1px solid var(--line)",
+                    color: "var(--ink)"
+                  }}
                 >
                   {ing}
                 </span>
               ))
             ) : (
-              <span className="text-xs text-slate-500">None extracted yet</span>
+              <span className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                None extracted yet
+              </span>
             )}
           </div>
 
@@ -215,7 +256,8 @@ export function PrivateCabinet({
               type="button"
               onClick={onRunPrivacyCheck}
               disabled={checking}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B85C] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#059669] disabled:opacity-45"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90 disabled:opacity-45"
+              style={{ background: "var(--ok)", color: "var(--pop-contrast)" }}
             >
               <ShieldAlert className="h-3.5 w-3.5" />
               {checking ? "Checking Locally…" : "Check Interactions (0 KB)"}
@@ -225,7 +267,7 @@ export function PrivateCabinet({
               <button
                 type="button"
                 onClick={onOpenScanner}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09090B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0038FF]"
+                className="nc-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Pick Pack to Check
@@ -237,8 +279,11 @@ export function PrivateCabinet({
         {/* Output Area */}
         {guardOutput ? (
           <div className="mt-4 space-y-3">
-            <div className="rounded-lg border border-slate-200 bg-[#F8FAFC] p-3.5 text-xs text-[#09090B]">
-              <div className="mb-1.5 flex items-center justify-between font-mono-code text-xs text-slate-500">
+            <div className="nc-card-alt p-3.5 text-xs" style={{ color: "var(--ink)" }}>
+              <div
+                className="mb-1.5 flex items-center justify-between font-mono-code text-xs"
+                style={{ color: "var(--ink-muted)" }}
+              >
                 <span>{guardOutput.telemetry.inferenceSource} · Canonical Summary</span>
                 <span>0 KB cloud data · {guardOutput.telemetry.latencyMs} ms</span>
               </div>
@@ -246,7 +291,14 @@ export function PrivateCabinet({
             </div>
 
             {guardOutput.matches.length === 0 ? (
-              <div className="rounded-lg border border-[#00B85C]/30 bg-[#ECFDF5] p-3.5 text-xs font-semibold text-[#065F46]">
+              <div
+                className="rounded-xl p-3.5 text-xs font-semibold"
+                style={{
+                  background: "var(--ok-soft)",
+                  border: "1px solid var(--ok)",
+                  color: "var(--ok)"
+                }}
+              >
                 No known major/moderate interactions matched between these active ingredients and
                 your stored cabinet items in the vetted 13-rule matrix.
               </div>
@@ -258,34 +310,58 @@ export function PrivateCabinet({
                     : lang === "yo"
                       ? match.yorubaWarning
                       : match.englishWarning;
+                const isMajor = match.severity === "major";
 
                 return (
                   <div
                     key={`${match.ruleId}-${match.matchedCabinetItem}`}
-                    className={`rounded-lg border p-3.5 text-xs ${
-                      match.severity === "major"
-                        ? "border-red-300 bg-red-50 text-red-950"
-                        : "border-amber-300 bg-amber-50 text-amber-950"
-                    }`}
+                    className="rounded-xl p-4 text-xs"
+                    style={{
+                      background: isMajor ? "var(--danger-soft)" : "var(--warn-soft)",
+                      border: `1px solid ${isMajor ? "var(--danger)" : "var(--warn)"}`,
+                      color: "var(--ink)"
+                    }}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-extrabold">
-                      <span className="text-sm">{match.title}</span>
-                      <span className="rounded bg-white px-2 py-0.5 font-mono-code text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-semibold">
+                      <span className="text-sm" style={{ color: isMajor ? "var(--danger)" : "var(--warn)" }}>
+                        {match.title}
+                      </span>
+                      <span
+                        className="rounded-full px-2.5 py-0.5 font-mono-code text-xs"
+                        style={{
+                          background: "var(--surface)",
+                          border: "1px solid var(--line)",
+                          color: "var(--ink)"
+                        }}
+                      >
                         {match.ruleId} · {lang.toUpperCase()}
                       </span>
                     </div>
                     <p className="mt-2 leading-relaxed sm:text-sm">{localizedText}</p>
-                    <div className="mt-2 font-mono-code text-[11px] opacity-80">{match.citation}</div>
+                    <div
+                      className="mt-2 font-mono-code text-[11px]"
+                      style={{ color: "var(--ink-muted)" }}
+                    >
+                      {match.citation}
+                    </div>
                   </div>
                 );
               })
             )}
           </div>
         ) : (
-          <div className="mt-4 rounded-lg border border-dashed border-slate-300 bg-[#F8FAFC] p-6 text-center text-xs text-slate-500">
+          <div
+            className="mt-4 rounded-xl p-6 text-center text-xs"
+            style={{
+              background: "var(--surface-alt)",
+              border: "1px dashed var(--line)",
+              color: "var(--ink-muted)"
+            }}
+          >
             Add medications or allergies on the left, then click{" "}
-            <strong>Check Interactions (0 KB)</strong> to run on-device clinical screening with static
-            English, Nigerian Pidgin, or Yoruba safety alerts.
+            <strong style={{ color: "var(--ink)" }}>Check Interactions (0 KB)</strong> to run
+            on-device clinical screening with static English, Nigerian Pidgin, or Yoruba safety
+            alerts.
           </div>
         )}
       </section>

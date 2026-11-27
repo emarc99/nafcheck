@@ -55,12 +55,12 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
   return (
     <div className="space-y-5">
       {/* Top Query Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="nc-card flex flex-wrap items-center justify-between gap-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={selectedIdx}
             onChange={(e) => setSelectedIdx(Number(e.target.value))}
-            className="min-w-[240px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-[#09090B]"
+            className="nc-input min-w-[240px] px-3 py-2 text-xs font-medium"
           >
             {PRESET_COORDS.map((c, idx) => (
               <option key={c.label} value={idx}>
@@ -72,7 +72,7 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
           <button
             type="button"
             onClick={handleBrowserGps}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50"
+            className="nc-btn-secondary cursor-pointer px-3.5 py-2 text-xs"
           >
             Use GPS
           </button>
@@ -81,14 +81,17 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
             type="button"
             onClick={handleLookup}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#0029CC] disabled:opacity-45"
+            className="nc-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs disabled:opacity-45"
           >
             <MapPin className="h-3.5 w-3.5" />
             {loading ? "Searching Pharmacies…" : "Find Verified Pharmacies"}
           </button>
         </div>
 
-        <div className="flex items-center gap-2 font-mono-code text-xs text-slate-500">
+        <div
+          className="flex items-center gap-2 font-mono-code text-xs"
+          style={{ color: "var(--ink-muted)" }}
+        >
           {geoStatus && <span>{geoStatus} ·</span>}
           <span>Data © Google Maps · Informational lookup only</span>
         </div>
@@ -96,12 +99,21 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
 
       {output ? (
         <div className="grid items-start gap-6 lg:grid-cols-12">
-          {/* Left 7 Columns: Spacious Interactive Embedded Google Map + Summary */}
+          {/* Left 7 Columns: Interactive Embedded Google Map (Strict CLOUD_GROUNDED) + Summary */}
           <div className="space-y-4 lg:col-span-7">
             {isCloudGrounded ? (
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div className="flex items-center justify-between gap-2 bg-[#09090B] px-4 py-2.5 text-white">
-                  <span className="truncate font-mono-code text-xs font-bold">
+              <div className="nc-card overflow-hidden">
+                <div
+                  className="flex items-center justify-between gap-2 px-4 py-2.5"
+                  style={{
+                    background: "var(--surface-alt)",
+                    borderBottom: "1px solid var(--line)"
+                  }}
+                >
+                  <span
+                    className="truncate font-mono-code text-xs font-semibold"
+                    style={{ color: "var(--ink)" }}
+                  >
                     {focused?.title ?? "Grounded Area Map"}
                   </span>
                   {focused?.uri && (
@@ -109,7 +121,8 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
                       href={focused.uri}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 font-mono-code text-xs font-bold text-blue-300 hover:text-white"
+                      className="inline-flex shrink-0 items-center gap-1 font-mono-code text-xs font-semibold underline"
+                      style={{ color: "var(--pop)" }}
                     >
                       Open in Maps
                       <ExternalLink className="h-3 w-3" />
@@ -125,8 +138,15 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
                 />
               </div>
             ) : (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-xs text-amber-950">
-                <div className="font-mono-code font-bold uppercase">
+              <div
+                className="rounded-xl p-5 text-xs"
+                style={{
+                  background: "var(--warn-soft)",
+                  border: "1px solid var(--warn)",
+                  color: "var(--ink)"
+                }}
+              >
+                <div className="font-mono-code font-semibold uppercase" style={{ color: "var(--warn)" }}>
                   {output.provenance} · {output.inferenceSource} · {output.latencyMs} ms
                 </div>
                 <p className="mt-1.5 leading-relaxed">
@@ -137,11 +157,17 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
             )}
 
             {output.summary && (
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                <div className="mb-1.5 font-mono-code text-[11px] font-bold uppercase text-slate-400">
+              <div className="nc-card p-4">
+                <div
+                  className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase"
+                  style={{ color: "var(--ink-muted)" }}
+                >
                   {output.provenance} · {output.inferenceSource} · {output.latencyMs} ms
                 </div>
-                <div className="max-h-40 overflow-auto whitespace-pre-line text-xs leading-relaxed text-slate-700">
+                <div
+                  className="max-h-40 overflow-auto whitespace-pre-line text-xs leading-relaxed"
+                  style={{ color: "var(--ink)" }}
+                >
                   {output.summary}
                 </div>
               </div>
@@ -151,8 +177,11 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
           {/* Right 5 Columns: Clickable Pharmacy Place Cards + Official Regulators */}
           <div className="space-y-4 lg:col-span-5">
             {output.mapChunks.length > 0 && (
-              <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-                <h3 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#09090B]">
+              <div className="nc-card p-4">
+                <h3
+                  className="mb-3 font-mono-code text-xs font-semibold uppercase tracking-wider"
+                  style={{ color: "var(--ink-muted)" }}
+                >
                   Grounded Pharmacies ({Math.min(5, output.mapChunks.length)}) — Click to Focus Map
                 </h3>
                 <div className="space-y-2">
@@ -161,21 +190,21 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
                     return (
                       <div
                         key={`${chunk.placeId ?? chunk.uri}-${i}`}
-                        className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs transition ${
-                          selected
-                            ? "border-[#0038FF] bg-blue-50/70 ring-1 ring-[#0038FF]"
-                            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
-                        }`}
+                        className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs transition-colors"
+                        style={{
+                          background: selected ? "var(--pop-soft)" : "var(--surface-alt)",
+                          border: `1px solid ${selected ? "var(--pop)" : "var(--line)"}`
+                        }}
                       >
                         <button
                           type="button"
                           onClick={() => setSelectedPlaceIdx(i)}
-                          className="flex min-w-0 flex-1 items-center gap-2 text-left font-bold text-[#09090B]"
+                          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left font-semibold"
+                          style={{ color: "var(--ink)" }}
                         >
                           <MapPin
-                            className={`h-3.5 w-3.5 shrink-0 ${
-                              selected ? "text-[#0038FF]" : "text-slate-400"
-                            }`}
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: selected ? "var(--pop)" : "var(--ink-muted)" }}
                           />
                           <span className="truncate">{chunk.title}</span>
                         </button>
@@ -184,7 +213,8 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
                           target="_blank"
                           rel="noreferrer"
                           title={`Open ${chunk.title} in Google Maps`}
-                          className="shrink-0 rounded p-1 text-[#0038FF] hover:bg-blue-100"
+                          className="shrink-0 rounded-full p-1"
+                          style={{ color: "var(--pop)" }}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -195,8 +225,11 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
               </div>
             )}
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-              <h3 className="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            <div className="nc-card p-4">
+              <h3
+                className="mb-2.5 font-mono-code text-xs font-semibold uppercase tracking-wider"
+                style={{ color: "var(--ink-muted)" }}
+              >
                 Official Regulatory Pharmacy Directories
               </h3>
               <div className="grid gap-2">
@@ -206,15 +239,22 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
                     href={dir.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs text-[#09090B] transition hover:border-[#09090B]"
+                    className="nc-card-alt flex items-center justify-between px-3 py-2 text-xs transition-opacity hover:opacity-85"
+                    style={{ color: "var(--ink)" }}
                   >
                     <span className="truncate font-semibold">{dir.name}</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                    <ExternalLink
+                      className="h-3.5 w-3.5 shrink-0"
+                      style={{ color: "var(--ink-muted)" }}
+                    />
                   </a>
                 ))}
               </div>
               {output.notice && (
-                <div className="mt-3 border-t border-slate-100 pt-2.5 font-mono-code text-[11px] text-slate-500">
+                <div
+                  className="mt-3 pt-2.5 font-mono-code text-[11px]"
+                  style={{ borderTop: "1px solid var(--line)", color: "var(--ink-muted)" }}
+                >
                   {output.notice}
                 </div>
               )}
@@ -222,10 +262,14 @@ export function PharmacyMapLinks({ output, loading, onFindPharmacies }: Pharmacy
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
-          Choose a hub or click <strong>Use GPS</strong> + <strong>Find Verified Pharmacies</strong>{" "}
-          to query Google Maps Grounding (`groundingChunks`) and display an interactive pharmacy map
-          card alongside PCN/NAFDAC directories.
+        <div
+          className="nc-card p-8 text-center text-xs"
+          style={{ borderStyle: "dashed", color: "var(--ink-muted)" }}
+        >
+          Choose a hub or click <strong style={{ color: "var(--ink)" }}>Use GPS</strong> +{" "}
+          <strong style={{ color: "var(--ink)" }}>Find Verified Pharmacies</strong> to query Google
+          Maps Grounding (<code>groundingChunks</code>) and display an interactive pharmacy map card
+          alongside PCN/NAFDAC directories.
         </div>
       )}
     </div>

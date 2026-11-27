@@ -453,29 +453,32 @@ export function ScannerView({
         ? realCartons
         : samples;
 
-  const previewBadgeCls =
-    report?.verdict === "CLONED_NUMBER_SUSPECTED"
-      ? "bg-[#E60023] text-white"
-      : report?.verdict === "REGISTRY_VERIFIED"
-        ? "bg-[#00B85C] text-white"
-        : "bg-amber-600 text-white";
+  const verdictStyle = (() => {
+    if (report?.verdict === "CLONED_NUMBER_SUSPECTED" || report?.verdict === "FORMAT_INVALID") {
+      return { bg: "var(--danger-soft)", color: "var(--danger)" };
+    }
+    if (report?.verdict === "REGISTRY_VERIFIED") {
+      return { bg: "var(--ok-soft)", color: "var(--ok)" };
+    }
+    return { bg: "var(--warn-soft)", color: "var(--warn)" };
+  })();
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-12">
       {/* Left 7 Columns: Optical Pack Scanner Workstation */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
+      <section className="nc-card p-5 lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+            <h2 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
               Optical Inspection Stage
             </h2>
-            <p className="mt-0.5 text-xs text-slate-600">
+            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
               Scan 1 or 2 sides, rotate upright, or drag tight around tiny NAFDAC/EXP stamps.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50">
+            <label className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs">
               <Upload className="h-3.5 w-3.5" />
               Upload
               <input
@@ -491,7 +494,7 @@ export function ScannerView({
               onClick={rotateActiveSlot}
               disabled={!currentSlot.img}
               title="Rotate current panel 90° clockwise"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50 disabled:opacity-40"
+              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-40"
             >
               <RotateCw className="h-3.5 w-3.5" />
               Rotate 90°
@@ -501,7 +504,7 @@ export function ScannerView({
               <button
                 type="button"
                 onClick={startCamera}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50"
+                className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs"
               >
                 <Camera className="h-3.5 w-3.5" />
                 Webcam
@@ -510,7 +513,12 @@ export function ScannerView({
               <button
                 type="button"
                 onClick={stopCamera}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E60023] bg-red-50 px-3 py-1.5 text-xs font-bold text-[#E60023]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
+                style={{
+                  background: "var(--danger-soft)",
+                  border: "1px solid var(--danger)",
+                  color: "var(--danger)"
+                }}
               >
                 <StopCircle className="h-3.5 w-3.5" />
                 Stop Camera
@@ -520,19 +528,30 @@ export function ScannerView({
         </div>
 
         {cameraError && (
-          <div className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-900">
+          <div
+            className="mt-3 rounded-xl px-3 py-2 text-xs"
+            style={{
+              background: "var(--danger-soft)",
+              border: "1px solid var(--danger)",
+              color: "var(--danger)"
+            }}
+          >
             {cameraError}
           </div>
         )}
 
         {cameraActive && (
-          <div className="mt-3 overflow-hidden rounded-lg border border-slate-300 bg-[#09090B] p-2">
+          <div
+            className="mt-3 overflow-hidden rounded-xl bg-[#09090B] p-2"
+            style={{ border: "1px solid var(--line)" }}
+          >
             <video ref={videoRef} className="max-h-72 w-full rounded object-contain" muted playsInline />
             <div className="mt-2 flex justify-end">
               <button
                 type="button"
                 onClick={captureWebcamFrame}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B85C] px-3 py-1.5 text-xs font-bold text-white"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+                style={{ background: "var(--ok)", color: "var(--pop-contrast)" }}
               >
                 <Camera className="h-3.5 w-3.5" />
                 Capture Frame
@@ -543,40 +562,57 @@ export function ScannerView({
 
         {/* Foil Lighting Switcher (Diffused Shade vs Direct Sunlight Glare) */}
         {activePackSpec?.lightingVariants && (
-          <div className="mt-3 rounded-lg border border-slate-200 bg-[#F8FAFC] p-2.5">
+          <div className="nc-card-alt mt-3 p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#09090B]">
-                <Sun className="h-3.5 w-3.5 text-amber-500" />
+              <span
+                className="inline-flex items-center gap-1.5 text-xs font-semibold"
+                style={{ color: "var(--ink)" }}
+              >
+                <Sun className="h-3.5 w-3.5" style={{ color: "var(--warn)" }} />
                 Foil Lighting Condition
               </span>
-              <div className="inline-flex overflow-hidden rounded-lg border border-slate-300 bg-white p-0.5 text-xs font-bold">
+              <div
+                className="inline-flex rounded-full p-0.5 text-xs"
+                style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+              >
                 <button
                   type="button"
                   onClick={() => handleSwitchLighting("shade")}
-                  className={`rounded-md px-2.5 py-1 transition ${
-                    lightingCondition === "shade"
-                      ? "bg-[#09090B] text-white"
-                      : "text-slate-700 hover:text-[#09090B]"
-                  }`}
+                  className="cursor-pointer rounded-full px-3 py-1 transition-colors"
+                  style={{
+                    background: lightingCondition === "shade" ? "var(--pop)" : "transparent",
+                    color: lightingCondition === "shade" ? "var(--pop-contrast)" : "var(--ink-muted)",
+                    fontWeight: lightingCondition === "shade" ? 600 : 500
+                  }}
                 >
                   Diffused Shade
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSwitchLighting("sunlight")}
-                  className={`rounded-md px-2.5 py-1 transition ${
-                    lightingCondition === "sunlight"
-                      ? "bg-amber-500 text-white"
-                      : "text-slate-700 hover:text-[#09090B]"
-                  }`}
+                  className="cursor-pointer rounded-full px-3 py-1 transition-colors"
+                  style={{
+                    background: lightingCondition === "sunlight" ? "var(--warn)" : "transparent",
+                    color:
+                      lightingCondition === "sunlight" ? "var(--pop-contrast)" : "var(--ink-muted)",
+                    fontWeight: lightingCondition === "sunlight" ? 600 : 500
+                  }}
                 >
                   Direct Sunlight (Glare)
                 </button>
               </div>
             </div>
             {lightingCondition === "sunlight" && (
-              <div className="mt-2 rounded border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-950">
-                Direct sunlight creates specular foil glare — compare with Diffused Shade or drag a tight crop box around NAFDAC Reg No.
+              <div
+                className="mt-2 rounded-lg px-2.5 py-1.5 text-xs"
+                style={{
+                  background: "var(--warn-soft)",
+                  border: "1px solid var(--warn)",
+                  color: "var(--ink)"
+                }}
+              >
+                Direct sunlight creates specular foil glare — compare with Diffused Shade or drag a
+                tight crop box around NAFDAC Reg No.
               </div>
             )}
           </div>
@@ -590,21 +626,21 @@ export function ScannerView({
             return (
               <div
                 key={idx}
-                className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs font-bold transition ${
-                  isActive
-                    ? "border-[#0038FF] bg-blue-50/70 text-[#09090B]"
-                    : "border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-slate-300"
-                }`}
+                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors"
+                style={{
+                  background: isActive ? "var(--pop-soft)" : "var(--surface-alt)",
+                  border: `1px solid ${isActive ? "var(--pop)" : "var(--line)"}`,
+                  color: isActive ? "var(--ink)" : "var(--ink-muted)"
+                }}
               >
                 <button
                   type="button"
                   onClick={() => setActiveSlot(idx)}
-                  className="flex flex-1 items-center gap-2 text-left"
+                  className="flex flex-1 cursor-pointer items-center gap-2 text-left"
                 >
                   <span
-                    className={`inline-block h-2 w-2 shrink-0 rounded-full ${
-                      loaded ? "bg-[#00B85C]" : "bg-slate-300"
-                    }`}
+                    className="inline-block h-2 w-2 shrink-0 rounded-full"
+                    style={{ background: loaded ? "var(--ok)" : "var(--line)" }}
                   />
                   <span className="truncate">{SLOT_TITLES[idx]}</span>
                 </button>
@@ -616,7 +652,8 @@ export function ScannerView({
                       setActiveSlot(0);
                     }}
                     title="Remove Side 2 photo"
-                    className="ml-1 rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-[#09090B]"
+                    className="ml-1 cursor-pointer rounded-full p-0.5"
+                    style={{ color: "var(--ink-muted)" }}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -626,8 +663,11 @@ export function ScannerView({
           })}
         </div>
 
-        {/* Inspection Canvas */}
-        <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-300 bg-[#09090B]">
+        {/* Darkroom Optical Inspection Canvas */}
+        <div
+          className="mt-2.5 overflow-hidden rounded-xl bg-[#09090B]"
+          style={{ border: "1px solid var(--line)" }}
+        >
           <canvas
             ref={canvasRef}
             onMouseDown={(e) => {
@@ -637,7 +677,10 @@ export function ScannerView({
               setDragStart(pt);
               setSlots((prev) => {
                 const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-                next[activeSlot] = { ...prev[activeSlot], cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 } };
+                next[activeSlot] = {
+                  ...prev[activeSlot],
+                  cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 }
+                };
                 return next;
               });
             }}
@@ -662,9 +705,12 @@ export function ScannerView({
           />
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div
+          className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs"
+          style={{ color: "var(--ink-muted)" }}
+        >
           <span className="inline-flex items-center gap-1.5 font-mono-code text-xs">
-            <Crop className="h-3.5 w-3.5 text-[#00B85C]" />
+            <Crop className="h-3.5 w-3.5" style={{ color: "var(--ok)" }} />
             {currentSlot.img
               ? currentSlot.cropBox && currentSlot.cropBox.w > 12
                 ? `ROI Crop: ${Math.round(currentSlot.cropBox.w)}×${Math.round(currentSlot.cropBox.h)} px`
@@ -683,7 +729,8 @@ export function ScannerView({
                   return next;
                 })
               }
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#09090B] underline"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold underline"
+              style={{ color: "var(--ink)" }}
             >
               <RotateCcw className="h-3 w-3" /> Reset Crop
             </button>
@@ -691,12 +738,15 @@ export function ScannerView({
         </div>
 
         {/* Primary Action Strip */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+        <div
+          className="mt-4 flex flex-wrap items-center gap-2 pt-4"
+          style={{ borderTop: "1px solid var(--line)" }}
+        >
           <button
             type="button"
             onClick={handleRunScan}
             disabled={!anyImageLoaded || scanning}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0038FF] px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-[#0029CC] disabled:opacity-45"
+            className="nc-btn-primary inline-flex flex-1 cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-xs disabled:opacity-45"
           >
             <Play className="h-3.5 w-3.5" />
             {scanButtonLabel}
@@ -705,7 +755,7 @@ export function ScannerView({
           <button
             type="button"
             onClick={() => onRunManualInspect(draft)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-[#09090B] transition hover:border-[#09090B] hover:bg-slate-50"
+            className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2.5 text-xs"
           >
             <FileSearch className="h-3.5 w-3.5" />
             Verify Fields
@@ -714,48 +764,60 @@ export function ScannerView({
           <button
             type="button"
             onClick={() => setManualOpen((v) => !v)}
-            className="px-2 text-xs font-semibold text-slate-600 underline hover:text-[#09090B]"
+            className="cursor-pointer px-2 text-xs font-semibold underline"
+            style={{ color: "var(--ink-muted)" }}
           >
             {manualOpen ? "Hide Fields" : "Edit Fields"}
           </button>
         </div>
 
         {scanError && (
-          <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950">
-            <strong>Extraction Notice:</strong> {scanError}{" "}
-            <span className="text-amber-900">
-              Use <strong>Verify Fields</strong> to run the Code Guard directly.
-            </span>
+          <div
+            className="mt-3 rounded-xl px-3.5 py-2.5 text-xs"
+            style={{
+              background: "var(--warn-soft)",
+              border: "1px solid var(--warn)",
+              color: "var(--ink)"
+            }}
+          >
+            <strong>Extraction Notice:</strong> {scanError} Use <strong>Verify Fields</strong> to
+            run the Code Guard directly.
           </div>
         )}
 
         {manualOpen && (
-          <div className="mt-4 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3.5">
-            <div className="mb-2.5 text-xs font-bold text-[#09090B]">
+          <div className="nc-card-alt mt-4 p-4">
+            <div className="mb-2.5 text-xs font-semibold" style={{ color: "var(--ink)" }}>
               Manual / Reference Inspector{" "}
-              <span className="font-mono-code font-normal text-slate-500">(MANUAL_INSPECTOR)</span>
+              <span className="font-mono-code font-normal" style={{ color: "var(--ink-muted)" }}>
+                (MANUAL_INSPECTOR)
+              </span>
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
               <label className="text-xs">
-                <span className="font-semibold text-slate-600">NAFDAC / US NDC</span>
+                <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
+                  NAFDAC / US NDC
+                </span>
                 <input
                   type="text"
                   value={draft.nafdacRegNumber}
                   onChange={(e) => setDraft({ ...draft, nafdacRegNumber: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono-code text-xs"
+                  className="nc-input mt-1 w-full px-2.5 py-1.5 font-mono-code text-xs"
                 />
               </label>
               <label className="text-xs">
-                <span className="font-semibold text-slate-600">Brand Name</span>
+                <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
+                  Brand Name
+                </span>
                 <input
                   type="text"
                   value={draft.brandName}
                   onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="nc-input mt-1 w-full px-2.5 py-1.5 text-xs"
                 />
               </label>
               <label className="text-xs">
-                <span className="font-semibold text-slate-600">
+                <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
                   Active Ingredients (comma-separated)
                 </span>
                 <input
@@ -770,26 +832,30 @@ export function ScannerView({
                         .filter(Boolean)
                     })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="nc-input mt-1 w-full px-2.5 py-1.5 text-xs"
                 />
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <label className="text-xs">
-                  <span className="font-semibold text-slate-600">MFG</span>
+                  <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
+                    MFG
+                  </span>
                   <input
                     type="text"
                     value={draft.manufacturingDate ?? ""}
                     onChange={(e) => setDraft({ ...draft, manufacturingDate: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono-code text-xs"
+                    className="nc-input mt-1 w-full px-2 py-1.5 font-mono-code text-xs"
                   />
                 </label>
                 <label className="text-xs">
-                  <span className="font-semibold text-slate-600">EXP</span>
+                  <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
+                    EXP
+                  </span>
                   <input
                     type="text"
                     value={draft.expiryDate}
                     onChange={(e) => setDraft({ ...draft, expiryDate: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 font-mono-code text-xs"
+                    className="nc-input mt-1 w-full px-2 py-1.5 font-mono-code text-xs"
                   />
                 </label>
               </div>
@@ -798,7 +864,7 @@ export function ScannerView({
               <button
                 type="button"
                 onClick={() => onRunManualInspect(draft)}
-                className="rounded-lg bg-[#09090B] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0038FF]"
+                className="nc-btn-primary cursor-pointer px-4 py-1.5 text-xs"
               >
                 Run Code Verification
               </button>
@@ -807,20 +873,23 @@ export function ScannerView({
         )}
       </section>
 
-      {/* Right 5 Columns: Tabbed Pack Library + Instant Verdict Preview */}
+      {/* Right 5 Columns: Tabbed Pack Library + Instant Verdict Preview + Counter Basket */}
       <aside className="space-y-5 lg:col-span-5">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="nc-card p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
+            <h2 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
               Pack Test Library
             </h2>
-            <span className="font-mono-code text-xs text-slate-500">
+            <span className="font-mono-code text-xs" style={{ color: "var(--ink-muted)" }}>
               {ALL_PACKS.length} verified fixtures
             </span>
           </div>
 
           {/* 3 Clean Category Tabs */}
-          <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 text-xs font-bold">
+          <div
+            className="mt-3 grid grid-cols-3 gap-1 rounded-full p-1 text-xs"
+            style={{ background: "var(--surface-alt)", border: "1px solid var(--line)" }}
+          >
             {(
               [
                 ["demos", `Demos (${samples.length})`],
@@ -834,11 +903,13 @@ export function ScannerView({
                   key={tabKey}
                   type="button"
                   onClick={() => setLibraryTab(tabKey)}
-                  className={`rounded-md px-2 py-1.5 ${
-                    active
-                      ? "bg-[#09090B] text-white shadow-xs"
-                      : "text-slate-600 hover:text-[#09090B]"
-                  }`}
+                  className="cursor-pointer rounded-full px-2 py-1.5 transition-colors"
+                  style={{
+                    background: active ? "var(--surface)" : "transparent",
+                    color: active ? "var(--ink)" : "var(--ink-muted)",
+                    fontWeight: active ? 600 : 500,
+                    border: active ? "1px solid var(--line)" : "1px solid transparent"
+                  }}
                 >
                   {tabLabel}
                 </button>
@@ -863,36 +934,40 @@ export function ScannerView({
                       ? "2 SIDES"
                       : "EXPIRED";
 
-              const tagCls = isCloned
-                ? "bg-red-50 text-[#E60023] border-red-200"
+              const tagStyle = isCloned
+                ? { bg: "var(--danger-soft)", color: "var(--danger)" }
                 : isVerified
-                  ? "bg-[#ECFDF5] text-[#065F46] border-[#00B85C]/30"
+                  ? { bg: "var(--ok-soft)", color: "var(--ok)" }
                   : pack.lightingVariants
-                    ? "bg-sky-50 text-sky-900 border-sky-200"
-                    : "bg-amber-50 text-amber-900 border-amber-200";
+                    ? { bg: "var(--pop-soft)", color: "var(--pop)" }
+                    : { bg: "var(--warn-soft)", color: "var(--warn)" };
 
               return (
                 <button
                   key={pack.id}
                   type="button"
                   onClick={() => handleSampleClick(pack)}
-                  className={`w-full rounded-lg border p-3 text-left transition ${
-                    active
-                      ? "border-[#0038FF] bg-blue-50/60 ring-1 ring-[#0038FF]"
-                      : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
-                  }`}
+                  className="w-full cursor-pointer rounded-xl p-3 text-left transition-colors"
+                  style={{
+                    background: active ? "var(--pop-soft)" : "var(--surface-alt)",
+                    border: `1px solid ${active ? "var(--pop)" : "var(--line)"}`
+                  }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-xs font-extrabold text-[#09090B]">
+                    <span className="truncate text-xs font-semibold" style={{ color: "var(--ink)" }}>
                       {pack.title}
                     </span>
                     <span
-                      className={`shrink-0 rounded border px-1.5 py-0.5 font-mono-code text-[10px] font-bold ${tagCls}`}
+                      className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
+                      style={{ background: tagStyle.bg, color: tagStyle.color }}
                     >
                       {tagText}
                     </span>
                   </div>
-                  <div className="mt-1 truncate font-mono-code text-xs text-slate-500">
+                  <div
+                    className="mt-1 truncate font-mono-code text-xs"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
                     {pack.subtitle}
                   </div>
                 </button>
@@ -903,45 +978,66 @@ export function ScannerView({
 
         {/* Instant Forensic Verdict Preview Card */}
         {report && (
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-            <div className={`flex items-center justify-between gap-2 px-4 py-2.5 ${previewBadgeCls}`}>
-              <div className="flex min-w-0 items-center gap-1.5">
+          <div className="nc-card overflow-hidden">
+            <div
+              className="flex items-center justify-between gap-2 px-4 py-2.5"
+              style={{
+                background: verdictStyle.bg,
+                borderTop: `3px solid ${verdictStyle.color}`,
+                borderBottom: "1px solid var(--line)"
+              }}
+            >
+              <div
+                className="flex min-w-0 items-center gap-1.5"
+                style={{ color: verdictStyle.color }}
+              >
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span className="truncate text-xs font-extrabold">{report.headline}</span>
+                <span className="truncate text-xs font-semibold">{report.headline}</span>
               </div>
-              <span className="shrink-0 rounded bg-black/20 px-2 py-0.5 font-mono-code text-[11px] font-bold">
+              <span
+                className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[11px] font-semibold"
+                style={{ background: verdictStyle.color, color: "var(--pop-contrast)" }}
+              >
                 {formatVerdictLabel(report.verdict)}
               </span>
             </div>
 
             <div className="space-y-3 p-4 text-xs">
-              <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-100 bg-[#F8FAFC] p-2.5">
+              <div className="nc-card-alt grid grid-cols-3 gap-2 p-2.5">
                 <div>
-                  <div className="text-[11px] text-slate-500">Reg / NDC</div>
-                  <div className="truncate font-mono-code font-bold text-[#09090B]">
+                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                    Reg / NDC
+                  </div>
+                  <div className="truncate font-mono-code font-semibold" style={{ color: "var(--ink)" }}>
                     {report.normalizedReg.normalized || "Missing"}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-slate-500">Claimed Brand</div>
-                  <div className="truncate font-bold text-[#09090B]">
+                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                    Claimed Brand
+                  </div>
+                  <div className="truncate font-semibold" style={{ color: "var(--ink)" }}>
                     {activeExtraction.brandName || "—"}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-slate-500">Expiry</div>
-                  <div className="truncate font-mono-code font-bold text-[#09090B]">
+                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                    Expiry
+                  </div>
+                  <div className="truncate font-mono-code font-semibold" style={{ color: "var(--ink)" }}>
                     {activeExtraction.expiryDate || "Not printed"}
                   </div>
                 </div>
               </div>
 
-              <p className="line-clamp-2 leading-relaxed text-slate-600">{report.summary}</p>
+              <p className="line-clamp-2 leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                {report.summary}
+              </p>
 
               <button
                 type="button"
                 onClick={onOpenVerdict}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#09090B] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0038FF]"
+                className="nc-btn-primary inline-flex w-full cursor-pointer items-center justify-center gap-1.5 px-4 py-2.5 text-xs"
               >
                 Open Full Forensic Diff
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -1,8 +1,7 @@
-import { ArrowRight, Cpu, Moon, ShieldCheck, Sun } from "lucide-react";
 import type { NanoAvailability } from "../ai/device-init";
-import { ForensicPipelineDiagram, HybridTopologyDiagram } from "./ForensicDiagrams";
+import { ForensicPipelineDiagram, HybridTopologyDiagram, NafCheckMarkSvg } from "./ForensicDiagrams";
+import { ThemeSwitcher, type ShellTheme } from "./ThemeSwitcher";
 
-export type ShellTheme = "obsidian" | "light";
 export type WorkbenchRoute = "scan" | "verdict" | "private" | "grounding" | "report" | "registry";
 
 interface LandingPageProps {
@@ -14,7 +13,7 @@ interface LandingPageProps {
     nafdacGreenbook: number;
     openfdaNdc: number;
   };
-  onToggleTheme: () => void;
+  onSelectTheme: (next: ShellTheme) => void;
   onEnterWorkbench: (page?: WorkbenchRoute) => void;
   onTryClonedDemo: () => void;
 }
@@ -24,219 +23,205 @@ export function LandingPage({
   nanoStatus,
   firebaseReady,
   registryCounts,
-  onToggleTheme,
+  onSelectTheme,
   onEnterWorkbench,
   onTryClonedDemo
 }: LandingPageProps) {
-  const isObsidian = theme === "obsidian";
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#09090B]">
-      {/* Clean Sticky 64px Full-Width Header Bar (No Left Sidebar on Landing) */}
+    <div className="min-h-screen flex flex-col">
+      {/* Clean Sticky 64px Top Header — No Workbench Links on Landing */}
       <header
-        className={`sticky top-0 z-30 h-16 border-b transition-colors ${
-          isObsidian
-            ? "border-[#27272A] bg-[#09090B]/95 text-white backdrop-blur"
-            : "border-slate-200 bg-white/95 text-[#09090B] backdrop-blur"
-        }`}
+        className="sticky top-0 z-30 backdrop-blur-md"
+        style={{
+          background: "color-mix(in srgb, var(--bg) 88%, transparent)",
+          borderBottom: "1px solid var(--line)"
+        }}
       >
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-6 sm:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0038FF] font-mono-code text-xs font-extrabold text-white">
-              N
-            </div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="text-sm font-extrabold tracking-tight">NAFCHECK</span>
-              <span
-                className={`hidden text-xs sm:inline ${
-                  isObsidian ? "text-slate-400" : "text-slate-500"
-                }`}
-              >
-                Pack-vs-Registry Forensics
-              </span>
-            </div>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <NafCheckMarkSvg className="h-7 w-7" />
+            <span
+              className="font-serif-ed text-lg font-semibold tracking-tight"
+              style={{ color: "var(--ink)" }}
+            >
+              NAFCHECK
+            </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              title="Toggle Landing Theme"
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
-                isObsidian
-                  ? "border-[#27272A] bg-[#18181B] text-white hover:border-white/40"
-                  : "border-slate-200 bg-white text-[#09090B] hover:bg-slate-50"
-              }`}
-            >
-              {isObsidian ? (
-                <Sun className="h-3.5 w-3.5 text-amber-400" />
-              ) : (
-                <Moon className="h-3.5 w-3.5 text-slate-700" />
-              )}
-              <span className="hidden sm:inline">{isObsidian ? "Light" : "Dark"}</span>
-            </button>
-
+          <div className="flex items-center gap-2.5 shrink-0">
+            <ThemeSwitcher theme={theme} onSelectTheme={onSelectTheme} />
             <button
               type="button"
               onClick={() => onEnterWorkbench("scan")}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-4 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0029CC]"
+              className="nc-btn-primary cursor-pointer px-4 py-1.5 text-xs"
             >
-              Open Counter Scanner
-              <ArrowRight className="h-3.5 w-3.5" />
+              Open Scanner →
             </button>
           </div>
         </div>
       </header>
 
-      {/* Spacious Editorial Hero Section */}
-      <section
-        className={`border-b px-6 py-12 sm:px-8 lg:py-16 ${
-          isObsidian
-            ? "border-[#27272A] bg-[#09090B] text-white"
-            : "border-slate-200 bg-white text-[#09090B]"
-        }`}
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#E60023] px-3 py-1 font-mono-code text-xs font-bold text-white">
-              PHARMACY &amp; SUPERMARKET COUNTER CHECK · WORKS OFFLINE
+      {/* Spacious Editorial Hero */}
+      <main className="flex-1">
+        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-12 pb-14 lg:grid-cols-12 lg:pt-16 lg:pb-20">
+          <div className="space-y-6 lg:col-span-7">
+            <div
+              className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
+              style={{ background: "var(--pop-soft)", color: "var(--pop)" }}
+            >
+              <span>Counterfeit Medicine Forensics · Works Offline</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 font-mono-code text-xs">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-bold ${
-                  nanoStatus === "available"
-                    ? "border-[#00B85C] bg-[#00B85C]/15 text-[#00B85C]"
-                    : isObsidian
-                      ? "border-[#27272A] bg-[#18181B] text-slate-300"
-                      : "border-slate-200 bg-slate-50 text-slate-700"
-                }`}
+            <h1 className="font-serif-ed m-0 text-4xl font-normal leading-[1.12] tracking-tight sm:text-5xl">
+              Verify every medicine pack before you pay — even with zero signal.
+            </h1>
+
+            <p
+              className="m-0 max-w-xl text-base leading-relaxed sm:text-lg"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              Even trusted pharmacies and major supermarkets have been hit with counterfeit packs —
+              including malaria drugs wearing a yoghurt&apos;s NAFDAC number. NafCheck reads cartons
+              and foil strips locally with Chrome Gemini Nano, proves cloned numbers and private
+              drug interactions in deterministic code with{" "}
+              <strong style={{ color: "var(--ink)", fontWeight: 600 }}>0 KB uploaded</strong>, and
+              builds a counter proof slip before you pay.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => onEnterWorkbench("scan")}
+                className="nc-btn-primary cursor-pointer px-6 py-3 text-sm"
               >
-                <Cpu className="h-3.5 w-3.5" />
+                Open Counter Scanner →
+              </button>
+              <button
+                type="button"
+                onClick={onTryClonedDemo}
+                className="nc-btn-secondary cursor-pointer px-6 py-3 text-sm"
+              >
+                Try Cloned #A4-5363 Case
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono-code text-xs"
+                style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--line)",
+                  color: "var(--ink-muted)"
+                }}
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{
+                    background: nanoStatus === "available" ? "var(--ok)" : "var(--warn)"
+                  }}
+                />
                 Chrome Nano: {nanoStatus}
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-bold ${
-                  isObsidian
-                    ? "border-[#27272A] bg-[#18181B] text-slate-300"
-                    : "border-slate-200 bg-slate-50 text-slate-700"
-                }`}
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono-code text-xs"
+                style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--line)",
+                  color: "var(--ink-muted)"
+                }}
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-[#0038FF]" />
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{
+                    background: firebaseReady ? "var(--pop)" : "var(--ink-muted)"
+                  }}
+                />
                 {firebaseReady ? "Firebase AI Ready" : "Offline Local Mode"}
               </span>
             </div>
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
-              <h1 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-                Verify every medicine pack before you pay — even with zero signal.
-              </h1>
-              <p
-                className={`text-sm leading-relaxed sm:text-base ${
-                  isObsidian ? "text-slate-300" : "text-slate-600"
-                }`}
-              >
-                Even trusted pharmacies and major supermarkets have been hit with counterfeit packs
-                — including malaria drugs wearing a yoghurt&apos;s NAFDAC number. NafCheck reads
-                cartons and foil strips locally with Chrome Gemini Nano, proves cloned numbers and
-                private drug interactions in deterministic code with{" "}
-                <strong>0 KB uploaded</strong>, and builds a counter proof slip before you pay.
-              </p>
+          <div className="flex justify-center lg:col-span-5">
+            <ForensicPipelineDiagram />
+          </div>
+        </section>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onEnterWorkbench("scan")}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0038FF] px-5 py-3 text-xs font-extrabold text-white transition hover:bg-[#0029CC]"
+        {/* Hybrid Architecture Band */}
+        <section
+          className="py-12"
+          style={{
+            background: "var(--surface)",
+            borderTop: "1px solid var(--line)",
+            borderBottom: "1px solid var(--line)"
+          }}
+        >
+          <div className="mx-auto max-w-6xl space-y-6 px-6">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <div
+                  className="font-mono-code text-xs uppercase tracking-widest"
+                  style={{ color: "var(--pop)" }}
                 >
-                  Open Counter Scanner
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onTryClonedDemo}
-                  className={`inline-flex items-center gap-2 rounded-lg border px-4 py-3 text-xs font-bold transition ${
-                    isObsidian
-                      ? "border-[#27272A] bg-[#18181B] text-white hover:border-white/40 hover:bg-[#27272A]"
-                      : "border-slate-300 bg-white text-[#09090B] hover:border-[#09090B] hover:bg-slate-50"
-                  }`}
-                >
-                  Try Cloned #A4-5363 Case
-                </button>
+                  HYBRID ARCHITECTURE
+                </div>
+                <h2 className="font-serif-ed m-0 mt-1 text-2xl font-normal">
+                  On your device first. Cloud only when needed.
+                </h2>
               </div>
+
+              <button
+                type="button"
+                onClick={() => onEnterWorkbench("registry")}
+                className="nc-btn-secondary cursor-pointer self-start px-3.5 py-1.5 font-mono-code text-xs sm:self-auto"
+              >
+                Browse {registryCounts.total} Registry Rows →
+              </button>
             </div>
 
-            <div className="lg:col-span-6">
-              <ForensicPipelineDiagram dark={isObsidian} />
+            <HybridTopologyDiagram />
+
+            <div className="grid grid-cols-1 gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                [
+                  `${registryCounts.nafdacGreenbook} NAFDAC Greenbook`,
+                  "Official pharmaceutical rows queried live via reproducible fetch scripts."
+                ],
+                [
+                  `${registryCounts.openfdaNdc} OpenFDA NDC`,
+                  "Verified US OTC directory records for cross-region desk testing."
+                ],
+                [
+                  "25 Live Recalls",
+                  "Ongoing FDA enforcement snapshots paired with NAFDAC & WHO portals."
+                ],
+                [
+                  "13 Vetted Rules",
+                  "Deterministic interaction checks with static English, Pidgin & Yoruba alerts."
+                ]
+              ].map(([title, desc]) => (
+                <div key={title} className="space-y-1.5">
+                  <div className="text-sm font-semibold">{title}</div>
+                  <p className="m-0 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                    {desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Hybrid 4-Mode Vector Topology & Verifiable Datasets */}
-      <section className="mx-auto w-full max-w-6xl space-y-8 px-6 py-10 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
-              On Your Device First — Escalating to Cloud Only When Needed
-            </h2>
-            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-              Built around &ldquo;The model speaks, code checks&rdquo; so compact local models
-              never hallucinate registry authenticity or medical warnings.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onEnterWorkbench("registry")}
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 font-mono-code text-xs font-bold text-[#09090B] shadow-xs transition hover:border-[#09090B] hover:bg-slate-50"
-          >
-            Browse {registryCounts.total} Registry Rows →
-          </button>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-          <HybridTopologyDiagram />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            [
-              `${registryCounts.nafdacGreenbook} NAFDAC`,
-              "Official Greenbook rows queried live via reproducible fetch scripts"
-            ],
-            [
-              `${registryCounts.openfdaNdc} OpenFDA NDC`,
-              "Verified US OTC directory records for cross-region desk testing"
-            ],
-            [
-              "25 Live Recalls",
-              "Ongoing FDA enforcement snapshots paired with NAFDAC & WHO portals"
-            ],
-            [
-              "13 Vetted Rules",
-              "Deterministic interaction checks with static EN, Pidgin & Yoruba alerts"
-            ]
-          ].map(([stat, desc]) => (
-            <div
-              key={stat}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
-            >
-              <div className="font-mono-code text-base font-extrabold text-[#09090B]">{stat}</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="mt-auto border-t border-slate-200 bg-white px-6 py-5 text-center text-xs text-slate-600">
+      <footer
+        className="mt-auto px-6 py-5 text-center text-xs"
+        style={{ color: "var(--ink-muted)" }}
+      >
         NafCheck is an educational verification and counterfeit-awareness aid, not medical advice,
         emergency triage, or a substitute for a licensed pharmacist or NAFDAC testing. · Apache-2.0
         Open Source ·{" "}
         <a
           href="/nano-benchmark.html"
-          className="font-mono-code font-semibold text-slate-700 underline hover:text-[#0038FF]"
+          className="font-mono-code underline"
+          style={{ color: "var(--ink)" }}
         >
           Chrome Nano Benchmark ↗
         </a>

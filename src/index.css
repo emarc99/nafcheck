@@ -1,25 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --bg-alabaster: #f8fafc;
-  --ink-obsidian: #09090b;
-  --klein-blue: #0038ff;
-  --accent-emerald: #00b85c;
-  --forensic-crimson: #e60023;
-  --caution-amber: #d97706;
+@layer base {
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--bg-alabaster);
-  color: var(--ink-obsidian);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.font-serif-ed {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
 }
 
 .font-mono-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* Theme 1: Daylight Monograph (Archival Apothecary Default) */
+.theme-monograph {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F1EFE9;
+  --ink: #111111;
+  --ink-muted: #52525B;
+  --line: #E2DFD7;
+  --pop: #1D4ED8;
+  --pop-contrast: #FFFFFF;
+  --pop-soft: rgba(29, 78, 216, 0.10);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.10);
+  --warn: #D97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+}
+
+/* Theme 2: Obsidian (Darkroom Precision Instrument) */
+.theme-obsidian {
+  --bg: #09090B;
+  --surface: #121216;
+  --surface-alt: #18181E;
+  --ink: #FAFAFA;
+  --ink-muted: #A1A1AA;
+  --line: #27272A;
+  --pop: #FF5A36;
+  --pop-contrast: #09090B;
+  --pop-soft: rgba(255, 90, 54, 0.14);
+  --danger: #FF5A36;
+  --danger-soft: rgba(255, 90, 54, 0.14);
+  --ok: #2CE5A7;
+  --ok-soft: rgba(44, 229, 167, 0.14);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+}
+
+/* Theme 3: Botanical (Scandinavian Clinical) */
+.theme-botanical {
+  --bg: #F4F7F5;
+  --surface: #FFFFFF;
+  --surface-alt: #E9F0EC;
+  --ink: #0C231C;
+  --ink-muted: #466158;
+  --line: #D2DFD8;
+  --pop: #059669;
+  --pop-contrast: #FFFFFF;
+  --pop-soft: rgba(5, 150, 105, 0.11);
+  --danger: #E03E2D;
+  --danger-soft: rgba(224, 62, 45, 0.12);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.11);
+  --warn: #EA580C;
+  --warn-soft: rgba(234, 88, 12, 0.12);
+}
+
+#nafcheck-root {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.nc-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.nc-card-alt {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.nc-btn-primary {
+  background: var(--pop);
+  color: var(--pop-contrast);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: opacity 160ms ease;
+}
+
+.nc-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.nc-btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.nc-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-alt);
+}
+
+.nc-input {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.nc-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.75;
+}
+
+.nc-input:focus {
+  outline: none;
+  border-color: var(--pop);
+}
+
+@keyframes reticlePulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+.anim-reticle-pulse {
+  transform-origin: center;
+  animation: reticlePulse 5.2s ease-in-out infinite;
 }
