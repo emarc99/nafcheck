@@ -33,11 +33,10 @@ export function verifyPackExtraction(
 
   const checks: ForensicCheck[] = [];
 
-  // Check 1: OCR normalization & format grammar
   if (normalizedReg.corrections.length > 0) {
     checks.push({
       id: "ocr-normalizer",
-      label: "OCR Character Normalization",
+      label: "OCR character normalization",
       status: "INFO",
       detail: `Normalized "${normalizedReg.original}" to "${normalizedReg.normalized}" (${normalizedReg.corrections.join("; ")}).`,
       provenance: "CODE_VERIFIED"
@@ -46,22 +45,21 @@ export function verifyPackExtraction(
 
   checks.push({
     id: "format-grammar",
-    label: "Registration Prefix & Format",
+    label: "Registration prefix and format",
     status: !format.valid || format.prefixCategoryMismatch ? "FAIL" : format.warning ? "WARN" : "PASS",
     detail: format.warning ?? `${format.categoryHint} (${normalizedReg.normalized}).`,
     provenance: "CODE_VERIFIED"
   });
 
-  // Check 2 & 3: Registry lookup & Cloned-Number Forensics
   let clonedDetected = false;
   let inactiveRecord = false;
 
   if (matchedRecord) {
     checks.push({
       id: "registry-lookup",
-      label: "Official Registry Match",
+      label: "Official registry lookup",
       status: matchedRecord.status === "Active" ? "PASS" : "WARN",
-      detail: `Matched ${matchedRecord.registry} #${matchedRecord.regNumber} — ${matchedRecord.brandName} (${matchedRecord.manufacturer}, Status: ${matchedRecord.status}).`,
+      detail: `Matched ${matchedRecord.registry} #${matchedRecord.regNumber}: ${matchedRecord.brandName} (${matchedRecord.manufacturer}, Status: ${matchedRecord.status}).`,
       provenance: "CODE_VERIFIED"
     });
 
@@ -78,25 +76,25 @@ export function verifyPackExtraction(
       clonedDetected = true;
       checks.push({
         id: "cloned-number-forensics",
-        label: "Cloned-Number / Active Ingredient Forensics",
+        label: "Cloned-number and ingredient cross-check",
         status: "FAIL",
-        detail: `CLONED NUMBER DETECTED: Pack claims [${extraction.genericIngredients.join(", ")}], whereas official #${matchedRecord.regNumber} is registered to ${matchedRecord.brandName} [${matchedRecord.genericIngredients.join(", ")}].`,
+        detail: `Cloned number detected: box claims [${extraction.genericIngredients.join(", ")}], whereas official #${matchedRecord.regNumber} belongs to ${matchedRecord.brandName} [${matchedRecord.genericIngredients.join(", ")}].`,
         provenance: "CODE_VERIFIED"
       });
     } else if (ingCmp.packNormalized.length === 0) {
       checks.push({
         id: "cloned-number-forensics",
-        label: "Active Ingredient Cross-Check",
+        label: "Active ingredient cross-check",
         status: "WARN",
-        detail: `Official #${matchedRecord.regNumber} requires [${matchedRecord.genericIngredients.join(", ")}], but no active ingredients were extracted from the image.`,
+        detail: `Official #${matchedRecord.regNumber} covers [${matchedRecord.genericIngredients.join(", ")}]. Confirm this matches what is printed on the box.`,
         provenance: "CODE_VERIFIED"
       });
     } else {
       checks.push({
         id: "cloned-number-forensics",
-        label: "Active Ingredient Cross-Check",
+        label: "Active ingredient cross-check",
         status: "PASS",
-        detail: `Extracted ingredients [${extraction.genericIngredients.join(", ")}] align with official registry record.`,
+        detail: `Box ingredients [${extraction.genericIngredients.join(", ")}] align with official registry record.`,
         provenance: "CODE_VERIFIED"
       });
 
@@ -106,7 +104,7 @@ export function verifyPackExtraction(
       );
       checks.push({
         id: "strength-check",
-        label: "Dosage Strength Alignment",
+        label: "Dosage strength check",
         status: strengthCmp.compatible ? "PASS" : "WARN",
         detail: strengthCmp.detail,
         provenance: "CODE_VERIFIED"
@@ -115,17 +113,16 @@ export function verifyPackExtraction(
   } else if (format.valid) {
     checks.push({
       id: "registry-lookup",
-      label: "Local Verified Registry Index",
+      label: "Offline official registry index",
       status: "WARN",
-      detail: `Number "${normalizedReg.normalized}" is syntactically valid but not inside the bundled offline Greenbook/OpenFDA subset. Confirm via live NAFDAC Greenbook or Cloud Recall check.`,
+      detail: `Number "${normalizedReg.normalized}" passes syntax checks but does not appear in the bundled offline NAFDAC/OpenFDA subset. Confirm via online Greenbook or live recalls.`,
       provenance: "CODE_VERIFIED"
     });
   }
 
-  // Check 4: Date & Shelf-life Math
   checks.push({
     id: "shelf-life-math",
-    label: "Expiry & Shelf-Life Forensics",
+    label: "Expiry and shelf-life check",
     status: dateEval.expired || dateEval.impossibleOrder || dateEval.implausibleShelfLife
       ? "FAIL"
       : !dateEval.valid || dateEval.expiringSoon
@@ -135,54 +132,56 @@ export function verifyPackExtraction(
     provenance: "CODE_VERIFIED"
   });
 
-  // Unverified AI packaging observations stay strictly isolated
   const aiObservations: ForensicCheck[] = (extraction.packagingAnomalies ?? [])
     .map((item) => item.trim())
     .filter(Boolean)
     .map((item, idx) => ({
       id: `ai-obs-${idx + 1}`,
-      label: "Visual Packaging Observation (Unverified)",
+      label: "Visual packaging note (unverified)",
       status: "INFO",
       detail: item,
       provenance: "AI_OBSERVATION"
     }));
 
-  // Determine canonical Verdict cleanly
   let verdict: VerificationVerdict;
   let headline: string;
   let summary: string;
 
   if (clonedDetected || format.prefixCategoryMismatch) {
     verdict = "CLONED_NUMBER_SUSPECTED";
-    headline = "CLONED NUMBER DETECTED — DO NOT CONSUME";
+    headline = format.prefixCategoryMismatch
+      ? "Do not buy. Food or non-drug NAFDAC prefix."
+      : "Do not buy. Number exists, but belongs to a different medicine.";
     summary = format.prefixCategoryMismatch
       ? format.warning!
-      : `Registration #${matchedRecord!.regNumber} belongs to ${matchedRecord!.brandName} (${matchedRecord!.genericIngredients.join(" + ")}), NOT ${extraction.brandName || "this product"} (${extraction.genericIngredients.join(" + ") || "unlisted"}).`;
+      : `Registration #${matchedRecord!.regNumber} belongs to ${matchedRecord!.brandName} (${matchedRecord!.genericIngredients.join(" + ")}), not ${extraction.brandName || "this product"} (${extraction.genericIngredients.join(" + ") || "unlisted"}).`;
   } else if (!format.valid) {
     verdict = "FORMAT_INVALID";
-    headline = "INVALID REGISTRATION NUMBER FORMAT";
-    summary = format.warning ?? "Registration string failed deterministic grammar checks.";
+    headline = "Invalid NAFDAC registration number.";
+    summary = format.warning ?? "Registration string failed deterministic format checks.";
   } else if (dateEval.expired || dateEval.impossibleOrder || dateEval.implausibleShelfLife) {
     verdict = "EXPIRED_OR_DATE_ANOMALY";
     headline = dateEval.expired
-      ? "EXPIRED BATCH DETECTED"
-      : "IMPOSSIBLE OR FORGED DATE STAMP";
+      ? "Do not buy. Expired batch."
+      : "Do not buy. Impossible or forged date stamp.";
     summary = dateEval.message;
   } else if (!matchedRecord) {
     verdict = "UNVERIFIED_NUMBER";
-    headline = "VALID FORMAT — NOT IN OFFLINE SUBSET";
-    summary = `Registration #${normalizedReg.normalized} passes syntax checks but is absent from the bundled ${records.length}-record NAFDAC/OpenFDA subset. Verify online on Greenbook.`;
+    headline = "Check closer. Valid format, absent from local index.";
+    summary = `Registration #${normalizedReg.normalized} passes format checks but is not inside the bundled ${records.length}-record NAFDAC/OpenFDA subset. Confirm online on NAFDAC Greenbook before paying.`;
   } else if (inactiveRecord) {
     verdict = "INACTIVE_REGISTRATION";
-    headline = "INACTIVE / LEGACY GREENBOOK STATUS";
-    summary = `Matched ${matchedRecord.brandName} (#${matchedRecord.regNumber}), whose public NAFDAC Greenbook status currently lists "${matchedRecord.status}". Confirm current batch renewal with NAFDAC before dispensing.`;
+    headline = "Check closer. Greenbook licence listed as Inactive.";
+    summary = `Matches ${matchedRecord.brandName} (#${matchedRecord.regNumber}), whose public NAFDAC Greenbook record currently lists "${matchedRecord.status}". Confirm renewal status with the pharmacist before paying.`;
   } else {
     verdict = "REGISTRY_VERIFIED";
-    headline = "VERIFIED BY CODE AGAINST OFFICIAL REGISTRY";
+    headline = "Registry match. Label matches official record.";
     const resolvedExpiry = dateEval.parsedExp ?? extraction.expiryDate;
+    const registryLabel =
+      matchedRecord.registry === "NAFDAC_GREENBOOK" ? "NAFDAC Greenbook" : "US OpenFDA NDC";
     summary = resolvedExpiry
-      ? `Matches active ${matchedRecord.registry === "NAFDAC_GREENBOOK" ? "NAFDAC Greenbook" : "US OpenFDA NDC"} record #${matchedRecord.regNumber} (${matchedRecord.brandName}), active ingredients align, and expiry (${resolvedExpiry}) is valid.`
-      : `Matches active ${matchedRecord.registry === "NAFDAC_GREENBOOK" ? "NAFDAC Greenbook" : "US OpenFDA NDC"} record #${matchedRecord.regNumber} (${matchedRecord.brandName}) and active ingredients align; no expiry stamp was visible in frame — check the physical blister crimp before use.`;
+      ? `Matches active ${registryLabel} record #${matchedRecord.regNumber} (${matchedRecord.brandName}), active ingredients align, and expiry (${resolvedExpiry}) is valid. Verifies printed label records only, not chemical tablet contents.`
+      : `Matches active ${registryLabel} record #${matchedRecord.regNumber} (${matchedRecord.brandName}) and active ingredients align; inspect the physical tamper seal and outer expiry crimp before taking.`;
   }
 
   return {

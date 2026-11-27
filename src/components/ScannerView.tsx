@@ -1,30 +1,14 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import {
-  ArrowRight,
-  Camera,
-  CheckCircle2,
-  Crop,
-  FileSearch,
-  Play,
-  RotateCcw,
-  RotateCw,
-  StopCircle,
-  Sun,
-  Upload,
-  X
-} from "lucide-react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Camera, Crop, RotateCcw, RotateCw, StopCircle, X } from "lucide-react";
 import realPacksJson from "../data/real-packs.json";
 import samplePacksJson from "../data/sample-packs.json";
-import { formatVerdictLabel } from "../guard/verdict-labels";
+import { inferIngredientsFromProductText } from "../guard/nafdac-rules";
 import type {
-  CounterBasketItem,
   PackExtraction,
-  ProvenVerificationReport,
   RoutingMode,
   SamplePackSpec,
   ScanImageInput
 } from "../types/verification";
-import { CounterBasketPanel } from "./CounterBasketPanel";
 
 interface CropBox {
   x: number;
@@ -34,7 +18,6 @@ interface CropBox {
 }
 
 type RotationDeg = 0 | 90 | 180 | 270;
-type LibraryTab = "blisters" | "cartons" | "demos";
 
 interface PanelSlot {
   img: HTMLImageElement | null;
@@ -50,41 +33,40 @@ const EMPTY_SLOT: PanelSlot = {
   cropBox: null
 };
 
-const SLOT_TITLES: [string, string] = ["Side 1: Front / NAFDAC", "Side 2: Back / Stamp"];
+const SLOT_TITLES: [string, string] = ["Side 1: Front / NAFDAC", "Side 2: Back / Expiry"];
 
 interface ScannerViewProps {
   scanning: boolean;
   scanError: string | null;
   routingMode: RoutingMode;
   activeExtraction: PackExtraction;
-  report: ProvenVerificationReport | null;
   selectedSampleId: string | null;
-  basketItems: CounterBasketItem[];
-  activeBasketItemId?: string | null;
-  marketLocation: string;
-  onSelectSample: (sample: SamplePackSpec) => void;
+  onSelectSample: (sample: SamplePackSpec, navigateToVerdict?: boolean) => void;
   onRunHybridScan: (payload: { images: ScanImageInput[] }) => void;
   onRunManualInspect: (extraction: PackExtraction) => void;
-  onOpenVerdict: () => void;
-  onSelectBasketItem: (item: CounterBasketItem) => void;
-  onRemoveBasketItem: (id: string) => void;
-  onClearBasket: () => void;
   onLoadPharmacyCounterDemo: () => void;
 }
 
 const samples = samplePacksJson as SamplePackSpec[];
 const realPacks = realPacksJson as SamplePackSpec[];
-const realBlisters = realPacks.filter((p) => Boolean(p.lightingVariants));
-const realCartons = realPacks.filter((p) => !p.lightingVariants);
-const ALL_PACKS: SamplePackSpec[] = [...samples, ...realPacks];
 
-function getLibraryTabForSample(id: string | null): LibraryTab {
-  const found = ALL_PACKS.find((s) => s.id === id);
-  if (!found) return "demos";
-  if (found.lightingVariants) return "blisters";
-  if (found.isRealPhoto) return "cartons";
-  return "demos";
-}
+const COUNTER_CASES = [
+  {
+    id: "sample-counterfeit-cloned",
+    label: "Cloned A4-5363 on Lonart-DS",
+    dotColor: "var(--danger)"
+  },
+  {
+    id: "sample-yoghurt-prefix",
+    label: "Food code 01-8842 on antimalarial",
+    dotColor: "var(--danger)"
+  },
+  {
+    id: "sample-date-anomaly",
+    label: "Expired Augmentin 04-1928",
+    dotColor: "var(--warn)"
+  }
+];
 
 function getOrientedSize(img: HTMLImageElement, rotation: RotationDeg) {
   const swap = rotation === 90 || rotation === 270;
@@ -112,50 +94,39 @@ export function ScannerView({
   scanning,
   scanError,
   routingMode,
-  activeExtraction,
-  report,
   selectedSampleId,
-  basketItems,
-  activeBasketItemId,
-  marketLocation,
   onSelectSample,
   onRunHybridScan,
   onRunManualInspect,
-  onOpenVerdict,
-  onSelectBasketItem,
-  onRemoveBasketItem,
-  onClearBasket,
   onLoadPharmacyCounterDemo
 }: ScannerViewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const syncedSampleIdRef = useRef<string | null>(null);
+  const stageRef = useRef<HTMLElement | null>(null);
 
   const [slots, setSlots] = useState<[PanelSlot, PanelSlot]>([EMPTY_SLOT, EMPTY_SLOT]);
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
+  const [secondSideEnabled, setSecondSideEnabled] = useState(false);
   const [lightingCondition, setLightingCondition] = useState<"shade" | "sunlight">("shade");
-  const [libraryTab, setLibraryTab] = useState<LibraryTab>(() =>
-    getLibraryTabForSample(selectedSampleId)
-  );
+  const [showAllRealPacks, setShowAllRealPacks] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [manualOpen, setManualOpen] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
 
-  const [draft, setDraft] = useState<PackExtraction>(activeExtraction);
+  const [nrnInput, setNrnInput] = useState("");
+  const [productInput, setProductInput] = useState("");
+  const [expiryInput, setExpiryInput] = useState("");
 
   const currentSlot = slots[activeSlot];
-  const activePackSpec = ALL_PACKS.find((s) => s.id === selectedSampleId) ?? null;
+  const activePackSpec = realPacks.find((s) => s.id === selectedSampleId) ?? null;
   const loadedCount = Number(Boolean(slots[0].img)) + Number(Boolean(slots[1].img));
   const anyImageLoaded = loadedCount > 0;
   const maxFullFrameDim = loadedCount > 1 ? 640 : 768;
 
-  useEffect(() => {
-    setDraft(activeExtraction);
-  }, [activeExtraction]);
+  const visibleRealPacks = showAllRealPacks ? realPacks : realPacks.slice(0, 4);
 
   useEffect(() => {
     if (!scanning) {
@@ -185,16 +156,16 @@ export function ScannerView({
     const img = slot.img;
     if (!img) {
       canvas.width = 640;
-      canvas.height = 360;
-      ctx.fillStyle = "#09090B";
+      canvas.height = 240;
+      ctx.fillStyle = "#0B1315";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#94A3B8";
       ctx.font = "14px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(
         activeSlot === 0
-          ? "Pick a pack from the library, upload Side 1 (Front/NAFDAC), or capture via webcam"
-          : "Optional Side 2: Upload Back/Stamp face to merge EXP & Batch in one scan",
+          ? "Upload side 1 (front or NAFDAC number)"
+          : "Side 2 empty: add the back or expiry flap",
         canvas.width / 2,
         canvas.height / 2
       );
@@ -208,7 +179,7 @@ export function ScannerView({
 
     if (slot.cropBox && slot.cropBox.w > 12 && slot.cropBox.h > 12) {
       ctx.save();
-      ctx.fillStyle = "rgba(9, 9, 11, 0.58)";
+      ctx.fillStyle = "rgba(11, 19, 21, 0.56)";
       ctx.fillRect(0, 0, canvas.width, slot.cropBox.y);
       ctx.fillRect(
         0,
@@ -223,7 +194,7 @@ export function ScannerView({
         canvas.width - (slot.cropBox.x + slot.cropBox.w),
         slot.cropBox.h
       );
-      ctx.strokeStyle = "#00E676";
+      ctx.strokeStyle = "#34D399";
       ctx.lineWidth = Math.max(4, Math.round(canvas.width / 220));
       ctx.strokeRect(slot.cropBox.x, slot.cropBox.y, slot.cropBox.w, slot.cropBox.h);
       ctx.restore();
@@ -238,7 +209,7 @@ export function ScannerView({
         const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
         next[slotIndex] = {
           img,
-          label: `${label} (${img.naturalWidth}×${img.naturalHeight})`,
+          label,
           rotation: 0,
           cropBox: null
         };
@@ -257,30 +228,34 @@ export function ScannerView({
     });
   }
 
-  function loadSampleIntoSlots(sample: SamplePackSpec) {
-    syncedSampleIdRef.current = sample.id;
+  function clearAllSlots() {
+    setSlots([EMPTY_SLOT, EMPTY_SLOT]);
+    setActiveSlot(0);
+    setSecondSideEnabled(false);
+  }
+
+  function handleRealPackClick(pack: SamplePackSpec) {
+    stopCamera();
     setActiveSlot(0);
     setLightingCondition("shade");
-    const initialPath = sample.lightingVariants ? sample.lightingVariants.shade : sample.imagePath;
-    loadSlotImageUrl(
-      0,
-      initialPath,
-      sample.lightingVariants ? `${sample.title} · Diffused Shade` : `${sample.title} · Side 1`,
-      false
-    );
-    if (sample.secondaryImagePath) {
-      loadSlotImageUrl(1, sample.secondaryImagePath, `${sample.title} · Side 2`, false);
+    const firstPath = pack.lightingVariants ? pack.lightingVariants.shade : pack.imagePath;
+    if (firstPath) {
+      loadSlotImageUrl(0, firstPath, pack.title, false);
+    }
+    if (pack.secondaryImagePath) {
+      setSecondSideEnabled(true);
+      loadSlotImageUrl(1, pack.secondaryImagePath, `${pack.title} (Side 2)`, false);
     } else {
       clearSlot(1);
     }
+    onSelectSample(pack, false);
+    stageRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 
-    if (sample.lightingVariants) {
-      setLibraryTab("blisters");
-    } else if (sample.isRealPhoto) {
-      setLibraryTab("cartons");
-    } else {
-      setLibraryTab("demos");
-    }
+  function handleCounterCaseClick(caseId: string) {
+    const found = samples.find((s) => s.id === caseId);
+    if (!found) return;
+    onSelectSample(found, true);
   }
 
   function handleSwitchLighting(mode: "shade" | "sunlight") {
@@ -291,24 +266,9 @@ export function ScannerView({
     loadSlotImageUrl(
       0,
       activePackSpec.lightingVariants[mode],
-      `${activePackSpec.title} · ${mode === "sunlight" ? "Direct Sunlight" : "Diffused Shade"}`,
+      `${activePackSpec.title} (${mode})`,
       false
     );
-  }
-
-  // Keep canvas synced when a sample pack was selected elsewhere (e.g. Landing CTA)
-  useEffect(() => {
-    if (!selectedSampleId || syncedSampleIdRef.current === selectedSampleId) return;
-    const found = ALL_PACKS.find((s) => s.id === selectedSampleId);
-    if (found) {
-      loadSampleIntoSlots(found);
-    }
-  }, [selectedSampleId]);
-
-  function handleSampleClick(sample: SamplePackSpec) {
-    stopCamera();
-    loadSampleIntoSlots(sample);
-    onSelectSample(sample);
   }
 
   function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
@@ -337,7 +297,7 @@ export function ScannerView({
   async function startCamera() {
     setCameraError(null);
     if (!navigator.mediaDevices?.getUserMedia) {
-      setCameraError("Webcam capture is not supported in this browser context.");
+      setCameraError("Webcam capture is not supported in this browser.");
       return;
     }
     try {
@@ -351,7 +311,7 @@ export function ScannerView({
         await videoRef.current.play();
       }
     } catch (err) {
-      setCameraError(err instanceof Error ? err.message : "Could not access camera.");
+      setCameraError(err instanceof Error ? err.message : "Could not open camera.");
     }
   }
 
@@ -370,7 +330,7 @@ export function ScannerView({
     temp.getContext("2d")?.drawImage(video, 0, 0);
     const dataUrl = temp.toDataURL("image/jpeg", 0.92);
     stopCamera();
-    loadSlotImageUrl(activeSlot, dataUrl, `Webcam Capture · Side ${activeSlot + 1}`, false);
+    loadSlotImageUrl(activeSlot, dataUrl, `Camera capture (Side ${activeSlot + 1})`, false);
   }
 
   function toCanvasCoords(clientX: number, clientY: number) {
@@ -385,7 +345,11 @@ export function ScannerView({
     };
   }
 
-  function exportSlotJpeg(slot: PanelSlot, slotLabel: string, maxFullDim: number): ScanImageInput | null {
+  function exportSlotJpeg(
+    slot: PanelSlot,
+    slotLabel: string,
+    maxFullDim: number
+  ): ScanImageInput | null {
     const img = slot.img;
     if (!img) return null;
 
@@ -431,631 +395,486 @@ export function ScannerView({
     onRunHybridScan({ images });
   }
 
+  function handleManualSubmit(e: FormEvent) {
+    e.preventDefault();
+    const reg = nrnInput.trim();
+    const product = productInput.trim();
+    if (!reg && !product) return;
+
+    const extraction: PackExtraction = {
+      brandName: product || "Box at counter",
+      genericIngredients: inferIngredientsFromProductText(product),
+      dosageStrength: "",
+      nafdacRegNumber: reg,
+      expiryDate: expiryInput.trim(),
+      manufacturerName: ""
+    };
+    onRunManualInspect(extraction);
+  }
+
+  const trustLineText =
+    routingMode === "blackout"
+      ? "Offline mode active. 0 KB uploaded."
+      : routingMode === "cloud"
+        ? "Cloud vision selected for scanning. Private Meds remain on device."
+        : "On-device ready. 0 KB uploaded.";
+
   const scanButtonLabel = (() => {
-    const sideSuffix = loadedCount > 1 ? ` · ${loadedCount} Sides` : "";
+    const sideNote = loadedCount > 1 ? ` (${loadedCount} sides)` : "";
     if (!scanning) {
-      return routingMode === "cloud"
-        ? `Run Pack Scan (Force Cloud${sideSuffix})`
-        : routingMode === "blackout"
-          ? `Run Pack Scan (Blackout 0 KB${sideSuffix})`
-          : `Run Hybrid Scan (PREFER_ON_DEVICE${sideSuffix})`;
+      if (routingMode === "cloud") return `Scan photo in cloud${sideNote}`;
+      if (routingMode === "blackout") return `Scan photo offline (0 KB)${sideNote}`;
+      return `Scan photo on device${sideNote}`;
     }
     const secs = (elapsedMs / 1000).toFixed(1);
     return routingMode === "cloud"
-      ? `Scanning in Cloud… ${secs}s`
-      : `Scanning On-Device… ${secs}s · 0 KB sent`;
-  })();
-
-  const activeTabItems =
-    libraryTab === "blisters"
-      ? realBlisters
-      : libraryTab === "cartons"
-        ? realCartons
-        : samples;
-
-  const verdictStyle = (() => {
-    if (report?.verdict === "CLONED_NUMBER_SUSPECTED" || report?.verdict === "FORMAT_INVALID") {
-      return { bg: "var(--danger-soft)", color: "var(--danger)" };
-    }
-    if (report?.verdict === "REGISTRY_VERIFIED") {
-      return { bg: "var(--ok-soft)", color: "var(--ok)" };
-    }
-    return { bg: "var(--warn-soft)", color: "var(--warn)" };
+      ? `Reading photo in cloud... ${secs}s`
+      : `Reading on device (0 KB sent)... ${secs}s`;
   })();
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-12">
-      {/* Left 7 Columns: Optical Pack Scanner Workstation */}
-      <section className="nc-card p-5 lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
-              Optical Inspection Stage
-            </h2>
-            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
-              Scan 1 or 2 sides, rotate upright, or drag tight around tiny NAFDAC/EXP stamps.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <label className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs">
-              <Upload className="h-3.5 w-3.5" />
-              Upload
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                className="hidden"
-                onChange={handleFileChange}
-              />
-            </label>
-
-            <button
-              type="button"
-              onClick={rotateActiveSlot}
-              disabled={!currentSlot.img}
-              title="Rotate current panel 90° clockwise"
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-40"
-            >
-              <RotateCw className="h-3.5 w-3.5" />
-              Rotate 90°
-            </button>
-
-            {!cameraActive ? (
-              <button
-                type="button"
-                onClick={startCamera}
-                className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs"
-              >
-                <Camera className="h-3.5 w-3.5" />
-                Webcam
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={stopCamera}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold"
-                style={{
-                  background: "var(--danger-soft)",
-                  border: "1px solid var(--danger)",
-                  color: "var(--danger)"
-                }}
-              >
-                <StopCircle className="h-3.5 w-3.5" />
-                Stop Camera
-              </button>
-            )}
-          </div>
+    <div className="mx-auto max-w-3xl space-y-10">
+      {/* Direct Opening Workspace Heading */}
+      <div className="mx-auto max-w-2xl space-y-3 text-center">
+        <h1
+          className="font-display t-h1 mx-auto max-w-[16ch] font-normal"
+          style={{ color: "var(--ink)" }}
+        >
+          Check the label story before you pay.
+        </h1>
+        <p className="mx-auto max-w-[54ch] t-body" style={{ color: "var(--ink-muted)" }}>
+          Snap a real pack photo or match the NAFDAC number to the medicine on the box. Works offline
+          with zero signal at the counter.
+        </p>
+        <div
+          className="flex items-center justify-center gap-2 pt-1 t-sm font-medium"
+          style={{ color: routingMode === "cloud" ? "var(--cloud)" : "var(--ok)" }}
+        >
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ backgroundColor: routingMode === "cloud" ? "var(--cloud)" : "var(--ok)" }}
+          />
+          <span>{trustLineText}</span>
         </div>
+      </div>
 
-        {cameraError && (
-          <div
-            className="mt-3 rounded-xl px-3 py-2 text-xs"
-            style={{
-              background: "var(--danger-soft)",
-              border: "1px solid var(--danger)",
-              color: "var(--danger)"
-            }}
-          >
-            {cameraError}
-          </div>
-        )}
-
-        {cameraActive && (
-          <div
-            className="mt-3 overflow-hidden rounded-xl bg-[#09090B] p-2"
-            style={{ border: "1px solid var(--line)" }}
-          >
-            <video ref={videoRef} className="max-h-72 w-full rounded object-contain" muted playsInline />
-            <div className="mt-2 flex justify-end">
-              <button
-                type="button"
-                onClick={captureWebcamFrame}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
-                style={{ background: "var(--ok)", color: "var(--pop-contrast)" }}
-              >
-                <Camera className="h-3.5 w-3.5" />
-                Capture Frame
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Foil Lighting Switcher (Diffused Shade vs Direct Sunlight Glare) */}
-        {activePackSpec?.lightingVariants && (
-          <div className="nc-card-alt mt-3 p-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span
-                className="inline-flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: "var(--ink)" }}
-              >
-                <Sun className="h-3.5 w-3.5" style={{ color: "var(--warn)" }} />
-                Foil Lighting Condition
-              </span>
-              <div
-                className="inline-flex rounded-full p-0.5 text-xs"
-                style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
-              >
-                <button
-                  type="button"
-                  onClick={() => handleSwitchLighting("shade")}
-                  className="cursor-pointer rounded-full px-3 py-1 transition-colors"
-                  style={{
-                    background: lightingCondition === "shade" ? "var(--pop)" : "transparent",
-                    color: lightingCondition === "shade" ? "var(--pop-contrast)" : "var(--ink-muted)",
-                    fontWeight: lightingCondition === "shade" ? 600 : 500
-                  }}
-                >
-                  Diffused Shade
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSwitchLighting("sunlight")}
-                  className="cursor-pointer rounded-full px-3 py-1 transition-colors"
-                  style={{
-                    background: lightingCondition === "sunlight" ? "var(--warn)" : "transparent",
-                    color:
-                      lightingCondition === "sunlight" ? "var(--pop-contrast)" : "var(--ink-muted)",
-                    fontWeight: lightingCondition === "sunlight" ? 600 : 500
-                  }}
-                >
-                  Direct Sunlight (Glare)
-                </button>
-              </div>
-            </div>
-            {lightingCondition === "sunlight" && (
-              <div
-                className="mt-2 rounded-lg px-2.5 py-1.5 text-xs"
-                style={{
-                  background: "var(--warn-soft)",
-                  border: "1px solid var(--warn)",
-                  color: "var(--ink)"
-                }}
-              >
-                Direct sunlight creates specular foil glare — compare with Diffused Shade or drag a
-                tight crop box around NAFDAC Reg No.
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Compact Multi-Side Panel Tabs */}
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          {([0, 1] as const).map((idx) => {
-            const isActive = activeSlot === idx;
-            const loaded = Boolean(slots[idx].img);
-            return (
-              <div
-                key={idx}
-                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors"
-                style={{
-                  background: isActive ? "var(--pop-soft)" : "var(--surface-alt)",
-                  border: `1px solid ${isActive ? "var(--pop)" : "var(--line)"}`,
-                  color: isActive ? "var(--ink)" : "var(--ink-muted)"
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveSlot(idx)}
-                  className="flex flex-1 cursor-pointer items-center gap-2 text-left"
-                >
-                  <span
-                    className="inline-block h-2 w-2 shrink-0 rounded-full"
-                    style={{ background: loaded ? "var(--ok)" : "var(--line)" }}
+      {/* Main Hairline Check Stage */}
+      <section
+        ref={stageRef}
+        className="space-y-6 border-y py-8"
+        style={{ borderColor: "var(--line)" }}
+      >
+        <div
+          className="space-y-4 rounded-lg p-6 text-center"
+          style={{ backgroundColor: "var(--wash)" }}
+        >
+          {!anyImageLoaded && !cameraActive && (
+            <>
+              <div>
+                <label className="nc-btn-primary nc-ui-shift inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3 t-body">
+                  <Camera className="h-4 w-4" />
+                  <span>Take photo or upload pack</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    onChange={handleFileChange}
                   />
-                  <span className="truncate">{SLOT_TITLES[idx]}</span>
+                </label>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-5 t-sm">
+                <button
+                  type="button"
+                  onClick={startCamera}
+                  className="cursor-pointer font-medium hover:underline"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  Open live camera
                 </button>
-                {idx === 1 && loaded && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSecondSideEnabled(true);
+                    setActiveSlot(1);
+                  }}
+                  className="cursor-pointer font-medium hover:underline"
+                  style={{ color: "var(--pop)" }}
+                >
+                  + Add back of box (expiry and batch)
+                </button>
+              </div>
+            </>
+          )}
+
+          {cameraError && (
+            <div className="t-sm font-medium" style={{ color: "var(--danger)" }}>
+              {cameraError}
+            </div>
+          )}
+
+          {cameraActive && (
+            <div className="space-y-3 text-left">
+              <video
+                ref={videoRef}
+                className="max-h-72 w-full rounded-lg bg-[#0B1315] object-contain"
+                muted
+                playsInline
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={captureWebcamFrame}
+                  className="nc-btn-primary nc-ui-shift inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 t-body"
+                >
+                  <Camera className="h-4 w-4" />
+                  Capture frame
+                </button>
+                <button
+                  type="button"
+                  onClick={stopCamera}
+                  className="inline-flex cursor-pointer items-center gap-1.5 t-sm font-medium hover:underline"
+                  style={{ color: "var(--danger)" }}
+                >
+                  <StopCircle className="h-4 w-4" />
+                  Close camera
+                </button>
+              </div>
+            </div>
+          )}
+
+          {anyImageLoaded && (
+            <div className="space-y-4 text-left">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  {(secondSideEnabled || Boolean(slots[1].img)) && (
+                    <div className="nc-segment t-sm">
+                      {([0, 1] as const).map((idx) => {
+                        const active = activeSlot === idx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActiveSlot(idx)}
+                            className="nc-ui-shift cursor-pointer px-3 py-1.5"
+                            style={{
+                              backgroundColor: active ? "var(--pop)" : "transparent",
+                              color: active ? "var(--pop-contrast)" : "var(--ink-muted)",
+                              fontWeight: active ? 600 : 400
+                            }}
+                          >
+                            {idx === 0 ? "Front / NAFDAC" : "Back / Expiry"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {activePackSpec?.lightingVariants && (
+                    <div className="nc-segment t-sm">
+                      <button
+                        type="button"
+                        onClick={() => handleSwitchLighting("shade")}
+                        className="nc-ui-shift cursor-pointer px-3 py-1.5"
+                        style={{
+                          backgroundColor:
+                            lightingCondition === "shade" ? "var(--pop)" : "transparent",
+                          color:
+                            lightingCondition === "shade" ? "var(--pop-contrast)" : "var(--ink-muted)",
+                          fontWeight: lightingCondition === "shade" ? 600 : 400
+                        }}
+                      >
+                        Shade photo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSwitchLighting("sunlight")}
+                        className="nc-ui-shift cursor-pointer px-3 py-1.5"
+                        style={{
+                          backgroundColor:
+                            lightingCondition === "sunlight" ? "var(--warn)" : "transparent",
+                          color:
+                            lightingCondition === "sunlight"
+                              ? "var(--pop-contrast)"
+                              : "var(--ink-muted)",
+                          fontWeight: lightingCondition === "sunlight" ? 600 : 400
+                        }}
+                      >
+                        Sunlight glare
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={clearAllSlots}
+                  className="inline-flex cursor-pointer items-center gap-1 t-sm hover:underline"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  <X className="h-3.5 w-3.5" />
+                  Clear photo
+                </button>
+              </div>
+
+              <div className="overflow-hidden rounded-lg bg-[#0B1315]">
+                <canvas
+                  ref={canvasRef}
+                  onMouseDown={(e) => {
+                    if (!currentSlot.img) return;
+                    const pt = toCanvasCoords(e.clientX, e.clientY);
+                    setIsDragging(true);
+                    setDragStart(pt);
+                    setSlots((prev) => {
+                      const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                      next[activeSlot] = {
+                        ...prev[activeSlot],
+                        cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 }
+                      };
+                      return next;
+                    });
+                  }}
+                  onMouseMove={(e) => {
+                    if (!isDragging || !dragStart) return;
+                    const pt = toCanvasCoords(e.clientX, e.clientY);
+                    const nextCrop: CropBox = {
+                      x: Math.min(dragStart.x, pt.x),
+                      y: Math.min(dragStart.y, pt.y),
+                      w: Math.abs(pt.x - dragStart.x),
+                      h: Math.abs(pt.y - dragStart.y)
+                    };
+                    setSlots((prev) => {
+                      const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                      next[activeSlot] = { ...prev[activeSlot], cropBox: nextCrop };
+                      return next;
+                    });
+                  }}
+                  onMouseUp={() => setIsDragging(false)}
+                  onMouseLeave={() => setIsDragging(false)}
+                  className="block max-h-[340px] w-full cursor-crosshair object-contain"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 t-sm">
+                <div className="flex flex-wrap items-center gap-4">
+                  <label className="cursor-pointer font-medium hover:underline" style={{ color: "var(--pop)" }}>
+                    Replace photo
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      className="hidden"
+                      onChange={handleFileChange}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={rotateActiveSlot}
+                    disabled={!currentSlot.img}
+                    className="inline-flex cursor-pointer items-center gap-1 hover:underline disabled:opacity-40"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
+                    <RotateCw className="h-3.5 w-3.5" />
+                    Rotate 90°
+                  </button>
+                  <span className="inline-flex items-center gap-1" style={{ color: "var(--ink-muted)" }}>
+                    <Crop className="h-3.5 w-3.5" />
+                    {currentSlot.cropBox && currentSlot.cropBox.w > 12
+                      ? `Cropped ${Math.round(currentSlot.cropBox.w)}x${Math.round(currentSlot.cropBox.h)} px (<= ${maxFullFrameDim} px when full)`
+                      : "Drag on photo to focus NAFDAC print"}
+                  </span>
+                  {currentSlot.cropBox && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSlots((prev) => {
+                          const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
+                          next[activeSlot] = { ...prev[activeSlot], cropBox: null };
+                          return next;
+                        })
+                      }
+                      className="inline-flex cursor-pointer items-center gap-1 hover:underline"
+                      style={{ color: "var(--ink)" }}
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Reset crop
+                    </button>
+                  )}
+                </div>
+
+                {!secondSideEnabled && !slots[1].img && (
                   <button
                     type="button"
                     onClick={() => {
-                      clearSlot(1);
-                      setActiveSlot(0);
+                      setSecondSideEnabled(true);
+                      setActiveSlot(1);
                     }}
-                    title="Remove Side 2 photo"
-                    className="ml-1 cursor-pointer rounded-full p-0.5"
-                    style={{ color: "var(--ink-muted)" }}
+                    className="cursor-pointer font-medium hover:underline"
+                    style={{ color: "var(--pop)" }}
                   >
-                    <X className="h-3.5 w-3.5" />
+                    + Add back side
                   </button>
                 )}
               </div>
-            );
-          })}
-        </div>
 
-        {/* Darkroom Optical Inspection Canvas */}
-        <div
-          className="mt-2.5 overflow-hidden rounded-xl bg-[#09090B]"
-          style={{ border: "1px solid var(--line)" }}
-        >
-          <canvas
-            ref={canvasRef}
-            onMouseDown={(e) => {
-              if (!currentSlot.img) return;
-              const pt = toCanvasCoords(e.clientX, e.clientY);
-              setIsDragging(true);
-              setDragStart(pt);
-              setSlots((prev) => {
-                const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-                next[activeSlot] = {
-                  ...prev[activeSlot],
-                  cropBox: { x: pt.x, y: pt.y, w: 0, h: 0 }
-                };
-                return next;
-              });
-            }}
-            onMouseMove={(e) => {
-              if (!isDragging || !dragStart) return;
-              const pt = toCanvasCoords(e.clientX, e.clientY);
-              const nextCrop: CropBox = {
-                x: Math.min(dragStart.x, pt.x),
-                y: Math.min(dragStart.y, pt.y),
-                w: Math.abs(pt.x - dragStart.x),
-                h: Math.abs(pt.y - dragStart.y)
-              };
-              setSlots((prev) => {
-                const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-                next[activeSlot] = { ...prev[activeSlot], cropBox: nextCrop };
-                return next;
-              });
-            }}
-            onMouseUp={() => setIsDragging(false)}
-            onMouseLeave={() => setIsDragging(false)}
-            className="block max-h-[380px] w-full cursor-crosshair object-contain"
-          />
-        </div>
+              <div className="flex flex-wrap items-center gap-5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleRunScan}
+                  disabled={!anyImageLoaded || scanning}
+                  className="nc-btn-primary nc-ui-shift cursor-pointer px-5 py-2.5 t-body disabled:opacity-50"
+                >
+                  {scanButtonLabel}
+                </button>
 
-        <div
-          className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs"
-          style={{ color: "var(--ink-muted)" }}
-        >
-          <span className="inline-flex items-center gap-1.5 font-mono-code text-xs">
-            <Crop className="h-3.5 w-3.5" style={{ color: "var(--ok)" }} />
-            {currentSlot.img
-              ? currentSlot.cropBox && currentSlot.cropBox.w > 12
-                ? `ROI Crop: ${Math.round(currentSlot.cropBox.w)}×${Math.round(currentSlot.cropBox.h)} px`
-                : `${loadedCount > 1 ? "2 sides queued · " : ""}Full Frame ≤${maxFullFrameDim}px · ${currentSlot.label}`
-              : loadedCount > 0
-                ? `Side ${activeSlot + 1} empty · ${loadedCount} side loaded`
-                : "No pack image loaded yet"}
-          </span>
-          {currentSlot.cropBox && (
-            <button
-              type="button"
-              onClick={() =>
-                setSlots((prev) => {
-                  const next: [PanelSlot, PanelSlot] = [prev[0], prev[1]];
-                  next[activeSlot] = { ...prev[activeSlot], cropBox: null };
-                  return next;
-                })
-              }
-              className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold underline"
-              style={{ color: "var(--ink)" }}
-            >
-              <RotateCcw className="h-3 w-3" /> Reset Crop
-            </button>
+                {activePackSpec && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectSample(activePackSpec, true)}
+                    className="cursor-pointer t-body font-medium hover:underline"
+                    style={{ color: "var(--pop)" }}
+                  >
+                    Inspect known label record →
+                  </button>
+                )}
+              </div>
+
+              {scanError && (
+                <div className="t-sm font-medium" style={{ color: "var(--warn)" }}>
+                  {scanError} Enter the printed number and medicine name below to verify immediately.
+                </div>
+              )}
+            </div>
           )}
         </div>
 
-        {/* Primary Action Strip */}
-        <div
-          className="mt-4 flex flex-wrap items-center gap-2 pt-4"
-          style={{ borderTop: "1px solid var(--line)" }}
-        >
-          <button
-            type="button"
-            onClick={handleRunScan}
-            disabled={!anyImageLoaded || scanning}
-            className="nc-btn-primary inline-flex flex-1 cursor-pointer items-center justify-center gap-2 px-4 py-2.5 text-xs disabled:opacity-45"
-          >
-            <Play className="h-3.5 w-3.5" />
-            {scanButtonLabel}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onRunManualInspect(draft)}
-            className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2.5 text-xs"
-          >
-            <FileSearch className="h-3.5 w-3.5" />
-            Verify Fields
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setManualOpen((v) => !v)}
-            className="cursor-pointer px-2 text-xs font-semibold underline"
-            style={{ color: "var(--ink-muted)" }}
-          >
-            {manualOpen ? "Hide Fields" : "Edit Fields"}
-          </button>
+        {/* Problem #1 Taught Explicitly: Match NAFDAC Number TO the Product on the Box */}
+        <div className="space-y-2.5">
+          <div className="t-sm font-semibold" style={{ color: "var(--ink)" }}>
+            Match a printed NAFDAC number to the medicine on the box
+          </div>
+          <p className="t-sm" style={{ color: "var(--ink-muted)" }}>
+            Checking a number alone can approve a clone. Enter both the number and what the carton claims to be.
+          </p>
+          <form onSubmit={handleManualSubmit} className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
+            <input
+              type="text"
+              value={nrnInput}
+              onChange={(e) => setNrnInput(e.target.value)}
+              placeholder="NAFDAC no. (e.g. A4-5363)"
+              aria-label="NAFDAC registration number"
+              className="nc-input num-tabular min-w-0 flex-1 px-3.5 py-2.5 t-body"
+            />
+            <input
+              type="text"
+              value={productInput}
+              onChange={(e) => setProductInput(e.target.value)}
+              placeholder="Product or active (e.g. Lonart)"
+              aria-label="Product or active ingredient on box"
+              className="nc-input min-w-0 flex-1 px-3.5 py-2.5 t-body"
+            />
+            <input
+              type="text"
+              value={expiryInput}
+              onChange={(e) => setExpiryInput(e.target.value)}
+              placeholder="EXP (optional)"
+              aria-label="Printed expiry date"
+              className="nc-input num-tabular w-full px-3.5 py-2.5 t-body sm:w-32"
+            />
+            <button
+              type="submit"
+              className="nc-btn-outline nc-ui-shift shrink-0 cursor-pointer px-5 py-2.5 t-body font-semibold"
+            >
+              Match
+            </button>
+          </form>
         </div>
-
-        {scanError && (
-          <div
-            className="mt-3 rounded-xl px-3.5 py-2.5 text-xs"
-            style={{
-              background: "var(--warn-soft)",
-              border: "1px solid var(--warn)",
-              color: "var(--ink)"
-            }}
-          >
-            <strong>Extraction Notice:</strong> {scanError} Use <strong>Verify Fields</strong> to
-            run the Code Guard directly.
-          </div>
-        )}
-
-        {manualOpen && (
-          <div className="nc-card-alt mt-4 p-4">
-            <div className="mb-2.5 text-xs font-semibold" style={{ color: "var(--ink)" }}>
-              Manual / Reference Inspector{" "}
-              <span className="font-mono-code font-normal" style={{ color: "var(--ink-muted)" }}>
-                (MANUAL_INSPECTOR)
-              </span>
-            </div>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <label className="text-xs">
-                <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
-                  NAFDAC / US NDC
-                </span>
-                <input
-                  type="text"
-                  value={draft.nafdacRegNumber}
-                  onChange={(e) => setDraft({ ...draft, nafdacRegNumber: e.target.value })}
-                  className="nc-input mt-1 w-full px-2.5 py-1.5 font-mono-code text-xs"
-                />
-              </label>
-              <label className="text-xs">
-                <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
-                  Brand Name
-                </span>
-                <input
-                  type="text"
-                  value={draft.brandName}
-                  onChange={(e) => setDraft({ ...draft, brandName: e.target.value })}
-                  className="nc-input mt-1 w-full px-2.5 py-1.5 text-xs"
-                />
-              </label>
-              <label className="text-xs">
-                <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
-                  Active Ingredients (comma-separated)
-                </span>
-                <input
-                  type="text"
-                  value={draft.genericIngredients.join(", ")}
-                  onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      genericIngredients: e.target.value
-                        .split(",")
-                        .map((s) => s.trim())
-                        .filter(Boolean)
-                    })
-                  }
-                  className="nc-input mt-1 w-full px-2.5 py-1.5 text-xs"
-                />
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs">
-                  <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
-                    MFG
-                  </span>
-                  <input
-                    type="text"
-                    value={draft.manufacturingDate ?? ""}
-                    onChange={(e) => setDraft({ ...draft, manufacturingDate: e.target.value })}
-                    className="nc-input mt-1 w-full px-2 py-1.5 font-mono-code text-xs"
-                  />
-                </label>
-                <label className="text-xs">
-                  <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
-                    EXP
-                  </span>
-                  <input
-                    type="text"
-                    value={draft.expiryDate}
-                    onChange={(e) => setDraft({ ...draft, expiryDate: e.target.value })}
-                    className="nc-input mt-1 w-full px-2 py-1.5 font-mono-code text-xs"
-                  />
-                </label>
-              </div>
-            </div>
-            <div className="mt-3 flex justify-end">
-              <button
-                type="button"
-                onClick={() => onRunManualInspect(draft)}
-                className="nc-btn-primary cursor-pointer px-4 py-1.5 text-xs"
-              >
-                Run Code Verification
-              </button>
-            </div>
-          </div>
-        )}
       </section>
 
-      {/* Right 5 Columns: Tabbed Pack Library + Instant Verdict Preview + Counter Basket */}
-      <aside className="space-y-5 lg:col-span-5">
-        <div className="nc-card p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
-              Pack Test Library
-            </h2>
-            <span className="font-mono-code text-xs" style={{ color: "var(--ink-muted)" }}>
-              {ALL_PACKS.length} verified fixtures
-            </span>
-          </div>
-
-          {/* 3 Clean Category Tabs */}
-          <div
-            className="mt-3 grid grid-cols-3 gap-1 rounded-full p-1 text-xs"
-            style={{ background: "var(--surface-alt)", border: "1px solid var(--line)" }}
+      {/* Real Photographed Nigerian Packs (Zero manufactured images) */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="t-h2 font-normal" style={{ color: "var(--ink)" }}>
+            Real photographed Nigerian packs
+          </h2>
+          <button
+            type="button"
+            onClick={() => setShowAllRealPacks((v) => !v)}
+            className="cursor-pointer t-sm font-medium hover:underline"
+            style={{ color: "var(--pop)" }}
           >
-            {(
-              [
-                ["demos", `Demos (${samples.length})`],
-                ["blisters", `Blisters (${realBlisters.length})`],
-                ["cartons", `Cartons (${realCartons.length})`]
-              ] as const
-            ).map(([tabKey, tabLabel]) => {
-              const active = libraryTab === tabKey;
-              return (
-                <button
-                  key={tabKey}
-                  type="button"
-                  onClick={() => setLibraryTab(tabKey)}
-                  className="cursor-pointer rounded-full px-2 py-1.5 transition-colors"
-                  style={{
-                    background: active ? "var(--surface)" : "transparent",
-                    color: active ? "var(--ink)" : "var(--ink-muted)",
-                    fontWeight: active ? 600 : 500,
-                    border: active ? "1px solid var(--line)" : "1px solid transparent"
-                  }}
-                >
-                  {tabLabel}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Tab Pack List */}
-          <div className="mt-3 space-y-2">
-            {activeTabItems.map((pack) => {
-              const active = selectedSampleId === pack.id;
-              const isVerified = pack.expectedVerdict === "REGISTRY_VERIFIED";
-              const isCloned = pack.expectedVerdict === "CLONED_NUMBER_SUSPECTED";
-
-              const tagText = isCloned
-                ? "CLONED"
-                : isVerified
-                  ? "ACTIVE"
-                  : pack.lightingVariants
-                    ? "SHADE/SUN"
-                    : pack.secondaryImagePath
-                      ? "2 SIDES"
-                      : "EXPIRED";
-
-              const tagStyle = isCloned
-                ? { bg: "var(--danger-soft)", color: "var(--danger)" }
-                : isVerified
-                  ? { bg: "var(--ok-soft)", color: "var(--ok)" }
-                  : pack.lightingVariants
-                    ? { bg: "var(--pop-soft)", color: "var(--pop)" }
-                    : { bg: "var(--warn-soft)", color: "var(--warn)" };
-
-              return (
-                <button
-                  key={pack.id}
-                  type="button"
-                  onClick={() => handleSampleClick(pack)}
-                  className="w-full cursor-pointer rounded-xl p-3 text-left transition-colors"
-                  style={{
-                    background: active ? "var(--pop-soft)" : "var(--surface-alt)",
-                    border: `1px solid ${active ? "var(--pop)" : "var(--line)"}`
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-xs font-semibold" style={{ color: "var(--ink)" }}>
-                      {pack.title}
-                    </span>
-                    <span
-                      className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
-                      style={{ background: tagStyle.bg, color: tagStyle.color }}
-                    >
-                      {tagText}
-                    </span>
-                  </div>
-                  <div
-                    className="mt-1 truncate font-mono-code text-xs"
-                    style={{ color: "var(--ink-muted)" }}
-                  >
-                    {pack.subtitle}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+            {showAllRealPacks ? "Show fewer photos" : `Show all ${realPacks.length} real packs`}
+          </button>
         </div>
 
-        {/* Instant Forensic Verdict Preview Card */}
-        {report && (
-          <div className="nc-card overflow-hidden">
-            <div
-              className="flex items-center justify-between gap-2 px-4 py-2.5"
-              style={{
-                background: verdictStyle.bg,
-                borderTop: `3px solid ${verdictStyle.color}`,
-                borderBottom: "1px solid var(--line)"
-              }}
-            >
-              <div
-                className="flex min-w-0 items-center gap-1.5"
-                style={{ color: verdictStyle.color }}
-              >
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span className="truncate text-xs font-semibold">{report.headline}</span>
-              </div>
-              <span
-                className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[11px] font-semibold"
-                style={{ background: verdictStyle.color, color: "var(--pop-contrast)" }}
-              >
-                {formatVerdictLabel(report.verdict)}
-              </span>
-            </div>
-
-            <div className="space-y-3 p-4 text-xs">
-              <div className="nc-card-alt grid grid-cols-3 gap-2 p-2.5">
-                <div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    Reg / NDC
-                  </div>
-                  <div className="truncate font-mono-code font-semibold" style={{ color: "var(--ink)" }}>
-                    {report.normalizedReg.normalized || "Missing"}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    Claimed Brand
-                  </div>
-                  <div className="truncate font-semibold" style={{ color: "var(--ink)" }}>
-                    {activeExtraction.brandName || "—"}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    Expiry
-                  </div>
-                  <div className="truncate font-mono-code font-semibold" style={{ color: "var(--ink)" }}>
-                    {activeExtraction.expiryDate || "Not printed"}
-                  </div>
-                </div>
-              </div>
-
-              <p className="line-clamp-2 leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-                {report.summary}
-              </p>
-
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
+          {visibleRealPacks.map((pack) => {
+            const firstImage = pack.lightingVariants ? pack.lightingVariants.shade : pack.imagePath;
+            const shortBrand = pack.title.replace(/\s*\([^)]*\)/g, "");
+            return (
               <button
+                key={pack.id}
                 type="button"
-                onClick={onOpenVerdict}
-                className="nc-btn-primary inline-flex w-full cursor-pointer items-center justify-center gap-1.5 px-4 py-2.5 text-xs"
+                onClick={() => handleRealPackClick(pack)}
+                className="group nc-ui-shift cursor-pointer space-y-2 text-left"
               >
-                Open Full Forensic Diff
-                <ArrowRight className="h-3.5 w-3.5" />
+                <div
+                  className="aspect-[4/3] w-full overflow-hidden rounded-lg border"
+                  style={{ borderColor: "var(--line)", backgroundColor: "var(--surface)" }}
+                >
+                  <img
+                    src={firstImage}
+                    alt={pack.title}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <div
+                    className="truncate t-body font-semibold group-hover:underline"
+                    style={{ color: "var(--ink)" }}
+                  >
+                    {shortBrand}
+                  </div>
+                  <div className="num-tabular truncate t-sm" style={{ color: "var(--ink-muted)" }}>
+                    {pack.referenceExtraction.nafdacRegNumber || "Unlisted"}
+                  </div>
+                </div>
               </button>
-            </div>
-          </div>
-        )}
+            );
+          })}
+        </div>
+      </section>
 
-        <CounterBasketPanel
-          items={basketItems}
-          activeItemId={activeBasketItemId}
-          pointOfPurchase={marketLocation}
-          onSelectItem={onSelectBasketItem}
-          onRemoveItem={onRemoveBasketItem}
-          onClearBasket={onClearBasket}
-          onLoadPharmacyCounterDemo={onLoadPharmacyCounterDemo}
-        />
-      </aside>
+      {/* Text-Only Counter Cases (No fake generated cartons) */}
+      <section className="space-y-3 border-t pt-6" style={{ borderColor: "var(--line)" }}>
+        <h2 className="t-h2 font-normal" style={{ color: "var(--ink)" }}>
+          Real counter test cases
+        </h2>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 t-body">
+          {COUNTER_CASES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleCounterCaseClick(item.id)}
+              className="inline-flex cursor-pointer items-center gap-2 hover:underline"
+              style={{ color: "var(--ink)" }}
+            >
+              <span
+                className="inline-block h-2 w-2 rounded-full"
+                style={{ backgroundColor: item.dotColor }}
+              />
+              <span className="num-tabular">{item.label}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={onLoadPharmacyCounterDemo}
+            className="cursor-pointer font-semibold hover:underline"
+            style={{ color: "var(--pop)" }}
+          >
+            Try 4-pack counter visit →
+          </button>
+        </div>
+      </section>
     </div>
   );
 }

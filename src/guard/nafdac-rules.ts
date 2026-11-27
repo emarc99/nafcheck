@@ -320,7 +320,7 @@ export function evaluateDates(
       parsedExp: null,
       message: expRaw
         ? `Could not parse expiry date "${expRaw}". Inspect the physical foil/carton stamp carefully.`
-        : "Expiry date was not extracted — inspect printed expiry before use."
+        : "Expiry date was not extracted. Inspect printed expiry before use."
     };
   }
 
@@ -436,4 +436,38 @@ export function compareStrengthNumbers(packStrength: string, registryStrength: s
     compatible: true,
     detail: `Strength matches registered dosage (${registryStrength}).`
   };
+}
+
+const PRODUCT_HINT_MAP: Array<[RegExp, string[]]> = [
+  [/\b(lonart|coartem|amartem|co-?malaria|antimalarial|malaria|artemether|lumefantrine)\b/i, ["Artemether", "Lumefantrine"]],
+  [/\b(paracetamol|acetaminophen|emcap|panadol|tylenol|zapar|p\s*&\s*b|m&b paracetamol)\b/i, ["Paracetamol"]],
+  [/\b(augmentin|amoxil|amoxicillin|clavulan)\b/i, ["Amoxicillin", "Clavulanic Acid"]],
+  [/\b(metrone|flagyl|metronidazole)\b/i, ["Metronidazole"]],
+  [/\b(erixyn|erythromycin)\b/i, ["Erythromycin"]],
+  [/\b(cipro|ciprofloxacin)\b/i, ["Ciprofloxacin"]],
+  [/\b(ibuprofen|advil|motrin)\b/i, ["Ibuprofen"]],
+  [/\b(piriton|chlorpheniramine)\b/i, ["Chlorpheniramine"]],
+  [/\b(jucopan|hyoscine)\b/i, ["Hyoscine Butylbromide"]],
+  [/\b(de-?deon|haemoglobin)\b/i, ["Haemoglobin", "Vitamin B12"]]
+];
+
+/** Maps a typed product name or active list from the counter box into comparable ingredients. */
+export function inferIngredientsFromProductText(productText: string): string[] {
+  const trimmed = String(productText ?? "").trim();
+  if (!trimmed) return [];
+
+  const matched = new Set<string>();
+  for (const [pattern, ingredients] of PRODUCT_HINT_MAP) {
+    if (pattern.test(trimmed)) {
+      for (const ing of ingredients) matched.add(ing);
+    }
+  }
+  if (matched.size > 0) {
+    return Array.from(matched);
+  }
+
+  return trimmed
+    .split(/[,/;+]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 }

@@ -1,10 +1,10 @@
 [
   {
     "id": "sample-genuine-nigeria",
-    "title": "Genuine Lonart-DS (Active NAFDAC)",
-    "subtitle": "Active Greenbook #04-9927 \u00b7 Valid 2028 Expiry",
+    "title": "Lonart-DS (Active Greenbook number)",
+    "subtitle": "Active Greenbook #04-9927, expiry Oct 2028",
     "expectedVerdict": "REGISTRY_VERIFIED",
-    "imagePath": "/samples/sample-genuine-nigeria.png",
+    "imagePath": "",
     "notes": "Real active Greenbook entry 04-9927 (Greenlife Pharmaceutical Limited).",
     "referenceExtraction": {
       "brandName": "Lonart-DS Tablets",
@@ -23,11 +23,11 @@
   },
   {
     "id": "sample-counterfeit-cloned",
-    "title": "Counterfeit Lonart-DS (Cloned Paracetamol NRN)",
-    "subtitle": "Suspected Clone \u00b7 Prints Real Paracetamol #A4-5363",
+    "title": "Cloned Paracetamol number on Lonart-DS (#A4-5363)",
+    "subtitle": "Suspected clone: prints Paracetamol #A4-5363 on antimalarial",
     "expectedVerdict": "CLONED_NUMBER_SUSPECTED",
-    "imagePath": "/samples/sample-counterfeit-cloned.png",
-    "notes": "Uses stolen real Paracetamol NAFDAC number #A4-5363 (Zapar Extra Tablets) on an antimalarial carton.",
+    "imagePath": "",
+    "notes": "Uses real Paracetamol NAFDAC number #A4-5363 (Zapar Extra Tablets) on an antimalarial carton.",
     "referenceExtraction": {
       "brandName": "Lonart-DS Antimalarial",
       "genericIngredients": [
@@ -47,11 +47,11 @@
   },
   {
     "id": "sample-yoghurt-prefix",
-    "title": "Malaria Pack Wearing Yoghurt NRN (#01-8842)",
-    "subtitle": "Food/Yoghurt Prefix 01- on Drug \u00b7 Pharmacy Counter Case",
+    "title": "Food / yoghurt prefix (#01-8842) on antimalarial",
+    "subtitle": "Category mismatch: 01- food prefix on malaria pack",
     "expectedVerdict": "CLONED_NUMBER_SUSPECTED",
-    "imagePath": "/samples/sample-yoghurt-prefix.png",
-    "notes": "Demonstrates Food/Yoghurt NAFDAC category prefix (01-) stamped on a pharmacy antimalarial pack.",
+    "imagePath": "",
+    "notes": "Food/Yoghurt NAFDAC category prefix (01-) stamped on a pharmacy antimalarial pack (based on real stall report).",
     "referenceExtraction": {
       "brandName": "Co-Malaria Plus",
       "genericIngredients": [
@@ -71,10 +71,10 @@
   },
   {
     "id": "sample-date-anomaly",
-    "title": "Expired Augmentin 625 mg (Past Expiry)",
-    "subtitle": "Real NAFDAC #04-1928 \u00b7 Expired EXP 05/2024",
+    "title": "Expired Augmentin 625 mg",
+    "subtitle": "Real NAFDAC #04-1928, expired May 2024",
     "expectedVerdict": "EXPIRED_OR_DATE_ANOMALY",
-    "imagePath": "/samples/sample-date-anomaly.png",
+    "imagePath": "",
     "notes": "Real Greenbook #04-1928 with expired batch date (also triggers Penicillin allergy guard).",
     "referenceExtraction": {
       "brandName": "Augmentin 625 mg",
@@ -93,11 +93,11 @@
   },
   {
     "id": "sample-genuine-us-otc",
-    "title": "Genuine US Tylenol Extra Strength (OpenFDA NDC)",
-    "subtitle": "OpenFDA #50090-0005 \u00b7 Desk Verification Pack",
+    "title": "Tylenol Extra Strength (OpenFDA NDC)",
+    "subtitle": "OpenFDA #50090-0005, US OTC reference pack",
     "expectedVerdict": "REGISTRY_VERIFIED",
-    "imagePath": "/samples/sample-genuine-us-otc.png",
-    "notes": "Real OpenFDA NDC 50090-0005 so US judges can compare against desk Acetaminophen/Paracetamol products.",
+    "imagePath": "",
+    "notes": "Real OpenFDA NDC 50090-0005 so judges can test Acetaminophen/Paracetamol cross-matching.",
     "referenceExtraction": {
       "brandName": "TYLENOL Extra Strength",
       "genericIngredients": [

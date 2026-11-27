@@ -32,7 +32,7 @@
       "drugsB": ["warfarin", "apixaban", "rivaroxaban", "clopidogrel"],
       "citation": "FDA DailyMed NSAID & Anticoagulant Bleeding Boxed Warning",
       "englishWarning": "High bleeding risk: combining NSAID pain relievers (such as Ibuprofen, Diclofenac, Naproxen, or Aspirin) with blood thinners like Warfarin substantially elevates gastrointestinal and internal bleeding risk.",
-      "pidginWarning": "Serious bleeding warning: no mix pain drug like Ibuprofen, Diclofenac, or Aspirin with blood-thinning medicine like Warfarin — e fit cause heavy stomach or body bleeding.",
+      "pidginWarning": "Serious bleeding warning: no mix pain drug like Ibuprofen, Diclofenac, or Aspirin with blood-thinning medicine like Warfarin, e fit cause heavy stomach or body bleeding.",
       "yorubaWarning": "Ikilo eje jijo: ma se lo ogun irora bi Ibuprofen tabi Diclofenac pelu ogun ti n mu eje san bi Warfarin, o le fa eje jijo ninu ikun."
     },
     {
@@ -76,7 +76,7 @@
       "drugsB": ["warfarin", "alcohol", "disulfiram"],
       "citation": "FDA Flagyl (Metronidazole) Prescribing Information",
       "englishWarning": "Metronidazole interaction alert: Metronidazole can markedly increase Warfarin bleeding effects and causes severe nausea/flushing (disulfiram-like reaction) with alcohol.",
-      "pidginWarning": "Flagyl warning: Metronidazole (Flagyl) fit make Warfarin cause heavy bleeding, and e dey clash bad with alcohol (hot drink) — wait at least 3 days after finishing dose.",
+      "pidginWarning": "Flagyl warning: Metronidazole (Flagyl) fit make Warfarin cause heavy bleeding, and e dey clash bad with alcohol (hot drink). Wait at least 3 days after finishing dose.",
       "yorubaWarning": "Ikilo Flagyl: Metronidazole le mu ki Warfarin fa eje jijo pupo, o si le fa eebi ati riru inu ti a ba lo pelu oti lile."
     },
     {

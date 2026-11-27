@@ -1,404 +1,419 @@
 import { useState } from "react";
-import {
-  AlertOctagon,
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Cloud,
-  ExternalLink,
-  FileWarning,
-  Globe,
-  Lock
-} from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { summarizeCounterBasket } from "../guard/counter-basket";
 import { formatVerdictLabel } from "../guard/verdict-labels";
-import type { PackExtraction, ProvenVerificationReport } from "../types/verification";
+import type {
+  CounterBasketItem,
+  InferenceTelemetry,
+  PackExtraction,
+  ProvenVerificationReport,
+  RecallSearchOutput,
+  RoutingMode
+} from "../types/verification";
+import { RecallGrounding } from "./RecallGrounding";
 
 interface VerificationCardProps {
   extraction: PackExtraction;
   report: ProvenVerificationReport | null;
+  lastTelemetry: InferenceTelemetry | null;
+  routingMode: RoutingMode;
+  basketItems: CounterBasketItem[];
+  recallOutput: RecallSearchOutput | null;
+  checkingRecalls: boolean;
+  showTechnicalChecks: boolean;
   canEscalateToCloud?: boolean;
   escalating?: boolean;
   onEscalateToCloud?: () => void;
+  onCheckRecalls: () => void;
   onDraftReport: () => void;
-  onBackToScanner?: () => void;
-  onOpenPrivateGuard?: () => void;
-  onOpenCloudGrounding?: () => void;
+  onOpenSlip: () => void;
+  onBackToScanner: () => void;
+  onOpenPrivateGuard: () => void;
+  onOpenPharmacyFallback: () => void;
 }
 
 export function VerificationCard({
   extraction,
   report,
+  lastTelemetry,
+  routingMode,
+  basketItems,
+  recallOutput,
+  checkingRecalls,
+  showTechnicalChecks,
   canEscalateToCloud = false,
   escalating = false,
   onEscalateToCloud,
+  onCheckRecalls,
   onDraftReport,
+  onOpenSlip,
   onBackToScanner,
   onOpenPrivateGuard,
-  onOpenCloudGrounding
+  onOpenPharmacyFallback
 }: VerificationCardProps) {
   const [jsonOpen, setJsonOpen] = useState(false);
 
   if (!report) {
     return (
-      <section className="nc-card p-8 text-center">
-        <div className="mx-auto max-w-md space-y-3">
-          <div
-            className="font-mono-code text-xs font-semibold uppercase tracking-widest"
-            style={{ color: "var(--ink-muted)" }}
+      <div className="mx-auto max-w-2xl space-y-4 py-12 text-center">
+        <h1 className="font-display t-h1 font-normal" style={{ color: "var(--ink)" }}>
+          No pack checked yet.
+        </h1>
+        <p className="t-body" style={{ color: "var(--ink-muted)" }}>
+          Snap a pack photo or enter a printed NAFDAC number with the product name to inspect the label story.
+        </p>
+        <div>
+          <button
+            type="button"
+            onClick={onBackToScanner}
+            className="nc-btn-primary nc-ui-shift inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 t-body"
           >
-            Forensic Pack Diff
-          </div>
-          <p className="text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-            Select or scan a medicine carton or blister strip on{" "}
-            <strong style={{ color: "var(--ink)" }}>Scan Pack</strong> to view the deterministic
-            side-by-side NAFDAC Greenbook &amp; OpenFDA verification diff.
-          </p>
-          {onBackToScanner && (
-            <button
-              type="button"
-              onClick={onBackToScanner}
-              className="nc-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-5 py-2 text-xs"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Go to 01 · Scan Pack
-            </button>
-          )}
+            <ArrowLeft className="h-4 w-4" />
+            Go to Check pack
+          </button>
         </div>
-      </section>
+      </div>
     );
   }
 
-  const isCloned = report.verdict === "CLONED_NUMBER_SUSPECTED";
-  const isVerified = report.verdict === "REGISTRY_VERIFIED";
-  const accentColor = isCloned ? "var(--danger)" : isVerified ? "var(--ok)" : "var(--warn)";
-  const accentSoft = isCloned ? "var(--danger-soft)" : isVerified ? "var(--ok-soft)" : "var(--warn-soft)";
-  const statusTag = isCloned ? "MISMATCH" : isVerified ? "MATCH" : "FLAG";
+  const isStop =
+    report.verdict === "CLONED_NUMBER_SUSPECTED" ||
+    report.verdict === "EXPIRED_OR_DATE_ANOMALY" ||
+    report.verdict === "FORMAT_INVALID";
+  const isMatch = report.verdict === "REGISTRY_VERIFIED";
+  const accentColor = isStop ? "var(--danger)" : isMatch ? "var(--ok)" : "var(--warn)";
+  const washBg = isStop ? "var(--danger-wash)" : isMatch ? "var(--ok-wash)" : "var(--warn-wash)";
+
+  const usedCloudScan = lastTelemetry?.inferenceSource === "IN_CLOUD";
+  const trustDotColor = usedCloudScan ? "var(--cloud)" : "var(--ok)";
+  const trustStatusText = usedCloudScan
+    ? "Cloud clarity scan. Online."
+    : routingMode === "blackout"
+      ? "Offline on device. 0 KB sent."
+      : "On-device check. 0 KB sent.";
+
+  const basketSummary = summarizeCounterBasket(basketItems);
+  const summaryParts: string[] = [];
+  if (basketSummary.verified > 0) summaryParts.push(`${basketSummary.verified} registry match`);
+  if (basketSummary.flagged > 0) summaryParts.push(`${basketSummary.flagged} do not buy`);
+  if (basketSummary.caution > 0) summaryParts.push(`${basketSummary.caution} check closer`);
 
   return (
-    <div className="space-y-6">
-      <section className="nc-card overflow-hidden">
-        {/* Calm Editorial Verdict Header with Hairline Accent Stripe */}
+    <div className="mx-auto max-w-3xl space-y-8">
+      {/* Progressive Counter Visit Bar: shown automatically once 2+ packs exist in visit */}
+      {basketItems.length >= 2 ? (
         <div
-          className="px-5 py-4"
-          style={{
-            background: accentSoft,
-            borderTop: `3px solid ${accentColor}`,
-            borderBottom: "1px solid var(--line)"
-          }}
+          className="flex flex-wrap items-center justify-between gap-3 border-b pb-3 t-sm"
+          style={{ borderColor: "var(--line)" }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5" style={{ color: accentColor }}>
-              {isCloned ? (
-                <AlertOctagon className="h-5 w-5 shrink-0" />
-              ) : isVerified ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0" />
-              ) : (
-                <AlertTriangle className="h-5 w-5 shrink-0" />
-              )}
-              <span className="font-serif-ed text-lg font-semibold tracking-tight sm:text-xl">
-                {report.headline}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 font-mono-code text-xs font-semibold">
+          <div className="num-tabular" style={{ color: "var(--ink)" }}>
+            <strong>Counter visit ({basketSummary.total} checked):</strong>{" "}
+            {summaryParts.join(", ")}.
+          </div>
+          <button
+            type="button"
+            onClick={onOpenSlip}
+            className="cursor-pointer font-semibold hover:underline"
+            style={{ color: "var(--pop)" }}
+          >
+            View counter proof slip →
+          </button>
+        </div>
+      ) : (
+        <div>
+          <button
+            type="button"
+            onClick={onBackToScanner}
+            className="inline-flex cursor-pointer items-center gap-1.5 t-sm font-medium hover:underline"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Check another pack
+          </button>
+        </div>
+      )}
+
+      {/* Flat Architectural Verdict Sheet */}
+      <section
+        className="overflow-hidden rounded-lg border"
+        style={{
+          backgroundColor: "var(--surface)",
+          borderColor: "var(--line)",
+          borderTop: `4px solid ${accentColor}`
+        }}
+      >
+        <div
+          className="space-y-3 border-b px-6 py-5"
+          style={{ backgroundColor: washBg, borderColor: "var(--line)" }}
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h1 className="font-display t-h2 font-semibold sm:text-[1.75rem]" style={{ color: accentColor }}>
+              {report.headline}
+            </h1>
+            <div
+              className="inline-flex shrink-0 items-center gap-2 t-sm font-semibold"
+              style={{ color: trustDotColor }}
+            >
               <span
-                className="rounded-full px-2.5 py-0.5"
-                style={{ background: accentColor, color: "var(--pop-contrast)" }}
-              >
-                {formatVerdictLabel(report.verdict)}
-              </span>
-              <span
-                className="rounded-full px-2.5 py-0.5"
-                style={{
-                  background: "var(--surface)",
-                  color: "var(--ink)",
-                  border: "1px solid var(--line)"
-                }}
-              >
-                CODE_VERIFIED
-              </span>
+                className="inline-block h-2 w-2 rounded-full"
+                style={{ backgroundColor: trustDotColor }}
+              />
+              <span>{trustStatusText}</span>
             </div>
           </div>
-          <p className="mt-2 text-xs leading-relaxed sm:text-sm" style={{ color: "var(--ink)" }}>
+
+          <p className="max-w-[65ch] t-body" style={{ color: "var(--ink)" }}>
             {report.summary}
+          </p>
+
+          <p className="max-w-[65ch] t-sm" style={{ color: "var(--ink-muted)" }}>
+            <strong>Scope limit:</strong> Proves printed label records against NAFDAC or OpenFDA data, not
+            chemical tablet contents. Always check the tamper seal and expiry crimp.
           </p>
         </div>
 
-        <div className="space-y-5 p-5">
-          {/* Validation-Gated Cloud Escalation Banner */}
+        <div className="space-y-6 p-6">
+          {/* Glare Cloud Clarity Helper (only when local OCR hit low confidence) */}
           {canEscalateToCloud &&
             (report.verdict === "FORMAT_INVALID" || !report.normalizedReg.normalized) &&
             onEscalateToCloud && (
               <div
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-xs"
-                style={{
-                  background: "var(--pop-soft)",
-                  border: "1px solid var(--pop)"
-                }}
+                className="flex flex-wrap items-center justify-between gap-3 border-b pb-4 t-sm"
+                style={{ borderColor: "var(--line)" }}
               >
-                <div className="min-w-0 flex-1">
-                  <div className="font-semibold" style={{ color: "var(--pop)" }}>
-                    Adaptive Hybrid Escalation · Low-Confidence Local OCR
-                  </div>
-                  <div className="mt-0.5" style={{ color: "var(--ink-muted)" }}>
-                    On-device Gemini Nano (0 KB sent) hit tiny print or foil glare — escalate this
-                    frame to Cloud Vision (~2s), or drag a tight crop box on the scanner for a 0 KB
-                    offline retry.
-                  </div>
-                </div>
+                <span style={{ color: "var(--ink-muted)" }}>
+                  Foil glare or tiny print hid digits offline. Escalate this single frame to Cloud Vision?
+                </span>
                 <button
                   type="button"
                   onClick={onEscalateToCloud}
                   disabled={escalating}
-                  className="nc-btn-primary inline-flex shrink-0 cursor-pointer items-center gap-1.5 px-4 py-2 text-xs disabled:opacity-50"
+                  className="cursor-pointer font-semibold underline disabled:opacity-50"
+                  style={{ color: "var(--cloud)" }}
                 >
-                  <Cloud className="h-3.5 w-3.5" />
-                  {escalating ? "Escalating…" : "Escalate Frame to Cloud Vision (~2s)"}
+                  {escalating ? "Re-scanning in cloud..." : "Re-scan frame with cloud clarity →"}
                 </button>
               </div>
             )}
 
-          {/* Pack-vs-Registry Comparison Matrix */}
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs sm:text-sm">
-              <thead>
-                <tr
-                  className="font-mono-code text-xs uppercase"
-                  style={{ borderBottom: "1px solid var(--line)", color: "var(--ink-muted)" }}
-                >
-                  <th className="pb-2.5 pr-4 font-semibold">Field</th>
-                  <th className="pb-2.5 pr-4 font-semibold">Pack Claimed</th>
-                  <th className="pb-2.5 pr-4 font-semibold">Official Registry Record</th>
-                  <th className="pb-2.5 text-right font-semibold">Guard</th>
-                </tr>
-              </thead>
-              <tbody className="text-xs">
-                <tr style={{ borderBottom: "1px solid var(--line)" }}>
-                  <td className="py-3 pr-4 font-semibold" style={{ color: "var(--ink-muted)" }}>
-                    Reg / NDC
-                  </td>
-                  <td className="py-3 pr-4 font-mono-code font-semibold" style={{ color: "var(--ink)" }}>
-                    {report.normalizedReg.normalized || extraction.nafdacRegNumber || "—"}
-                    {report.normalizedReg.corrections.length > 0 && (
-                      <span
-                        className="ml-2 rounded-full px-2 py-0.5 text-xs"
-                        style={{ background: "var(--pop-soft)", color: "var(--pop)" }}
-                      >
-                        from {report.normalizedReg.original}
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3 pr-4 font-mono-code" style={{ color: "var(--ink)" }}>
-                    {report.matchedRecord ? (
-                      <span className="inline-flex flex-wrap items-center gap-2">
-                        <span className="font-semibold">{report.matchedRecord.regNumber}</span>
-                        <a
-                          href={report.matchedRecord.sourceUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold underline"
-                          style={{ color: "var(--pop)" }}
-                        >
-                          {report.matchedRecord.registry === "NAFDAC_GREENBOOK"
-                            ? "Greenbook"
-                            : "OpenFDA"}
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </span>
-                    ) : (
-                      <span style={{ color: "var(--ink-muted)" }}>No offline match</span>
-                    )}
-                  </td>
-                  <td className="py-3 text-right">
-                    <span
-                      className="inline-block rounded-full px-2.5 py-0.5 font-mono-code text-xs font-semibold"
-                      style={{ background: accentSoft, color: accentColor }}
-                    >
-                      {statusTag}
-                    </span>
-                  </td>
-                </tr>
+          {/* Side-by-Side Hairline Comparison */}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="space-y-2.5 t-body">
+              <h2
+                className="border-b pb-2 t-sm font-semibold"
+                style={{ borderColor: "var(--line)", color: "var(--ink-muted)" }}
+              >
+                Printed on box
+              </h2>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Product:{" "}
+                </span>
+                <strong style={{ color: "var(--ink)" }}>
+                  {extraction.brandName || "Not printed"}
+                </strong>
+              </div>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Active ingredients:{" "}
+                </span>
+                <span style={{ color: "var(--ink)" }}>
+                  {extraction.genericIngredients.join(", ") || "Not extracted"}
+                </span>
+              </div>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Registration no.:{" "}
+                </span>
+                <strong className="num-tabular" style={{ color: "var(--ink)" }}>
+                  {report.normalizedReg.normalized || extraction.nafdacRegNumber || "Missing"}
+                </strong>
+              </div>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Expiry and batch:{" "}
+                </span>
+                <span className="num-tabular" style={{ color: "var(--ink)" }}>
+                  {extraction.expiryDate || "Not readable"}
+                  {extraction.batchNumber ? ` (Batch ${extraction.batchNumber})` : ""}
+                </span>
+              </div>
+            </div>
 
-                <tr style={{ borderBottom: "1px solid var(--line)" }}>
-                  <td className="py-3 pr-4 font-semibold" style={{ color: "var(--ink-muted)" }}>
-                    Brand &amp; Active
-                  </td>
-                  <td className="py-3 pr-4" style={{ color: "var(--ink)" }}>
-                    <div className="font-semibold">{extraction.brandName || "—"}</div>
-                    <div className="mt-0.5" style={{ color: "var(--ink-muted)" }}>
-                      {extraction.genericIngredients.join(", ") || "—"}
-                    </div>
-                  </td>
-                  <td className="py-3 pr-4" style={{ color: "var(--ink)" }}>
-                    <div className="font-semibold">{report.matchedRecord?.brandName ?? "—"}</div>
-                    <div className="mt-0.5" style={{ color: "var(--ink-muted)" }}>
-                      {report.matchedRecord?.genericIngredients.join(", ") ?? "—"}
-                    </div>
-                  </td>
-                  <td
-                    className="py-3 text-right font-mono-code text-xs font-semibold"
-                    style={{ color: accentColor }}
+            <div
+              className="space-y-2.5 t-body sm:border-l sm:pl-6"
+              style={{ borderColor: "var(--line)" }}
+            >
+              <h2
+                className="border-b pb-2 t-sm font-semibold"
+                style={{ borderColor: "var(--line)", color: "var(--ink-muted)" }}
+              >
+                Official NAFDAC / OpenFDA record
+              </h2>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Registered product:{" "}
+                </span>
+                <strong style={{ color: "var(--ink)" }}>
+                  {report.matchedRecord?.brandName ?? "No offline match"}
+                </strong>
+              </div>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Registered actives:{" "}
+                </span>
+                <span style={{ color: "var(--ink)" }}>
+                  {report.matchedRecord?.genericIngredients.join(", ") ?? "Verify online on Greenbook"}
+                </span>
+              </div>
+              <div>
+                <span className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  Result:{" "}
+                </span>
+                <strong style={{ color: accentColor }}>{formatVerdictLabel(report.verdict)}</strong>
+              </div>
+              {report.matchedRecord && (
+                <div>
+                  <a
+                    href={report.matchedRecord.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 t-sm font-semibold underline"
+                    style={{ color: "var(--pop)" }}
                   >
-                    {isCloned ? "DIFF!" : isVerified ? "OK" : "CHECK"}
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="py-3 pr-4 font-semibold" style={{ color: "var(--ink-muted)" }}>
-                    Expiry / Status
-                  </td>
-                  <td className="py-3 pr-4 font-mono-code" style={{ color: "var(--ink)" }}>
-                    EXP {extraction.expiryDate || "—"} ({extraction.dosageStrength || "—"})
-                  </td>
-                  <td className="py-3 pr-4" style={{ color: "var(--ink-muted)" }}>
-                    {report.matchedRecord
-                      ? `${report.matchedRecord.status} · ${report.matchedRecord.manufacturer}`
-                      : "Verify live on Greenbook"}
-                  </td>
-                  <td
-                    className="py-3 text-right font-mono-code text-xs font-semibold"
-                    style={{ color: "var(--ink-muted)" }}
-                  >
-                    Guard
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    Inspect{" "}
+                    {report.matchedRecord.registry === "NAFDAC_GREENBOOK"
+                      ? "NAFDAC Greenbook"
+                      : "OpenFDA"}{" "}
+                    source
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Deterministic Code Checks Expanded By Default */}
-          <div className="pt-4" style={{ borderTop: "1px solid var(--line)" }}>
-            <div className="mb-3 flex items-center justify-between">
-              <h3
-                className="font-mono-code text-xs font-semibold uppercase tracking-wider"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                Deterministic Code Checks ({report.checks.length})
-              </h3>
+          {/* Judge Mode Technical Internals (Hidden by default from shoppers) */}
+          {showTechnicalChecks && (
+            <div className="space-y-3 border-t pt-5" style={{ borderColor: "var(--line)" }}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="t-sm font-semibold" style={{ color: "var(--ink-muted)" }}>
+                  Deterministic checks ({report.checks.length})
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setJsonOpen((v) => !v)}
+                  className="inline-flex cursor-pointer items-center gap-1 t-sm font-semibold hover:underline"
+                  style={{ color: "var(--pop)" }}
+                >
+                  {jsonOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  {jsonOpen ? "Hide raw JSON" : "Show raw JSON"}
+                </button>
+              </div>
+
+              <div className="divide-y border-y t-sm" style={{ borderColor: "var(--line)" }}>
+                {report.checks.map((chk) => (
+                  <div key={chk.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
+                    <div>
+                      <strong style={{ color: "var(--ink)" }}>{chk.label}: </strong>
+                      <span style={{ color: "var(--ink-muted)" }}>{chk.detail}</span>
+                    </div>
+                    <span
+                      className="font-semibold"
+                      style={{
+                        color:
+                          chk.status === "FAIL"
+                            ? "var(--danger)"
+                            : chk.status === "PASS"
+                              ? "var(--ok)"
+                              : "var(--warn)"
+                      }}
+                    >
+                      {chk.status} ({chk.provenance})
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {report.aiObservations.length > 0 && (
+                <div className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                  <strong>Unverified visual notes: </strong>
+                  {report.aiObservations.map((o) => o.detail).join(". ")}
+                </div>
+              )}
+
+              {jsonOpen && (
+                <pre
+                  className="num-tabular max-h-60 overflow-auto rounded-lg p-3.5 t-sm"
+                  style={{ backgroundColor: "var(--wash)", color: "var(--ink)" }}
+                >
+                  {JSON.stringify(extraction, null, 2)}
+                </pre>
+              )}
+            </div>
+          )}
+
+          {/* Single Primary CTA + Calm Typographic Secondary Links */}
+          <div
+            className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-5"
+            style={{ borderColor: "var(--line)" }}
+          >
+            <button
+              type="button"
+              onClick={onBackToScanner}
+              className="nc-btn-primary nc-ui-shift cursor-pointer px-5 py-2.5 t-body"
+            >
+              Check another pack
+            </button>
+            <button
+              type="button"
+              onClick={onOpenPrivateGuard}
+              className="cursor-pointer t-body font-medium hover:underline"
+              style={{ color: "var(--ink)" }}
+            >
+              Check against My meds
+            </button>
+            <button
+              type="button"
+              onClick={onCheckRecalls}
+              disabled={checkingRecalls}
+              className="cursor-pointer t-body font-medium hover:underline disabled:opacity-50"
+              style={{ color: "var(--pop)" }}
+            >
+              {checkingRecalls
+                ? "Checking live recalls..."
+                : recallOutput
+                  ? "Re-check live recalls"
+                  : "Check live recalls"}
+            </button>
+            <button
+              type="button"
+              onClick={onDraftReport}
+              className="cursor-pointer t-body font-medium hover:underline"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              Counter slip and NAFDAC alert
+            </button>
+            {!report.isSafeToTrust && (
               <button
                 type="button"
-                onClick={() => setJsonOpen((v) => !v)}
-                className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold"
-                style={{ color: "var(--pop)" }}
-              >
-                {jsonOpen ? (
-                  <ChevronUp className="h-3.5 w-3.5" />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5" />
-                )}
-                {jsonOpen ? "Hide Raw Schema JSON" : "Show Raw Schema JSON"}
-              </button>
-            </div>
-
-            <div className="grid gap-3 md:grid-cols-2">
-              {report.checks.map((chk) => {
-                const badgeStyle =
-                  chk.status === "PASS"
-                    ? { bg: "var(--ok-soft)", color: "var(--ok)" }
-                    : chk.status === "FAIL"
-                      ? { bg: "var(--danger-soft)", color: "var(--danger)" }
-                      : chk.status === "WARN"
-                        ? { bg: "var(--warn-soft)", color: "var(--warn)" }
-                        : { bg: "var(--surface)", color: "var(--ink-muted)" };
-
-                return (
-                  <div key={chk.id} className="nc-card-alt flex flex-col justify-between gap-2 p-3.5 text-xs">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="font-semibold" style={{ color: "var(--ink)" }}>
-                        {chk.label}
-                      </div>
-                      <span
-                        className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[11px] font-semibold"
-                        style={{ background: badgeStyle.bg, color: badgeStyle.color }}
-                      >
-                        {chk.status} · {chk.provenance}
-                      </span>
-                    </div>
-                    <div className="leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-                      {chk.detail}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {report.aiObservations.length > 0 && (
-              <div
-                className="nc-card-alt mt-3 px-3.5 py-2.5 text-xs"
+                onClick={onOpenPharmacyFallback}
+                className="cursor-pointer t-sm font-medium hover:underline"
                 style={{ color: "var(--ink-muted)" }}
               >
-                <span className="font-semibold" style={{ color: "var(--ink)" }}>
-                  Unverified AI_OBSERVATION notes:{" "}
-                </span>
-                {report.aiObservations.map((o) => o.detail).join(" · ")}
-              </div>
-            )}
-
-            {jsonOpen && (
-              <pre
-                className="nc-card-alt mt-3 overflow-auto p-3.5 font-mono-code text-xs"
-                style={{ color: "var(--ink)" }}
-              >
-                {JSON.stringify(extraction, null, 2)}
-              </pre>
+                Pack failed? Find a licensed pharmacy →
+              </button>
             )}
           </div>
         </div>
       </section>
 
-      {/* Bottom Workflow Handoff Bar */}
-      <div className="nc-card flex flex-wrap items-center justify-between gap-3 p-4">
-        <div>
-          {onBackToScanner && (
-            <button
-              type="button"
-              onClick={onBackToScanner}
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Scan Another Pack
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {onOpenPrivateGuard && (
-            <button
-              type="button"
-              onClick={onOpenPrivateGuard}
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
-            >
-              <Lock className="h-3.5 w-3.5" style={{ color: "var(--ok)" }} />
-              Check Private Guard (0 KB)
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          )}
-
-          {onOpenCloudGrounding && (
-            <button
-              type="button"
-              onClick={onOpenCloudGrounding}
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
-            >
-              <Globe className="h-3.5 w-3.5" style={{ color: "var(--pop)" }} />
-              Recalls &amp; Pharmacy Map
-            </button>
-          )}
-
-          {!report.isSafeToTrust && (
-            <button
-              type="button"
-              onClick={onDraftReport}
-              className="nc-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
-            >
-              <FileWarning className="h-3.5 w-3.5" />
-              Draft NAFDAC Alert →
-            </button>
-          )}
-        </div>
-      </div>
+      {/* Default-Path Live Hybrid Recall Check Inline */}
+      <RecallGrounding
+        output={recallOutput}
+        loading={checkingRecalls}
+        activePackTitle={`${extraction.brandName || "Pack"} (${report.normalizedReg.normalized || "No NRN"})`}
+      />
     </div>
   );
 }

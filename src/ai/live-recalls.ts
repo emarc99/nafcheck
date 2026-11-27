@@ -8,6 +8,16 @@ import type {
 } from "../types/verification";
 import { getConfiguredCloudModel, getFirebaseAI } from "./firebase";
 
+function cleanRecallMarkdown(raw: string): string {
+  return raw
+    .replace(/\*\*/g, "")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/^\s*\*\s+/gm, "- ")
+    .replace(/`/g, "")
+    .replace(/\u2014/g, ", ")
+    .trim();
+}
+
 export function searchLocalRecalls(queryTerms: string[]): RecallRecord[] {
   const cleanTerms = queryTerms
     .map((t) => t.trim().toLowerCase())
@@ -48,10 +58,10 @@ export async function checkLiveRecalls(params: {
   if (simulateOffline || !isOnline || !ai) {
     return {
       summary: simulateOffline
-        ? "Offline Market Blackout simulated — skipped cloud recall search and matched against bundled OpenFDA/WHO/NAFDAC reference snapshots."
+        ? "Offline mode active: skipped cloud recall search (0 KB sent) and checked bundled recall snapshots on this device."
         : !isOnline
-          ? "Browser is currently offline — showing bundled ongoing OpenFDA enforcement snapshot & official regulator portal links."
-          : "Firebase .env.local not configured yet — showing bundled ongoing OpenFDA enforcement snapshot & official regulator portal links.",
+          ? "Device is currently offline: showing bundled local recall snapshots and official regulator portal links."
+          : "Cloud recall search is unconfigured: showing bundled local recall snapshots and official regulator portal links.",
       provenance: "OFFLINE_LOCAL_INDEX",
       inferenceSource: "LOCAL_DETERMINISTIC",
       latencyMs: Math.round(performance.now() - t0),
@@ -97,7 +107,7 @@ export async function checkLiveRecalls(params: {
       }));
 
     return {
-      summary: result.response.text().trim(),
+      summary: cleanRecallMarkdown(result.response.text()),
       provenance: "CLOUD_GROUNDED",
       inferenceSource: "IN_CLOUD",
       latencyMs: Math.round(performance.now() - t0),
@@ -123,7 +133,7 @@ export async function checkLiveRecalls(params: {
 
       const fallbackRes = await freeTierCloudModel.generateContent(fallbackPrompt);
       return {
-        summary: fallbackRes.response.text().trim(),
+        summary: cleanRecallMarkdown(fallbackRes.response.text()),
         provenance: "FREE_TIER_FALLBACK",
         inferenceSource: "IN_CLOUD",
         latencyMs: Math.round(performance.now() - t0),

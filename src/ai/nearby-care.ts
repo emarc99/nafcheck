@@ -21,7 +21,7 @@ export async function findNearbyVerifiedPharmacies(params: {
   if (simulateOffline || !isOnline || !ai) {
     return {
       summary:
-        "Showing verified offline pharmacy licensing directories & official regulatory portals. (Informational pharmacy lookup only — not emergency medical triage.)",
+        "Offline fallback: use official pharmacy licensing directories and regulatory portals below. Informational pharmacy lookup only, not emergency medical triage.",
       provenance: "OFFLINE_LOCAL_INDEX",
       inferenceSource: "LOCAL_DETERMINISTIC",
       latencyMs: Math.round(performance.now() - t0),
@@ -29,8 +29,8 @@ export async function findNearbyVerifiedPharmacies(params: {
       mapChunks: [],
       fallbackDirectories: fallbackDirectory.directories,
       notice: simulateOffline
-        ? "Offline blackout simulated — Google Maps Grounding deferred until online."
-        : "Firebase .env.local unconfigured or browser offline — showing official PCN / NAFDAC / DailyMed directories."
+        ? "Offline mode active: live map lookup deferred until back online."
+        : "Browser offline or cloud unconfigured: showing official PCN, NAFDAC, and DailyMed directories."
     };
   }
 

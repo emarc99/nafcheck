@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, Lock, Plus, ShieldAlert, Trash2 } from "lucide-react";
+import { X } from "lucide-react";
 import type { PrivacyGuardOutput } from "../ai/privacy-guard";
 import type { CabinetItem, VerificationLanguage } from "../types/verification";
 
@@ -9,6 +9,7 @@ interface PrivateCabinetProps {
   activeBrandName?: string;
   guardOutput: PrivacyGuardOutput | null;
   checking: boolean;
+  showTechnicalChecks?: boolean;
   onAddItem: (item: { name: string; kind: CabinetItem["kind"] }) => void;
   onRemoveItem: (id: string) => void;
   onClearAll: () => void;
@@ -17,11 +18,12 @@ interface PrivateCabinetProps {
 }
 
 const PRESETS: Array<{ name: string; kind: CabinetItem["kind"] }> = [
-  { name: "Azithromycin 500mg", kind: "medication" },
-  { name: "Penicillin allergy", kind: "allergy" },
   { name: "Warfarin 5mg", kind: "medication" },
-  { name: "Tylenol 500mg", kind: "medication" },
-  { name: "Lisinopril 10mg", kind: "medication" }
+  { name: "Penicillin allergy", kind: "allergy" },
+  { name: "Azithromycin 500mg", kind: "medication" },
+  { name: "Atazanavir (HIV)", kind: "medication" },
+  { name: "Lisinopril 10mg", kind: "medication" },
+  { name: "Tylenol 500mg", kind: "medication" }
 ];
 
 export function PrivateCabinet({
@@ -30,6 +32,7 @@ export function PrivateCabinet({
   activeBrandName,
   guardOutput,
   checking,
+  showTechnicalChecks = false,
   onAddItem,
   onRemoveItem,
   onClearAll,
@@ -49,322 +52,294 @@ export function PrivateCabinet({
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-12">
-      {/* Left 5 Columns: Local IndexedDB Meds & Allergies Vault */}
-      <section className="nc-card p-5 lg:col-span-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2
-            className="flex items-center gap-1.5 text-sm font-semibold tracking-tight"
-            style={{ color: "var(--ink)" }}
-          >
-            <Lock className="h-4 w-4" style={{ color: "var(--ok)" }} />
-            Personal Health Vault
-          </h2>
-          <span
-            className="rounded-full px-2.5 py-0.5 font-mono-code text-xs font-semibold"
-            style={{ background: "var(--ok-soft)", color: "var(--ok)" }}
-          >
-            ONLY_ON_DEVICE · 0 KB
-          </span>
-        </div>
-        <p className="mt-1.5 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-          Your personal medications and allergies stay strictly inside browser IndexedDB — never
-          uploaded to Cloud Gemini or Firestore.
+    <div className="mx-auto max-w-5xl space-y-8">
+      <div className="space-y-2.5">
+        <h1 className="font-display t-h1 font-normal" style={{ color: "var(--ink)" }}>
+          My meds and allergies
+        </h1>
+        <p className="max-w-[62ch] t-body" style={{ color: "var(--ink-muted)" }}>
+          Allergies, HIV, blood pressure, or daily prescriptions stay strictly on this device. Nothing
+          is uploaded to the cloud when checking clashes.
         </p>
-
-        {/* Quick-Add Presets */}
-        <div className="mt-4">
-          <div
-            className="mb-1.5 font-mono-code text-[11px] font-semibold uppercase"
-            style={{ color: "var(--ink-muted)" }}
-          >
-            Quick Presets
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.name}
-                type="button"
-                onClick={() => onAddItem(preset)}
-                className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 text-xs"
-              >
-                <Plus className="h-3 w-3" style={{ color: "var(--ok)" }} />
-                {preset.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Manual Entry Form */}
-        <form onSubmit={handleSubmit} className="mt-4 flex flex-wrap gap-1.5">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Add med or allergy…"
-            className="nc-input min-w-[140px] flex-1 px-3 py-2 text-xs"
+        <div className="flex items-center gap-2 t-sm font-medium" style={{ color: "var(--ok)" }}>
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ backgroundColor: "var(--ok)" }}
           />
-          <select
-            value={kind}
-            onChange={(e) => setKind(e.target.value as CabinetItem["kind"])}
-            className="nc-input px-2.5 py-2 text-xs"
-          >
-            <option value="medication">Med</option>
-            <option value="allergy">Allergy</option>
-            <option value="condition">Cond.</option>
-          </select>
-          <button type="submit" className="nc-btn-primary cursor-pointer px-4 py-2 text-xs">
-            Add
-          </button>
-        </form>
+          <span>Private on this device. 0 KB uploaded.</span>
+        </div>
+      </div>
 
-        {/* Saved Items List */}
-        <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--line)" }}>
-          <div className="mb-2 flex items-center justify-between">
-            <span
-              className="font-mono-code text-[11px] font-semibold uppercase"
-              style={{ color: "var(--ink-muted)" }}
-            >
-              Stored Locally ({cabinetItems.length})
-            </span>
+      <div className="grid items-start gap-10 lg:grid-cols-12">
+        {/* Left 5 Columns: Personal Health List */}
+        <section className="space-y-5 lg:col-span-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="t-h2 font-normal" style={{ color: "var(--ink)" }}>
+              What I take or avoid
+            </h2>
             {cabinetItems.length > 0 && (
               <button
                 type="button"
                 onClick={onClearAll}
-                className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold"
+                className="cursor-pointer t-sm font-medium hover:underline"
                 style={{ color: "var(--danger)" }}
               >
-                <Trash2 className="h-3 w-3" /> Wipe All
+                Clear all
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Add medicine or allergy..."
+                className="nc-input min-w-0 flex-1 px-3.5 py-2 t-body"
+              />
+              <button
+                type="submit"
+                className="nc-btn-primary nc-ui-shift cursor-pointer px-4 py-2 t-body"
+              >
+                Add
+              </button>
+            </div>
+
+            <div className="nc-segment t-sm" role="group" aria-label="Entry category">
+              {(
+                [
+                  ["medication", "Medicine"],
+                  ["allergy", "Allergy"],
+                  ["condition", "Condition"]
+                ] as const
+              ).map(([k, label]) => {
+                const active = kind === k;
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setKind(k)}
+                    className="nc-ui-shift cursor-pointer px-3.5 py-1.5"
+                    style={{
+                      backgroundColor: active ? "var(--wash)" : "transparent",
+                      color: active ? "var(--ink)" : "var(--ink-muted)",
+                      fontWeight: active ? 600 : 400
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </form>
+
+          <div className="divide-y border-y" style={{ borderColor: "var(--line)" }}>
             {cabinetItems.length === 0 ? (
-              <span className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                Empty cabinet — add Warfarin 5mg, Azithromycin 500mg, or Penicillin allergy to test.
-              </span>
+              <div className="py-4 t-body" style={{ color: "var(--ink-muted)" }}>
+                Empty list. Add Warfarin, Penicillin allergy, or an HIV/BP drug below to check clashes
+                locally.
+              </div>
             ) : (
               cabinetItems.map((item) => (
-                <span
+                <div
                   key={item.id}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
-                  style={{
-                    background: "var(--surface-alt)",
-                    border: "1px solid var(--line)",
-                    color: "var(--ink)"
-                  }}
+                  className="flex items-center justify-between gap-2 py-2.5 t-body"
                 >
-                  <span>{item.name}</span>
+                  <div className="flex min-w-0 items-baseline gap-2.5">
+                    <strong className="truncate" style={{ color: "var(--ink)" }}>
+                      {item.name}
+                    </strong>
+                    <span
+                      className="t-sm shrink-0"
+                      style={{ color: item.kind === "allergy" ? "var(--danger)" : "var(--ink-muted)" }}
+                    >
+                      {item.kind === "allergy"
+                        ? "Allergy"
+                        : item.kind === "condition"
+                          ? "Condition"
+                          : "Medicine"}
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
-                    className="cursor-pointer font-bold"
-                    style={{ color: "var(--ink-muted)" }}
                     aria-label={`Remove ${item.name}`}
+                    className="cursor-pointer p-1"
+                    style={{ color: "var(--ink-muted)" }}
                   >
-                    ×
+                    <X className="h-4 w-4" />
                   </button>
-                </span>
+                </div>
               ))
             )}
           </div>
-        </div>
-      </section>
 
-      {/* Right 7 Columns: On-Device Screening Controls & Multilingual Safety Cards */}
-      <section className="nc-card p-5 lg:col-span-7">
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 pb-4"
-          style={{ borderBottom: "1px solid var(--line)" }}
-        >
-          <div>
-            <h2 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
-              Local Interaction Screening (INT-001 – INT-013)
-            </h2>
-            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
-              {activeBrandName
-                ? `Comparing against scanned medicine: ${activeBrandName}`
-                : "Select or scan a pack first to populate active ingredients."}
-            </p>
-          </div>
-
-          <div
-            className="inline-flex rounded-full p-1 text-xs"
-            style={{ background: "var(--surface-alt)", border: "1px solid var(--line)" }}
-          >
-            {(
-              [
-                ["en", "EN"],
-                ["pcm", "Pidgin"],
-                ["yo", "Yoruba"]
-              ] as const
-            ).map(([code, label]) => {
-              const active = lang === code;
-              return (
+          <div className="space-y-1.5 t-sm">
+            <div className="font-medium" style={{ color: "var(--ink-muted)" }}>
+              Quick add examples:
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+              {PRESETS.map((preset) => (
                 <button
-                  key={code}
+                  key={preset.name}
                   type="button"
-                  onClick={() => setLang(code)}
-                  className="cursor-pointer rounded-full px-3 py-1 transition-colors"
-                  style={{
-                    background: active ? "var(--surface)" : "transparent",
-                    color: active ? "var(--ink)" : "var(--ink-muted)",
-                    fontWeight: active ? 600 : 500,
-                    border: active ? "1px solid var(--line)" : "1px solid transparent"
-                  }}
+                  onClick={() => onAddItem(preset)}
+                  className="cursor-pointer font-medium hover:underline"
+                  style={{ color: "var(--pop)" }}
                 >
-                  {label}
+                  + {preset.name}
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Active Pack Ingredients + Run CTA */}
-        <div className="nc-card-alt mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className="font-mono-code text-xs font-semibold"
-              style={{ color: "var(--ink-muted)" }}
-            >
-              Pack Actives:
-            </span>
-            {extractedIngredients.length > 0 ? (
-              extractedIngredients.map((ing) => (
-                <span
-                  key={ing}
-                  className="rounded-full px-2.5 py-0.5 font-mono-code text-xs font-semibold"
-                  style={{
-                    background: "var(--surface)",
-                    border: "1px solid var(--line)",
-                    color: "var(--ink)"
-                  }}
-                >
-                  {ing}
-                </span>
-              ))
-            ) : (
-              <span className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                None extracted yet
-              </span>
-            )}
-          </div>
-
-          {extractedIngredients.length > 0 ? (
-            <button
-              type="button"
-              onClick={onRunPrivacyCheck}
-              disabled={checking}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-90 disabled:opacity-45"
-              style={{ background: "var(--ok)", color: "var(--pop-contrast)" }}
-            >
-              <ShieldAlert className="h-3.5 w-3.5" />
-              {checking ? "Checking Locally…" : "Check Interactions (0 KB)"}
-            </button>
-          ) : (
-            onOpenScanner && (
-              <button
-                type="button"
-                onClick={onOpenScanner}
-                className="nc-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-4 py-2 text-xs"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Pick Pack to Check
-              </button>
-            )
-          )}
-        </div>
-
-        {/* Output Area */}
-        {guardOutput ? (
-          <div className="mt-4 space-y-3">
-            <div className="nc-card-alt p-3.5 text-xs" style={{ color: "var(--ink)" }}>
-              <div
-                className="mb-1.5 flex items-center justify-between font-mono-code text-xs"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                <span>{guardOutput.telemetry.inferenceSource} · Canonical Summary</span>
-                <span>0 KB cloud data · {guardOutput.telemetry.latencyMs} ms</span>
+        {/* Right 7 Columns: Multilingual Local Interaction Check */}
+        <section
+          className="space-y-5 lg:col-span-7 lg:border-l lg:pl-8"
+          style={{ borderColor: "var(--line)" }}
+        >
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 border-b pb-3"
+            style={{ borderColor: "var(--line)" }}
+          >
+            <div>
+              <div className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                Checking against your private list
               </div>
-              <p className="leading-relaxed sm:text-sm">{guardOutput.canonicalEnglishSummary}</p>
+              <h2 className="t-h2 font-semibold mt-0.5" style={{ color: "var(--ink)" }}>
+                {activeBrandName || "No active pack selected"}{" "}
+                {extractedIngredients.length > 0 && (
+                  <span className="t-sm font-normal" style={{ color: "var(--ink-muted)" }}>
+                    ({extractedIngredients.join(", ")})
+                  </span>
+                )}
+              </h2>
             </div>
 
-            {guardOutput.matches.length === 0 ? (
-              <div
-                className="rounded-xl p-3.5 text-xs font-semibold"
-                style={{
-                  background: "var(--ok-soft)",
-                  border: "1px solid var(--ok)",
-                  color: "var(--ok)"
-                }}
-              >
-                No known major/moderate interactions matched between these active ingredients and
-                your stored cabinet items in the vetted 13-rule matrix.
-              </div>
-            ) : (
-              guardOutput.matches.map((match) => {
-                const localizedText =
-                  lang === "pcm"
-                    ? match.pidginWarning
-                    : lang === "yo"
-                      ? match.yorubaWarning
-                      : match.englishWarning;
-                const isMajor = match.severity === "major";
-
+            <div className="nc-segment t-sm" role="group" aria-label="Safety warning language">
+              {(
+                [
+                  ["en", "English"],
+                  ["pcm", "Pidgin"],
+                  ["yo", "Yoruba"]
+                ] as const
+              ).map(([code, label]) => {
+                const active = lang === code;
                 return (
-                  <div
-                    key={`${match.ruleId}-${match.matchedCabinetItem}`}
-                    className="rounded-xl p-4 text-xs"
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLang(code)}
+                    className="nc-ui-shift cursor-pointer px-3.5 py-1.5"
                     style={{
-                      background: isMajor ? "var(--danger-soft)" : "var(--warn-soft)",
-                      border: `1px solid ${isMajor ? "var(--danger)" : "var(--warn)"}`,
-                      color: "var(--ink)"
+                      backgroundColor: active ? "var(--wash)" : "transparent",
+                      color: active ? "var(--ink)" : "var(--ink-muted)",
+                      fontWeight: active ? 600 : 400
                     }}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-semibold">
-                      <span className="text-sm" style={{ color: isMajor ? "var(--danger)" : "var(--warn)" }}>
-                        {match.title}
-                      </span>
-                      <span
-                        className="rounded-full px-2.5 py-0.5 font-mono-code text-xs"
-                        style={{
-                          background: "var(--surface)",
-                          border: "1px solid var(--line)",
-                          color: "var(--ink)"
-                        }}
-                      >
-                        {match.ruleId} · {lang.toUpperCase()}
-                      </span>
-                    </div>
-                    <p className="mt-2 leading-relaxed sm:text-sm">{localizedText}</p>
-                    <div
-                      className="mt-2 font-mono-code text-[11px]"
-                      style={{ color: "var(--ink-muted)" }}
-                    >
-                      {match.citation}
-                    </div>
-                  </div>
+                    {label}
+                  </button>
                 );
-              })
-            )}
+              })}
+            </div>
           </div>
-        ) : (
-          <div
-            className="mt-4 rounded-xl p-6 text-center text-xs"
-            style={{
-              background: "var(--surface-alt)",
-              border: "1px dashed var(--line)",
-              color: "var(--ink-muted)"
-            }}
-          >
-            Add medications or allergies on the left, then click{" "}
-            <strong style={{ color: "var(--ink)" }}>Check Interactions (0 KB)</strong> to run
-            on-device clinical screening with static English, Nigerian Pidgin, or Yoruba safety
-            alerts.
-          </div>
-        )}
-      </section>
+
+          {extractedIngredients.length === 0 ? (
+            <div className="space-y-3 t-body" style={{ color: "var(--ink-muted)" }}>
+              <p>Select or scan a medicine pack first so NafCheck can screen its active ingredients.</p>
+              {onOpenScanner && (
+                <button
+                  type="button"
+                  onClick={onOpenScanner}
+                  className="nc-btn-primary nc-ui-shift cursor-pointer px-5 py-2.5 t-body"
+                >
+                  Check a medicine pack
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {guardOutput ? (
+                <>
+                  {guardOutput.matches.length === 0 ? (
+                    <div
+                      className="space-y-2 rounded-lg p-5"
+                      style={{
+                        backgroundColor: "var(--ok-wash)",
+                        borderLeft: "3px solid var(--ok)"
+                      }}
+                    >
+                      <div className="t-body font-semibold" style={{ color: "var(--ok)" }}>
+                        No known interaction matched in local rules
+                      </div>
+                      <p className="max-w-[65ch] t-body" style={{ color: "var(--ink)" }}>
+                        {guardOutput.canonicalEnglishSummary}
+                      </p>
+                      <div className="t-sm font-medium" style={{ color: "var(--ok)" }}>
+                        Checked locally. 0 KB uploaded.
+                      </div>
+                    </div>
+                  ) : (
+                    guardOutput.matches.map((match) => {
+                      const localizedText =
+                        lang === "pcm"
+                          ? match.pidginWarning
+                          : lang === "yo"
+                            ? match.yorubaWarning
+                            : match.englishWarning;
+                      const isMajor = match.severity === "major";
+                      const ink = isMajor ? "var(--danger)" : "var(--warn)";
+                      const wash = isMajor ? "var(--danger-wash)" : "var(--warn-wash)";
+
+                      return (
+                        <div
+                          key={`${match.ruleId}-${match.matchedCabinetItem}`}
+                          className="space-y-2.5 rounded-lg p-5"
+                          style={{ backgroundColor: wash, borderLeft: `3px solid ${ink}` }}
+                        >
+                          <div className="t-body font-semibold" style={{ color: ink }}>
+                            {match.title}
+                          </div>
+                          <p className="max-w-[65ch] t-body" style={{ color: "var(--ink)" }}>
+                            {localizedText}
+                          </p>
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 t-sm">
+                            <span className="font-medium" style={{ color: "var(--ok)" }}>
+                              Checked locally. 0 KB uploaded.
+                            </span>
+                            <span style={{ color: "var(--ink-muted)" }}>
+                              Matched: {match.matchedCabinetItem}
+                              {showTechnicalChecks ? ` (${match.ruleId})` : ""}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </>
+              ) : null}
+
+              <div className="flex flex-wrap items-center gap-5 pt-1">
+                <button
+                  type="button"
+                  onClick={onRunPrivacyCheck}
+                  disabled={checking}
+                  className="nc-btn-primary nc-ui-shift cursor-pointer px-5 py-2.5 t-body disabled:opacity-50"
+                >
+                  {checking ? "Checking on device..." : "Re-check on device (0 KB)"}
+                </button>
+                {showTechnicalChecks && guardOutput && (
+                  <span className="num-tabular t-sm" style={{ color: "var(--ink-muted)" }}>
+                    {guardOutput.telemetry.inferenceSource} · {guardOutput.telemetry.latencyMs} ms
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

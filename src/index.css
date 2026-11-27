@@ -2,7 +2,7 @@
 
 @layer base {
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 }
 
@@ -10,114 +10,138 @@ html {
   scroll-behavior: smooth;
 }
 
-.font-serif-ed {
+/* Strictly 2 font families: serif display (masthead + primary H1 only) + system sans with tabular numerals */
+.font-display {
   font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
-.font-mono-code {
-  font-family: "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+.num-tabular {
   font-variant-numeric: tabular-nums;
 }
 
-/* Theme 1: Swiss Formulary (Daylight Laboratory & Regulatory Teal) */
-.theme-formulary {
-  --bg: #F6F8F7;
-  --surface: #FFFFFF;
-  --surface-alt: #EDF2F0;
-  --ink: #0F172A;
-  --ink-muted: #475569;
-  --line: #D8E2DE;
-  --pop: #0D6E5B;
-  --pop-contrast: #FFFFFF;
-  --pop-soft: rgba(13, 110, 91, 0.10);
-  --danger: #C81E1E;
-  --danger-soft: rgba(200, 30, 30, 0.10);
-  --ok: #047857;
-  --ok-soft: rgba(4, 120, 87, 0.11);
-  --warn: #B45309;
-  --warn-soft: rgba(180, 83, 9, 0.11);
-  --grid-dot: rgba(15, 23, 42, 0.06);
+/* Exempt brand wordmark & primary H1 + strict 3-size body hierarchy (>= 13px everywhere) */
+.t-brand {
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-/* Theme 2: UV Inspection Bench (Optical Light-Table Darkroom) */
+.t-h1 {
+  font-size: clamp(2.05rem, 4.1vw, 3rem);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+
+.t-h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.t-body {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.t-sm {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* Theme 1: Swiss Formulary Light (Clinical Alabaster & Deep Apothecary Teal) */
+.theme-formulary {
+  --bg: #F7F9F8;
+  --surface: #FFFFFF;
+  --wash: #EEF2F0;
+  --ink: #0B1315;
+  --ink-muted: #475559;
+  --line: #D4DFDB;
+  --pop: #0B6B58;
+  --pop-contrast: #FFFFFF;
+  --pop-soft: rgba(11, 107, 88, 0.10);
+  --danger: #B91C1C;
+  --danger-wash: #FDF2F2;
+  --ok: #047857;
+  --ok-wash: #EFFAF5;
+  --warn: #A16207;
+  --warn-wash: #FEFCE8;
+  --cloud: #0369A1;
+  --cloud-wash: #F0F9FF;
+  --drawer: #EFF4F2;
+}
+
+/* Theme 2: UV Bench Darkroom */
 .theme-uv {
-  --bg: #0B1016;
+  --bg: #0A0F14;
   --surface: #111821;
-  --surface-alt: #18222F;
+  --wash: #17212D;
   --ink: #F1F5F9;
   --ink-muted: #94A3B8;
-  --line: #243244;
+  --line: #233041;
   --pop: #38BDF8;
   --pop-contrast: #07111A;
   --pop-soft: rgba(56, 189, 248, 0.14);
   --danger: #FB7185;
-  --danger-soft: rgba(251, 113, 133, 0.14);
+  --danger-wash: #25131A;
   --ok: #34D399;
-  --ok-soft: rgba(52, 211, 153, 0.14);
+  --ok-wash: #0E231D;
   --warn: #FBBF24;
-  --warn-soft: rgba(251, 191, 36, 0.14);
-  --grid-dot: rgba(148, 163, 184, 0.09);
+  --warn-wash: #231D0F;
+  --cloud: #38BDF8;
+  --cloud-wash: #0F2030;
+  --drawer: #0E151F;
 }
 
 #nafcheck-root {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--ink);
-  transition: background-color 220ms ease, color 220ms ease;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nc-lab-grid {
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.nc-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-
-.nc-card-alt {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+.nc-ui-shift {
+  transition:
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nc-btn-primary {
-  background: var(--pop);
+  background-color: var(--pop);
   color: var(--pop-contrast);
-  border-radius: 9999px;
+  border-radius: 8px;
   font-weight: 600;
-  transition: opacity 160ms ease;
 }
 
 .nc-btn-primary:hover:not(:disabled) {
   opacity: 0.9;
 }
 
-.nc-btn-secondary {
-  background: var(--surface);
+.nc-btn-outline {
+  background-color: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 9999px;
+  border-radius: 8px;
   font-weight: 500;
-  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.nc-btn-secondary:hover:not(:disabled) {
-  background: var(--surface-alt);
+.nc-btn-outline:hover:not(:disabled) {
+  background-color: var(--wash);
 }
 
 .nc-input {
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .nc-input::placeholder {
   color: var(--ink-muted);
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .nc-input:focus {
@@ -125,18 +149,23 @@ html {
   border-color: var(--pop);
 }
 
-@keyframes scanSweep {
-  0%,
-  100% {
-    transform: translateY(0px);
-    opacity: 0.22;
-  }
-  50% {
-    transform: translateY(104px);
-    opacity: 0.55;
-  }
+.nc-segment {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--surface);
+  overflow: hidden;
 }
 
-.anim-scan-beam {
-  animation: scanSweep 4.8s ease-in-out infinite;
+.nc-segment > button + button {
+  border-left: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

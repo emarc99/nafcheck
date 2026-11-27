@@ -4,6 +4,7 @@ import samplePacksJson from "../src/data/sample-packs.json";
 import { formatCounterProofSlip, summarizeCounterBasket } from "../src/guard/counter-basket";
 import { findRecordByRegNumber, getVerifiedRegistryRecords } from "../src/guard/greenbook-db";
 import { checkPrivateInteractions } from "../src/guard/interactions";
+import { inferIngredientsFromProductText } from "../src/guard/nafdac-rules";
 import { formatVerdictLabel } from "../src/guard/verdict-labels";
 import { verifyPackExtraction } from "../src/guard/verifier";
 import type {
@@ -246,6 +247,25 @@ describe("Counter Check Basket summary, proof slip & verdict labels", () => {
       expect(label.trim().length).toBeGreaterThan(3);
       expect(label).not.toContain("_");
     }
+    expect(formatVerdictLabel("REGISTRY_VERIFIED")).toBe("Registry match");
+  });
+
+  it("pairs printed product name with NAFDAC number to catch cloned numbers without image scan", () => {
+    const inferred = inferIngredientsFromProductText("Lonart-DS");
+    expect(inferred).toEqual(["Artemether", "Lumefantrine"]);
+
+    const pairedCheck = verifyPackExtraction(
+      {
+        brandName: "Lonart-DS",
+        genericIngredients: inferred,
+        dosageStrength: "",
+        nafdacRegNumber: "A4-5363",
+        expiryDate: "",
+        manufacturerName: ""
+      },
+      { now: fixedNow }
+    );
+    expect(pairedCheck.verdict).toBe("CLONED_NUMBER_SUSPECTED");
   });
 
   it("computes EMPTY, ALL_VERIFIED, VERIFY_BEFORE_PAYING, and HOLD_PAYMENT recommendations accurately", () => {

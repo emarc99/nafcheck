@@ -18,13 +18,13 @@ function buildDeterministicSummary(
   cabinetCount: number
 ): string {
   if (cabinetCount === 0) {
-    return "Your local IndexedDB health cabinet is empty. Add your personal medications or allergies on-device to run a zero-leak interaction screen.";
+    return "Your private medication list is empty. Add prescriptions or allergies on this device to check clashes with 0 KB uploaded.";
   }
   if (matches.length === 0) {
-    return `Checked against ${cabinetCount} local IndexedDB cabinet item(s): zero known interaction conflicts detected in our verified rule matrix. Still verify with a pharmacist for unlisted conditions.`;
+    return `Checked against ${cabinetCount} saved item(s) on this device: no known clashes found in local rules. Confirm with a pharmacist if you have unlisted conditions.`;
   }
   const top = matches[0];
-  return `${matches.length} interaction alert(s) found on-device. Highest severity (${top.severity.toUpperCase()}): ${top.title} — ${top.englishWarning}`;
+  return `${matches.length} interaction alert(s) found on this device. Highest risk (${top.severity}): ${top.title}. ${top.englishWarning}`;
 }
 
 export async function runPrivateInteractionGuard(params: {
@@ -99,7 +99,7 @@ export async function runPrivateInteractionGuard(params: {
         }
       };
     } catch {
-      // Never escalate private health records to cloud — fall back cleanly to deterministic text
+      // Never escalate private health records to cloud; fall back cleanly to deterministic text
     }
   } else if (typeof window !== "undefined" && window.LanguageModel) {
     try {
@@ -151,7 +151,7 @@ export async function runPrivateInteractionGuard(params: {
       latencyMs: Math.round(performance.now() - t0),
       cloudBytesSent: 0,
       timestamp: new Date().toISOString(),
-      note: "Chrome Nano offline/unavailable — served verified local English warning without touching cloud."
+      note: "Chrome Nano unavailable; served local English warning with 0 KB sent to cloud."
     }
   };
 }

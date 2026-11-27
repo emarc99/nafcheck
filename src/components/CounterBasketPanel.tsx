@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, Download, ShoppingBag, Trash2, X } from "lucide-react";
+import { Check, Copy, Download, Trash2, X } from "lucide-react";
 import { formatCounterProofSlip, summarizeCounterBasket } from "../guard/counter-basket";
 import { formatVerdictLabel } from "../guard/verdict-labels";
 import type { CounterBasketItem } from "../types/verification";
@@ -12,6 +12,7 @@ interface CounterBasketPanelProps {
   onRemoveItem: (id: string) => void;
   onClearBasket: () => void;
   onLoadPharmacyCounterDemo: () => void;
+  onCheckAnother: () => void;
 }
 
 export function CounterBasketPanel({
@@ -21,52 +22,48 @@ export function CounterBasketPanel({
   onSelectItem,
   onRemoveItem,
   onClearBasket,
-  onLoadPharmacyCounterDemo
+  onLoadPharmacyCounterDemo,
+  onCheckAnother
 }: CounterBasketPanelProps) {
   const [copied, setCopied] = useState(false);
+  const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const summary = summarizeCounterBasket(items);
 
-  const summaryStyle = (() => {
+  const statusMeta = (() => {
     switch (summary.recommendation) {
       case "HOLD_PAYMENT":
         return {
-          text: `HOLD PAYMENT · ${summary.flagged} Flagged`,
-          bg: "var(--danger-soft)",
+          text: `Hold payment: ${summary.flagged} pack${summary.flagged === 1 ? "" : "s"} failed label checks`,
           color: "var(--danger)"
         };
       case "VERIFY_BEFORE_PAYING":
         return {
-          text: `VERIFY FIRST · ${summary.caution} Caution`,
-          bg: "var(--warn-soft)",
+          text: `Check closer: ${summary.caution} pack${summary.caution === 1 ? "" : "s"} need confirmation`,
           color: "var(--warn)"
         };
       case "ALL_VERIFIED":
         return {
-          text: `ALL VERIFIED · ${summary.verified} Safe`,
-          bg: "var(--ok-soft)",
+          text: `All ${summary.verified} pack${summary.verified === 1 ? "" : "s"} match official label records`,
           color: "var(--ok)"
         };
       default:
         return {
-          text: "Empty",
-          bg: "var(--surface-alt)",
+          text: "No packs checked in this visit yet",
           color: "var(--ink-muted)"
         };
     }
   })();
 
-  function getVerdictStyle(item: CounterBasketItem): { bg: string; color: string } {
-    if (item.verdict === "REGISTRY_VERIFIED") {
-      return { bg: "var(--ok-soft)", color: "var(--ok)" };
-    }
+  function getVerdictInk(item: CounterBasketItem): string {
+    if (item.verdict === "REGISTRY_VERIFIED") return "var(--ok)";
     if (
       item.verdict === "CLONED_NUMBER_SUSPECTED" ||
       item.verdict === "EXPIRED_OR_DATE_ANOMALY" ||
       item.verdict === "FORMAT_INVALID"
     ) {
-      return { bg: "var(--danger-soft)", color: "var(--danger)" };
+      return "var(--danger)";
     }
-    return { bg: "var(--warn-soft)", color: "var(--warn)" };
+    return "var(--warn)";
   }
 
   async function handleCopySlip() {
@@ -75,9 +72,9 @@ export function CounterBasketPanel({
     try {
       await navigator.clipboard.writeText(slip);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback handled by Download .txt button if clipboard API is blocked
+      // Clipboard blocked in restricted context; user can use Download .txt
     }
   }
 
@@ -96,139 +93,149 @@ export function CounterBasketPanel({
   }
 
   return (
-    <section className="nc-card p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2
-          className="flex items-center gap-1.5 text-sm font-semibold tracking-tight"
-          style={{ color: "var(--ink)" }}
-        >
-          <ShoppingBag className="h-4 w-4" style={{ color: "var(--pop)" }} />
-          Counter Check Basket
-        </h2>
-        <span
-          className="rounded-full px-2.5 py-0.5 font-mono-code text-[11px] font-semibold"
-          style={{ background: summaryStyle.bg, color: summaryStyle.color }}
-        >
-          {summaryStyle.text}
-        </span>
+    <section className="space-y-5 lg:col-span-7">
+      <div className="space-y-2">
+        <h1 className="font-display t-h1 font-normal" style={{ color: "var(--ink)" }}>
+          Counter proof slip
+        </h1>
+        <div className="t-h2 font-medium" style={{ color: statusMeta.color }}>
+          {statusMeta.text}
+        </div>
+        <div className="flex items-center gap-2 t-sm font-medium" style={{ color: "var(--ok)" }}>
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ backgroundColor: "var(--ok)" }}
+          />
+          <span>On-device slip. 0 KB uploaded. Zero personal health details included.</span>
+        </div>
       </div>
 
       {items.length === 0 ? (
         <div
-          className="mt-3 rounded-xl p-3.5 text-xs"
-          style={{ background: "var(--surface-alt)", border: "1px dashed var(--line)" }}
+          className="space-y-4 border-y py-8"
+          style={{ borderColor: "var(--line)" }}
         >
-          <p className="leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-            Every pack you scan or verify logs here into one counter slip — built for checking
-            multiple medicines at a pharmacy or supermarket counter before paying.
+          <p className="max-w-[58ch] t-body" style={{ color: "var(--ink-muted)" }}>
+            Every pack you check during a counter visit is added here so a buyer or chemist can review
+            all packs together before paying.
           </p>
-          <button
-            type="button"
-            onClick={onLoadPharmacyCounterDemo}
-            className="nc-btn-primary mt-3 inline-flex w-full cursor-pointer items-center justify-center px-3.5 py-2 text-xs"
-          >
-            Load 4-Pack Pharmacy Counter Demo
-          </button>
-        </div>
-      ) : (
-        <>
-          <div
-            className="mt-2 flex items-center justify-between gap-2 text-[11px]"
-            style={{ color: "var(--ink-muted)" }}
-          >
-            <span>
-              {summary.verified} Verified · {summary.flagged} Flagged · {summary.caution} Caution
-            </span>
+          <div className="flex flex-wrap items-center gap-6">
+            <button
+              type="button"
+              onClick={onCheckAnother}
+              className="nc-btn-primary nc-ui-shift cursor-pointer px-5 py-2.5 t-body"
+            >
+              Check a medicine pack
+            </button>
             <button
               type="button"
               onClick={onLoadPharmacyCounterDemo}
-              className="cursor-pointer font-semibold underline"
+              className="cursor-pointer t-body font-semibold hover:underline"
               style={{ color: "var(--pop)" }}
             >
-              Load 4-Pack Pharmacy Counter Demo
+              Try 4-pack counter visit →
             </button>
           </div>
-
-          <div className="mt-2.5 max-h-56 space-y-1.5 overflow-y-auto pr-0.5">
+        </div>
+      ) : (
+        <>
+          <div className="divide-y border-y" style={{ borderColor: "var(--line)" }}>
             {items.map((item) => {
               const isSelected = activeItemId === item.id;
-              const badgeStyle = getVerdictStyle(item);
+              const verdictInk = getVerdictInk(item);
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs transition-colors"
+                  className="flex items-start justify-between gap-4 py-3.5"
                   style={{
-                    background: isSelected ? "var(--pop-soft)" : "var(--surface-alt)",
-                    border: `1px solid ${isSelected ? "var(--pop)" : "var(--line)"}`
+                    backgroundColor: isSelected ? "var(--wash)" : "transparent",
+                    paddingLeft: isSelected ? "12px" : "0px",
+                    paddingRight: isSelected ? "12px" : "0px"
                   }}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectItem(item)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 text-left"
+                    className="min-w-0 flex-1 cursor-pointer space-y-1 text-left"
                   >
-                    <div className="min-w-0">
-                      <div className="truncate font-semibold" style={{ color: "var(--ink)" }}>
-                        {item.brandName || "Unlabeled Pack"}
-                      </div>
-                      <div
-                        className="truncate font-mono-code text-[11px]"
-                        style={{ color: "var(--ink-muted)" }}
-                      >
-                        {item.normalizedReg || "Missing NRN"}
-                      </div>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 t-body">
+                      <span className="font-semibold" style={{ color: verdictInk }}>
+                        {formatVerdictLabel(item.verdict)}
+                      </span>
+                      <strong style={{ color: "var(--ink)" }}>
+                        {item.brandName || "Unlabeled pack"}
+                      </strong>
+                      <span className="num-tabular t-sm" style={{ color: "var(--ink-muted)" }}>
+                        {item.normalizedReg || "Missing NAFDAC no."}
+                      </span>
                     </div>
-                    <span
-                      className="shrink-0 rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
-                      style={{ background: badgeStyle.bg, color: badgeStyle.color }}
-                    >
-                      {formatVerdictLabel(item.verdict)}
-                    </span>
+                    <div className="t-sm" style={{ color: "var(--ink-muted)" }}>
+                      {item.summary}
+                    </div>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
-                    aria-label={`Remove ${item.brandName || "pack"} from basket`}
-                    title="Remove from basket"
-                    className="shrink-0 cursor-pointer rounded-full p-1 transition-colors"
+                    aria-label={`Remove ${item.brandName || "pack"} from slip`}
+                    title="Remove pack"
+                    className="shrink-0 cursor-pointer p-1"
                     style={{ color: "var(--ink-muted)" }}
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-4 w-4" />
                   </button>
                 </div>
               );
             })}
           </div>
 
-          <div
-            className="mt-3 flex flex-wrap items-center gap-1.5 pt-3"
-            style={{ borderTop: "1px solid var(--line)" }}
-          >
+          <p className="t-sm" style={{ color: "var(--ink-muted)" }}>
+            <strong>Note:</strong> Registry match verifies printed label records only, not chemical
+            tablet contents.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
             <button
               type="button"
               onClick={handleCopySlip}
-              className="nc-btn-primary inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-3 py-2 text-xs"
+              className="nc-btn-primary nc-ui-shift inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 t-body"
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? "Copied Proof Slip" : "Copy Pharmacist Proof Slip"}
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              {copied ? "Copied counter slip" : "Copy slip for WhatsApp"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFullscreenOpen(true)}
+              className="cursor-pointer t-body font-medium hover:underline"
+              style={{ color: "var(--ink)" }}
+            >
+              Show fullscreen to pharmacist
             </button>
 
             <button
               type="button"
               onClick={handleDownloadSlip}
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1 px-3 py-2 text-xs"
+              className="inline-flex cursor-pointer items-center gap-1 t-sm font-medium hover:underline"
+              style={{ color: "var(--ink-muted)" }}
             >
               <Download className="h-3.5 w-3.5" />
-              Download .txt
+              Save .txt
+            </button>
+
+            <button
+              type="button"
+              onClick={onCheckAnother}
+              className="cursor-pointer t-sm font-semibold hover:underline"
+              style={{ color: "var(--pop)" }}
+            >
+              + Check another pack
             </button>
 
             <button
               type="button"
               onClick={onClearBasket}
-              aria-label="Clear counter basket"
-              title="Clear counter basket"
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1 px-2.5 py-2 text-xs"
+              className="inline-flex cursor-pointer items-center gap-1 t-sm hover:underline"
               style={{ color: "var(--ink-muted)" }}
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -236,6 +243,67 @@ export function CounterBasketPanel({
             </button>
           </div>
         </>
+      )}
+
+      {/* Fullscreen Calm Pharmacist View */}
+      {fullscreenOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: "rgba(11, 19, 21, 0.72)" }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pharmacist counter summary"
+        >
+          <div
+            className="w-full max-w-lg space-y-4 rounded-lg border p-6"
+            style={{ backgroundColor: "var(--surface)", borderColor: "var(--line)" }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display t-h2 font-semibold" style={{ color: "var(--ink)" }}>
+                Pharmacist counter summary
+              </h2>
+              <button
+                type="button"
+                onClick={() => setFullscreenOpen(false)}
+                className="cursor-pointer p-1"
+                style={{ color: "var(--ink-muted)" }}
+                aria-label="Close fullscreen summary"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div
+              className="rounded-lg p-3.5 t-body font-semibold"
+              style={{
+                backgroundColor: summary.flagged > 0 ? "var(--danger-wash)" : "var(--ok-wash)",
+                color: statusMeta.color
+              }}
+            >
+              {statusMeta.text}
+            </div>
+
+            <div className="max-h-72 divide-y overflow-auto border-y" style={{ borderColor: "var(--line)" }}>
+              {items.map((item) => (
+                <div key={item.id} className="space-y-1 py-3 t-sm">
+                  <div className="font-semibold" style={{ color: "var(--ink)" }}>
+                    {item.brandName || "Unlabeled pack"} (
+                    <span className="num-tabular">{item.normalizedReg || "Missing"}</span>):{" "}
+                    <span style={{ color: getVerdictInk(item) }}>
+                      {formatVerdictLabel(item.verdict)}
+                    </span>
+                  </div>
+                  <div style={{ color: "var(--ink-muted)" }}>{item.summary}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="t-sm" style={{ color: "var(--ink-muted)" }}>
+              Zero personal health details included. Cross-checked locally against official NAFDAC
+              Greenbook records.
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );

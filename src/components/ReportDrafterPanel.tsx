@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, Check, CloudUpload, Copy, FileText, Lock, Mail, Send } from "lucide-react";
+import { Check, CloudUpload, Copy, Mail, Send } from "lucide-react";
 import type { InferenceTelemetry, QueuedAlertReport } from "../types/verification";
 
 interface ReportDrafterPanelProps {
@@ -9,11 +9,14 @@ interface ReportDrafterPanelProps {
   canDraft: boolean;
   marketLocation: string;
   queuedReports: QueuedAlertReport[];
+  showTechnicalChecks?: boolean;
+  hasFlaggedPacks?: boolean;
   onLocationChange: (loc: string) => void;
   onDraftReport: () => void;
   onQueueAlert: () => void;
   onFlushQueue: () => void;
   onOpenScanner?: () => void;
+  onOpenPharmacyFallback?: () => void;
 }
 
 export function ReportDrafterPanel({
@@ -23,11 +26,14 @@ export function ReportDrafterPanel({
   canDraft,
   marketLocation,
   queuedReports,
+  showTechnicalChecks = false,
+  hasFlaggedPacks = false,
   onLocationChange,
   onDraftReport,
   onQueueAlert,
   onFlushQueue,
-  onOpenScanner
+  onOpenScanner,
+  onOpenPharmacyFallback
 }: ReportDrafterPanelProps) {
   const [copied, setCopied] = useState(false);
 
@@ -35,215 +41,168 @@ export function ReportDrafterPanel({
     if (!draftBody) return;
     await navigator.clipboard.writeText(draftBody);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    window.setTimeout(() => setCopied(false), 1600);
   }
 
   const unsyncedCount = queuedReports.filter((r) => !r.synced).length;
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-12">
-      {/* Left 7 Columns: Plain-Text Pharmacovigilance Alert Composer */}
-      <section className="nc-card p-5 lg:col-span-7">
-        <div
-          className="flex flex-wrap items-center justify-between gap-2 pb-3.5"
-          style={{ borderBottom: "1px solid var(--line)" }}
-        >
-          <div>
-            <h2
-              className="flex items-center gap-1.5 text-sm font-semibold tracking-tight"
-              style={{ color: "var(--ink)" }}
-            >
-              <FileText className="h-4 w-4" style={{ color: "var(--pop)" }} />
-              Med Safety Alert Composer
-            </h2>
-            <p className="mt-0.5 text-xs" style={{ color: "var(--ink-muted)" }}>
-              Plain-text report for{" "}
-              <span className="font-mono-code font-semibold" style={{ color: "var(--ink)" }}>
-                sf.alerts@nafdac.gov.ng
-              </span>{" "}
-              (personal cabinet strictly excluded).
-            </p>
-          </div>
-          <span
-            className="rounded-full px-2.5 py-0.5 font-mono-code text-xs font-semibold"
-            style={{ background: "var(--surface-alt)", border: "1px solid var(--line)", color: "var(--ink)" }}
-          >
-            PREFER_IN_CLOUD
-          </span>
-        </div>
+    <section
+      className="space-y-5 lg:col-span-5 lg:border-l lg:pl-8"
+      style={{ borderColor: "var(--line)" }}
+    >
+      <div className="space-y-1">
+        <h2 className="t-h2 font-normal" style={{ color: "var(--ink)" }}>
+          Report flagged packs
+        </h2>
+        <p className="t-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+          Anonymous alert for NAFDAC (sf.alerts@nafdac.gov.ng). Sends only box numbers and shop area,
+          never personal medications.
+        </p>
+      </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <input
-            type="text"
-            value={marketLocation}
-            onChange={(e) => onLocationChange(e.target.value)}
-            placeholder="Purchase market / pharmacy area…"
-            className="nc-input min-w-[200px] flex-1 px-3 py-2 text-xs"
-          />
-          <button
-            type="button"
-            onClick={onDraftReport}
-            disabled={!canDraft || drafting}
-            className="nc-btn-primary cursor-pointer px-4 py-2 text-xs disabled:opacity-45"
-          >
-            {drafting ? "Drafting…" : "Draft Plain-Text Report"}
-          </button>
-          {!canDraft && onOpenScanner && (
+      <div className="space-y-1.5">
+        <label htmlFor="market-area-input" className="block t-sm font-medium" style={{ color: "var(--ink)" }}>
+          Pharmacy or market area (optional)
+        </label>
+        <input
+          id="market-area-input"
+          type="text"
+          value={marketLocation}
+          onChange={(e) => onLocationChange(e.target.value)}
+          placeholder="e.g. Idumota Market or Ikeja, Lagos"
+          className="nc-input w-full px-3.5 py-2 t-body"
+        />
+      </div>
+
+      {!canDraft ? (
+        <div className="space-y-2 t-sm" style={{ color: "var(--ink-muted)" }}>
+          <p>Check at least one pack first to prepare an anonymous NAFDAC report.</p>
+          {onOpenScanner && (
             <button
               type="button"
               onClick={onOpenScanner}
-              className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-2 text-xs"
+              className="cursor-pointer font-semibold underline"
+              style={{ color: "var(--pop)" }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Scan Pack First
+              Go to Check pack →
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {!draftBody ? (
+            <button
+              type="button"
+              onClick={onDraftReport}
+              disabled={drafting}
+              className="nc-btn-outline nc-ui-shift w-full cursor-pointer py-2.5 t-body font-semibold disabled:opacity-50"
+            >
+              {drafting ? "Preparing plain-text alert..." : "Prepare plain-text alert"}
+            </button>
+          ) : (
+            <>
+              <div className="space-y-1.5 rounded-lg p-3.5" style={{ backgroundColor: "var(--wash)" }}>
+                <div className="flex items-center justify-between gap-2 t-sm">
+                  <span className="font-semibold" style={{ color: "var(--ink-muted)" }}>
+                    Alert preview
+                  </span>
+                  {showTechnicalChecks && telemetry && (
+                    <span className="num-tabular" style={{ color: "var(--ink-muted)" }}>
+                      {telemetry.inferenceSource} ({telemetry.latencyMs} ms)
+                    </span>
+                  )}
+                </div>
+                <pre
+                  className="max-h-56 overflow-auto whitespace-pre-wrap t-sm leading-relaxed m-0"
+                  style={{ color: "var(--ink)", fontFamily: "inherit" }}
+                >
+                  {draftBody}
+                </pre>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={onQueueAlert}
+                  className="nc-btn-outline nc-ui-shift inline-flex flex-1 cursor-pointer items-center justify-center gap-2 px-4 py-2.5 t-body font-semibold"
+                >
+                  <Send className="h-4 w-4" />
+                  Save and send alert
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex cursor-pointer items-center gap-1 t-sm font-medium hover:underline"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? "Copied" : "Copy"}
+                </button>
+
+                <a
+                  href={`mailto:sf.alerts@nafdac.gov.ng?subject=${encodeURIComponent(
+                    "Suspected Counterfeit / Substandard Medicine Alert (NafCheck)"
+                  )}&body=${encodeURIComponent(draftBody)}`}
+                  className="inline-flex items-center gap-1 t-sm font-medium underline"
+                  style={{ color: "var(--pop)" }}
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Email
+                </a>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Sync Queue Summary */}
+      <div className="border-t pt-4 space-y-2 t-sm" style={{ borderColor: "var(--line)" }}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="num-tabular" style={{ color: "var(--ink-muted)" }}>
+            Saved alerts: {queuedReports.length} ({unsyncedCount} waiting for signal)
+          </span>
+          {unsyncedCount > 0 && (
+            <button
+              type="button"
+              onClick={onFlushQueue}
+              className="inline-flex cursor-pointer items-center gap-1 font-semibold underline"
+              style={{ color: "var(--pop)" }}
+            >
+              <CloudUpload className="h-3.5 w-3.5" />
+              Sync now
             </button>
           )}
         </div>
 
-        {draftBody ? (
-          <div className="mt-4 space-y-2">
-            {telemetry && (
-              <div className="font-mono-code text-xs" style={{ color: "var(--ink-muted)" }}>
-                {telemetry.inferenceSource} · {telemetry.latencyMs} ms ({telemetry.modelName})
-              </div>
-            )}
-            <pre
-              className="nc-card-alt min-h-[260px] max-h-[380px] overflow-auto whitespace-pre-wrap p-4 font-mono-code text-xs leading-relaxed"
-              style={{ color: "var(--ink)" }}
+        {queuedReports.slice(0, 3).map((rep) => (
+          <div key={rep.id} className="flex items-center justify-between gap-2">
+            <span className="truncate font-medium" style={{ color: "var(--ink)" }}>
+              {rep.claimedBrand} ({rep.regNumber || "Unlisted"})
+            </span>
+            <span
+              className="shrink-0 font-semibold"
+              style={{ color: rep.synced ? "var(--ok)" : "var(--warn)" }}
             >
-              {draftBody}
-            </pre>
+              {rep.synced ? "Sent" : "Saved offline"}
+            </span>
           </div>
-        ) : (
-          <div
-            className="mt-4 flex min-h-[240px] items-center justify-center rounded-xl p-6 text-center text-xs"
-            style={{
-              background: "var(--surface-alt)",
-              border: "1px dashed var(--line)",
-              color: "var(--ink-muted)"
-            }}
-          >
-            Click <strong style={{ color: "var(--ink)" }}>Draft Plain-Text Report</strong> above to
-            generate a clean submission email with zero Markdown formatting (prefers Cloud Gemini,
-            falls back offline to Chrome Nano or template).
-          </div>
-        )}
+        ))}
+      </div>
 
-        <div
-          className="mt-4 flex flex-wrap items-center gap-2 pt-4"
-          style={{ borderTop: "1px solid var(--line)" }}
-        >
+      {hasFlaggedPacks && onOpenPharmacyFallback && (
+        <div className="border-t pt-3 t-sm" style={{ borderColor: "var(--line)" }}>
           <button
             type="button"
-            onClick={handleCopy}
-            disabled={!draftBody}
-            className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-2 text-xs disabled:opacity-45"
+            onClick={onOpenPharmacyFallback}
+            className="cursor-pointer font-medium hover:underline"
+            style={{ color: "var(--pop)" }}
           >
-            {copied ? (
-              <Check className="h-3.5 w-3.5" style={{ color: "var(--ok)" }} />
-            ) : (
-              <Copy className="h-3.5 w-3.5" />
-            )}
-            {copied ? "Copied" : "Copy Text"}
-          </button>
-
-          <a
-            href={`mailto:sf.alerts@nafdac.gov.ng?subject=${encodeURIComponent(
-              "Suspected Counterfeit / Substandard Medicine Alert (NafCheck)"
-            )}&body=${encodeURIComponent(draftBody || "Draft report first.")}`}
-            className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-2 text-xs no-underline"
-          >
-            <Mail className="h-3.5 w-3.5" /> Open Email Client
-          </a>
-
-          <button
-            type="button"
-            onClick={onQueueAlert}
-            disabled={!draftBody}
-            className="nc-btn-primary inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 px-4 py-2 text-xs disabled:opacity-45"
-          >
-            <Send className="h-3.5 w-3.5" />
-            Queue &amp; Sync Alert
+            Need a safer backup? Find a licensed pharmacy nearby →
           </button>
         </div>
-      </section>
-
-      {/* Right 5 Columns: Offline-First Firestore Persistence Queue */}
-      <aside className="space-y-4 lg:col-span-5">
-        <div className="nc-card p-5">
-          <div
-            className="flex items-center justify-between gap-2 pb-3"
-            style={{ borderBottom: "1px solid var(--line)" }}
-          >
-            <div>
-              <h3 className="text-sm font-semibold tracking-tight" style={{ color: "var(--ink)" }}>
-                Offline Firestore Sync Queue
-              </h3>
-              <p className="mt-0.5 font-mono-code text-xs" style={{ color: "var(--ink-muted)" }}>
-                {queuedReports.length} saved · {unsyncedCount} pending sync
-              </p>
-            </div>
-            {unsyncedCount > 0 && (
-              <button
-                type="button"
-                onClick={onFlushQueue}
-                className="nc-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-xs"
-              >
-                <CloudUpload className="h-3.5 w-3.5" /> Sync Pending
-              </button>
-            )}
-          </div>
-
-          {queuedReports.length === 0 ? (
-            <div
-              className="mt-4 rounded-xl p-5 text-center text-xs"
-              style={{
-                background: "var(--surface-alt)",
-                border: "1px dashed var(--line)",
-                color: "var(--ink-muted)"
-              }}
-            >
-              No queued alerts yet. Queue an anonymous counterfeit report on the left — stored
-              locally in IndexedDB if offline and synced to Firestore when reconnected.
-            </div>
-          ) : (
-            <div className="mt-3 space-y-2">
-              {queuedReports.map((rep) => (
-                <div key={rep.id} className="nc-card-alt p-3 text-xs">
-                  <div className="flex items-center justify-between gap-2 font-mono-code">
-                    <span className="truncate font-semibold" style={{ color: "var(--ink)" }}>
-                      {rep.regNumber || rep.claimedBrand}
-                    </span>
-                    <span
-                      className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold"
-                      style={{
-                        background: rep.synced ? "var(--ok-soft)" : "var(--warn-soft)",
-                        color: rep.synced ? "var(--ok)" : "var(--warn)"
-                      }}
-                    >
-                      {rep.synced ? "Synced" : "Local Queue"}
-                    </span>
-                  </div>
-                  <div className="mt-1 truncate" style={{ color: "var(--ink-muted)" }}>
-                    {rep.claimedBrand} · {rep.verdict}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="nc-card-alt p-4 text-xs" style={{ color: "var(--ink-muted)" }}>
-          <div className="flex items-center gap-1.5 font-semibold" style={{ color: "var(--ink)" }}>
-            <Lock className="h-3.5 w-3.5" style={{ color: "var(--ok)" }} />
-            Zero Health History Leakage
-          </div>
-          <p className="mt-1 leading-relaxed">
-            Alert drafts and Firestore documents contain only packaging identifiers, batch numbers,
-            and deterministic verification checks — never your personal cabinet items.
-          </p>
-        </div>
-      </aside>
-    </div>
+      )}
+    </section>
   );
 }

@@ -51,13 +51,13 @@ export function summarizeCounterBasket(items: CounterBasketItem[]): CounterBaske
 function getRecommendationLine(summary: CounterBasketSummary): string {
   switch (summary.recommendation) {
     case "HOLD_PAYMENT":
-      return `HOLD PAYMENT — ${summary.flagged} of ${summary.total} pack${summary.total === 1 ? "" : "s"} failed official verification`;
+      return `HOLD PAYMENT: ${summary.flagged} of ${summary.total} pack${summary.total === 1 ? "" : "s"} failed label verification`;
     case "VERIFY_BEFORE_PAYING":
-      return `VERIFY BEFORE PAYING — ${summary.caution} of ${summary.total} pack${summary.total === 1 ? "" : "s"} require online Greenbook confirmation`;
+      return `CHECK CLOSER BEFORE PAYING: ${summary.caution} of ${summary.total} pack${summary.total === 1 ? "" : "s"} need Greenbook confirmation`;
     case "ALL_VERIFIED":
-      return `ALL VERIFIED — ${summary.verified} of ${summary.total} pack${summary.total === 1 ? "" : "s"} matched active official records`;
+      return `ALL REGISTRY MATCH: ${summary.verified} of ${summary.total} pack${summary.total === 1 ? "" : "s"} matched active label records (verify physical seals)`;
     default:
-      return "NO PACKS SCANNED";
+      return "NO PACKS CHECKED YET";
   }
 }
 
@@ -78,18 +78,19 @@ export function formatCounterProofSlip(
           const label = formatVerdictLabel(item.verdict);
           return `${idx + 1}. ${brand} | ${reg} | ${label} | ${item.summary}`;
         })
-      : ["No medicine packs logged in basket."];
+      : ["No medicine packs checked yet."];
 
   return [
     "NAFCHECK COUNTER VERIFICATION SLIP",
     `Generated: ${generatedAt}`,
     `Point of Purchase: ${locationText}`,
     `Recommendation: ${getRecommendationLine(summary)}`,
-    `Breakdown: ${summary.verified} Verified · ${summary.flagged} Flagged · ${summary.caution} Caution`,
+    `Breakdown: ${summary.verified} Registry match, ${summary.flagged} Do not buy, ${summary.caution} Check closer`,
     "",
     "Pack Evidence:",
     ...packLines,
     "",
-    "0 KB personal health data included · Official NAFDAC Greenbook & US OpenFDA cross-check · Report counterfeits to sf.alerts@nafdac.gov.ng"
+    "Note: Registry match verifies printed label records only, not chemical tablet contents.",
+    "0 KB personal health data included. Official NAFDAC Greenbook & US OpenFDA cross-check. Report counterfeits to sf.alerts@nafdac.gov.ng"
   ].join("\n");
 }

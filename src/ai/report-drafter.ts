@@ -12,6 +12,7 @@ function sanitizePlainText(raw: string): string {
     .replace(/\*\*/g, "")
     .replace(/^#+\s*/gm, "")
     .replace(/`/g, "")
+    .replace(/\u2014/g, ", ")
     .trim();
 }
 

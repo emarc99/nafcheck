@@ -1,15 +1,15 @@
 import type { VerificationVerdict } from "../types/verification";
 
 const VERDICT_LABELS: Record<VerificationVerdict, string> = {
-  REGISTRY_VERIFIED: "Verified Active",
-  CLONED_NUMBER_SUSPECTED: "Cloned Number Alert",
-  EXPIRED_OR_DATE_ANOMALY: "Expired / Bad Date",
-  INACTIVE_REGISTRATION: "Inactive Registration",
-  FORMAT_INVALID: "Invalid NRN Format",
-  UNVERIFIED_NUMBER: "Not in Offline Index"
+  REGISTRY_VERIFIED: "Registry match",
+  CLONED_NUMBER_SUSPECTED: "Do not buy",
+  EXPIRED_OR_DATE_ANOMALY: "Expired batch",
+  INACTIVE_REGISTRATION: "Inactive licence",
+  FORMAT_INVALID: "Invalid format",
+  UNVERIFIED_NUMBER: "Not in local index"
 };
 
-/** Maps internal verification verdict enums to concise human-facing labels. */
+/** Maps internal verification verdict enums to concise everyday shopper labels. */
 export function formatVerdictLabel(verdict: VerificationVerdict): string {
   return VERDICT_LABELS[verdict];
 }
