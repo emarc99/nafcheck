@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 export function NafCheckMarkSvg({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
@@ -5,496 +7,620 @@ export function NafCheckMarkSvg({ className = "h-7 w-7" }: { className?: string 
       className={className}
       fill="none"
       role="img"
-      aria-label="NafCheck Optical Reticle Mark"
+      aria-label="NafCheck Pharmacopoeia Seal"
     >
-      <circle cx="18" cy="18" r="14.5" stroke="var(--ink)" strokeWidth="1.4" />
-      <line x1="18" y1="1.5" x2="18" y2="5.5" stroke="var(--ink)" strokeWidth="1.2" opacity="0.6" />
-      <line x1="18" y1="30.5" x2="18" y2="34.5" stroke="var(--ink)" strokeWidth="1.2" opacity="0.6" />
-      <line x1="1.5" y1="18" x2="5.5" y2="18" stroke="var(--ink)" strokeWidth="1.2" opacity="0.6" />
-      <line x1="30.5" y1="18" x2="34.5" y2="18" stroke="var(--ink)" strokeWidth="1.2" opacity="0.6" />
-      <rect
-        x="10.5"
-        y="13"
-        width="15"
-        height="10"
-        rx="5"
+      <polygon
+        points="11,2 25,2 34,11 34,25 25,34 11,34 2,25 2,11"
+        fill="var(--surface)"
         stroke="var(--ink)"
         strokeWidth="1.4"
-        fill="var(--surface)"
       />
-      <line x1="18" y1="13" x2="18" y2="23" stroke="var(--line)" strokeWidth="1.2" />
-      <circle cx="14.5" cy="18" r="2.2" fill="var(--pop)" />
+      <line x1="18" y1="6" x2="18" y2="10" stroke="var(--line)" strokeWidth="1.2" />
+      <line x1="18" y1="26" x2="18" y2="30" stroke="var(--line)" strokeWidth="1.2" />
+      <line x1="6" y1="18" x2="10" y2="18" stroke="var(--line)" strokeWidth="1.2" />
+      <line x1="26" y1="18" x2="30" y2="18" stroke="var(--line)" strokeWidth="1.2" />
+      <path
+        d="M18 11.5 V24.5 M11.5 18 H24.5"
+        stroke="var(--line)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11.5 18.5 L16 23 L25 13"
+        stroke="var(--pop)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-export function ForensicPipelineDiagram() {
+interface SpecimenCase {
+  id: string;
+  tabLabel: string;
+  status: string;
+  tone: "danger" | "ok";
+  brand: string;
+  actives: string;
+  nrn: string;
+  exp: string;
+  guardTitle: string;
+  guardDetail: string;
+}
+
+const SPECIMENS: readonly SpecimenCase[] = [
+  {
+    id: "sample-yoghurt-prefix",
+    tabLabel: "01-8842 · Yoghurt",
+    status: "PREFIX MISMATCH",
+    tone: "danger",
+    brand: "Co-Malaria Plus",
+    actives: "Artemether 20 / Lumefantrine 120",
+    nrn: "01-8842",
+    exp: "08/2029",
+    guardTitle: "Category Prefix 01- Flagged",
+    guardDetail: "Prefix 01- = Food / Yoghurt — not a human pharmaceutical."
+  },
+  {
+    id: "sample-counterfeit-cloned",
+    tabLabel: "A4-5363 · Clone",
+    status: "ACTIVE MISMATCH",
+    tone: "danger",
+    brand: "Lonart-DS Antimalarial",
+    actives: "Artemether 80 / Lumefantrine 480",
+    nrn: "A4-5363",
+    exp: "02/2029",
+    guardTitle: "Stolen Paracetamol NRN",
+    guardDetail: "NRN #A4-5363 belongs to Zapar Extra (Paracetamol)."
+  },
+  {
+    id: "real-emcap-500",
+    tabLabel: "04-0261 · Emcap",
+    status: "VERIFIED ACTIVE",
+    tone: "ok",
+    brand: "Emcap Paracetamol",
+    actives: "Paracetamol 500 mg",
+    nrn: "04-0261",
+    exp: "CRIMP CHECK",
+    guardTitle: "Active Greenbook #nafdac-7355",
+    guardDetail: "Matches Active Greenbook #04-0261 · Emzor Pharmaceutical."
+  }
+];
+
+export function ForensicPipelineDiagram({
+  onInspectSample
+}: {
+  onInspectSample?: (sampleId: string) => void;
+}) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const spec = SPECIMENS[activeIdx] ?? SPECIMENS[0];
+  const isOk = spec.tone === "ok";
+  const accentColor = isOk ? "var(--ok)" : "var(--danger)";
+  const accentSoft = isOk ? "var(--ok-soft)" : "var(--danger-soft)";
+
+  const rulerTicks = [0, 10, 20, 30, 40, 50];
+
   return (
-    <svg
-      viewBox="0 0 460 400"
-      className="w-full max-w-md"
-      role="img"
-      aria-label="Optical medicine verification reticle and baseline wave diagram"
-    >
-      <defs>
-        <radialGradient id="ncHeroGlowGrad" cx="50%" cy="48%" r="50%">
-          <stop offset="0%" stopColor="var(--pop)" stopOpacity="0.2" />
-          <stop offset="60%" stopColor="var(--ok)" stopOpacity="0.07" />
-          <stop offset="100%" stopColor="var(--pop)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
+    <div className="nc-card nc-lab-grid w-full overflow-hidden">
+      {/* Interactive Specimen Switcher Strip */}
+      <div
+        className="grid grid-cols-1 gap-1 p-2 sm:grid-cols-3"
+        style={{ background: "var(--surface)", borderBottom: "1px solid var(--line)" }}
+        role="tablist"
+        aria-label="Hero forensic specimens"
+      >
+        {SPECIMENS.map((item, idx) => {
+          const selected = idx === activeIdx;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveIdx(idx)}
+              className="flex-1 cursor-pointer rounded-full px-2.5 py-1.5 font-mono-code text-[11px] whitespace-nowrap transition-colors"
+              style={{
+                background: selected ? "var(--pop-soft)" : "transparent",
+                color: selected ? "var(--pop)" : "var(--ink-muted)",
+                fontWeight: selected ? 600 : 500,
+                border: selected ? "1px solid var(--pop)" : "1px solid transparent"
+              }}
+            >
+              {item.tabLabel}
+            </button>
+          );
+        })}
+      </div>
 
-      <circle cx="230" cy="192" r="185" fill="url(#ncHeroGlowGrad)" />
+      {/* Millimeter Calibration Ruler Bar */}
+      <div
+        className="flex items-center justify-between gap-2 px-4 py-1.5"
+        style={{
+          background: "var(--surface-alt)",
+          borderBottom: "1px solid var(--line)"
+        }}
+      >
+        <svg viewBox="0 0 260 22" className="h-5 w-52 shrink-0" aria-hidden="true">
+          <line x1="6" y1="20" x2="254" y2="20" stroke="var(--line)" strokeWidth="1" />
+          {rulerTicks.map((mm, i) => {
+            const x = 10 + i * 48;
+            return (
+              <g key={mm}>
+                <line x1={x} y1="12" x2={x} y2="20" stroke="var(--ink-muted)" strokeWidth="1" />
+                {i < rulerTicks.length - 1 && (
+                  <>
+                    <line x1={x + 16} y1="16" x2={x + 16} y2="20" stroke="var(--line)" strokeWidth="1" />
+                    <line x1={x + 32} y1="16" x2={x + 32} y2="20" stroke="var(--line)" strokeWidth="1" />
+                  </>
+                )}
+                <text
+                  x={x + 3}
+                  y="11"
+                  fontSize="8"
+                  fill="var(--ink-muted)"
+                  fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
+                >
+                  {mm}
+                  {mm === 50 ? " mm" : ""}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
 
-      {/* Concentric hairline calibration rings */}
-      <circle
-        cx="230"
-        cy="192"
-        r="172"
-        fill="none"
-        stroke="var(--line)"
-        strokeWidth="1"
-        strokeDasharray="4 6"
-      />
-      <circle
-        cx="230"
-        cy="192"
-        r="144"
-        fill="none"
-        stroke="var(--pop)"
-        strokeWidth="1.2"
-        opacity="0.35"
-        className="anim-reticle-pulse"
-      />
-      <circle
-        cx="230"
-        cy="192"
-        r="112"
-        fill="none"
-        stroke="var(--ink)"
-        strokeWidth="1"
-        opacity="0.16"
-      />
+        <span
+          className="rounded-full px-2.5 py-0.5 font-mono-code text-[10px] font-semibold"
+          style={{ background: accentSoft, color: accentColor }}
+        >
+          {spec.status}
+        </span>
+      </div>
 
-      {/* Optical rangefinder corner brackets & crosshair ticks */}
-      <g stroke="var(--ink)" strokeWidth="1.4" opacity="0.45" fill="none">
-        <path d="M88,108 L88,92 L104,92" />
-        <path d="M356,92 L372,92 L372,108" />
-        <path d="M88,268 L88,284 L104,284" />
-        <path d="M356,284 L372,284 L372,268" />
-        <line x1="68" y1="188" x2="96" y2="188" />
-        <line x1="364" y1="188" x2="392" y2="188" />
-      </g>
+      {/* Technical Blueprint Pack & Foil Blister Vector Plate */}
+      <div className="px-4 py-3">
+        <svg
+          viewBox="0 0 440 170"
+          className="block h-auto w-full"
+          role="img"
+          aria-label={`Optical inspection blueprint for ${spec.brand} (${spec.nrn})`}
+        >
+          {/* Outer Laboratory Frame */}
+          <rect
+            x="10"
+            y="8"
+            width="420"
+            height="154"
+            rx="12"
+            fill="var(--surface)"
+            stroke="var(--ink)"
+            strokeWidth="1.25"
+          />
 
-      {/* Precision pack & blister inspection plate */}
-      <rect
-        x="116"
-        y="114"
-        width="228"
-        height="148"
-        rx="14"
+          {/* Holographic Security Seal & Foil Strip (Left Panel) */}
+          <rect
+            x="24"
+            y="22"
+            width="64"
+            height="126"
+            rx="7"
+            fill="var(--surface-alt)"
+            stroke="var(--line)"
+            strokeWidth="1"
+          />
+          <g stroke="var(--line)" strokeWidth="0.9" opacity="0.75">
+            <line x1="24" y1="44" x2="88" y2="26" />
+            <line x1="24" y1="62" x2="88" y2="44" />
+            <line x1="24" y1="80" x2="88" y2="62" />
+            <line x1="24" y1="98" x2="88" y2="80" />
+            <line x1="24" y1="116" x2="88" y2="98" />
+            <line x1="24" y1="134" x2="88" y2="116" />
+          </g>
+          <polygon
+            points="56,64 70,72 70,88 56,96 42,88 42,72"
+            fill="var(--surface)"
+            stroke="var(--pop)"
+            strokeWidth="1.3"
+          />
+          <circle cx="56" cy="80" r="3" fill="var(--pop)" />
+
+          {/* Carton Typography Fields (Center) */}
+          <text
+            x="106"
+            y="36"
+            fontSize="8.5"
+            fontWeight="600"
+            letterSpacing="1.3"
+            fill="var(--ink-muted)"
+            fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
+          >
+            CLAIMED BRAND
+          </text>
+          <text
+            x="106"
+            y="56"
+            fontSize="16"
+            fontWeight="600"
+            fill="var(--ink)"
+            fontFamily="Iowan Old Style, Palatino Linotype, Georgia, serif"
+          >
+            {spec.brand}
+          </text>
+
+          <text
+            x="106"
+            y="74"
+            fontSize="10.5"
+            fill="var(--ink-muted)"
+            fontFamily="Segoe UI, system-ui, sans-serif"
+          >
+            {spec.actives}
+          </text>
+
+          {/* Dashed Optical NRN Crop Reticle + L-Brackets */}
+          <rect
+            x="106"
+            y="90"
+            width="162"
+            height="46"
+            rx="6"
+            fill={accentSoft}
+            stroke={accentColor}
+            strokeWidth="1.2"
+            strokeDasharray="3 3"
+          />
+          <g stroke={accentColor} strokeWidth="1.5" fill="none">
+            <path d="M102,100 L102,86 L116,86" />
+            <path d="M258,86 L272,86 L272,100" />
+            <path d="M102,126 L102,140 L116,140" />
+            <path d="M258,140 L272,140 L272,126" />
+          </g>
+          <text
+            x="116"
+            y="104"
+            fontSize="8"
+            fontWeight="600"
+            letterSpacing="1.1"
+            fill={accentColor}
+            fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
+          >
+            NAFDAC REG NO
+          </text>
+          <text
+            x="116"
+            y="125"
+            fontSize="17"
+            fontWeight="700"
+            fill="var(--ink)"
+            fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
+          >
+            {spec.nrn}
+          </text>
+
+          {/* Overlapping Embossed Blister Corner Schematic (Right) */}
+          <rect
+            x="292"
+            y="74"
+            width="124"
+            height="76"
+            rx="10"
+            fill="var(--surface-alt)"
+            stroke="var(--ink)"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="306"
+            y="88"
+            width="42"
+            height="20"
+            rx="10"
+            fill="var(--surface)"
+            stroke="var(--line)"
+            strokeWidth="1.2"
+          />
+          <rect
+            x="358"
+            y="88"
+            width="42"
+            height="20"
+            rx="10"
+            fill="var(--surface)"
+            stroke="var(--line)"
+            strokeWidth="1.2"
+          />
+          <text
+            x="306"
+            y="128"
+            fontSize="8"
+            fontWeight="600"
+            fill="var(--ink-muted)"
+            fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
+          >
+            STAMP: {spec.exp}
+          </text>
+          <text
+            x="306"
+            y="140"
+            fontSize="8"
+            fontWeight="600"
+            fill="var(--ok)"
+            fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
+          >
+            LOCAL OCR · 0 KB
+          </text>
+
+          {/* Animated Optical Laser Scan Line */}
+          <line
+            x1="20"
+            y1="24"
+            x2="420"
+            y2="24"
+            stroke="var(--pop)"
+            strokeWidth="1.5"
+            className="anim-scan-beam"
+          />
+        </svg>
+      </div>
+
+      {/* Live Split Forensic Diff Strip (Crisp Native DOM) */}
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2"
+        style={{ background: "var(--surface)", borderTop: "1px solid var(--line)" }}
+      >
+        <div className="p-3.5" style={{ borderBottom: "1px solid var(--line)" }}>
+          <div
+            className="font-mono-code text-[10px] font-semibold uppercase tracking-wider"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            Pack Claims
+          </div>
+          <div className="mt-1 text-xs font-semibold" style={{ color: "var(--ink)" }}>
+            {spec.brand} · <span className="font-mono-code">{spec.nrn}</span>
+          </div>
+          <div className="mt-0.5 text-[11px]" style={{ color: "var(--ink-muted)" }}>
+            {spec.actives} · EXP {spec.exp}
+          </div>
+        </div>
+
+        <div
+          className="p-3.5 sm:border-l"
+          style={{ borderColor: "var(--line)", borderBottom: "1px solid var(--line)" }}
+        >
+          <div
+            className="flex items-center gap-1.5 font-mono-code text-[10px] font-semibold uppercase tracking-wider"
+            style={{ color: accentColor }}
+          >
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: accentColor }} />
+            Code Guard Verdict
+          </div>
+          <div className="mt-1 text-xs font-semibold" style={{ color: "var(--ink)" }}>
+            {spec.guardTitle}
+          </div>
+          <div className="mt-0.5 text-[11px] leading-snug" style={{ color: "var(--ink-muted)" }}>
+            {spec.guardDetail}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Provenance & Deep-Link Action */}
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[11px]"
+        style={{ background: "var(--surface-alt)", color: "var(--ink-muted)" }}
+      >
+        <span className="font-mono-code">
+          Chrome Gemini Nano · 0 KB Uploaded · Deterministic TypeScript
+        </span>
+        {onInspectSample && (
+          <button
+            type="button"
+            onClick={() => onInspectSample(spec.id)}
+            className="cursor-pointer font-semibold underline"
+            style={{ color: "var(--pop)" }}
+          >
+            Open in Scanner →
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StageVisionSvg() {
+  return (
+    <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" fill="none" aria-hidden="true">
+      <path d="M4 10 V6 H8 M24 6 H28 V10 M4 22 V26 H8 M24 26 H28 V22" stroke="var(--ok)" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="9" y="10" width="14" height="12" rx="2.5" stroke="var(--ink)" strokeWidth="1.3" fill="var(--surface)" />
+      <line x1="12" y1="14" x2="20" y2="14" stroke="var(--ok)" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="12" y1="18" x2="17" y2="18" stroke="var(--ink-muted)" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function StageVaultSvg() {
+  return (
+    <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" fill="none" aria-hidden="true">
+      <path
+        d="M16 4 L26 8 V15 C26 21.5 21.6 26.2 16 28 C10.4 26.2 6 21.5 6 15 V8 L16 4 Z"
         fill="var(--surface)"
         stroke="var(--ink)"
-        strokeWidth="1.4"
-      />
-
-      {/* Left blister capsule wells */}
-      <rect
-        x="134"
-        y="134"
-        width="54"
-        height="30"
-        rx="15"
-        fill="var(--pop-soft)"
-        stroke="var(--pop)"
         strokeWidth="1.3"
       />
-      <line x1="161" y1="134" x2="161" y2="164" stroke="var(--pop)" strokeWidth="1" opacity="0.6" />
+      <rect x="12" y="15" width="8" height="6" rx="1.5" stroke="var(--ok)" strokeWidth="1.4" />
+      <path d="M13.5 15 V13 A2.5 2.5 0 0 1 18.5 13 V15" stroke="var(--ink)" strokeWidth="1.2" />
+    </svg>
+  );
+}
 
-      <rect
-        x="134"
-        y="173"
-        width="54"
-        height="30"
-        rx="15"
-        fill="none"
-        stroke="var(--line)"
-        strokeWidth="1.3"
-      />
-      <line x1="161" y1="173" x2="161" y2="203" stroke="var(--line)" strokeWidth="1" />
-
-      <rect
-        x="134"
-        y="212"
-        width="54"
-        height="30"
-        rx="15"
-        fill="none"
-        stroke="var(--line)"
-        strokeWidth="1.3"
-      />
-      <line x1="161" y1="212" x2="161" y2="242" stroke="var(--line)" strokeWidth="1" />
-
-      {/* Center fine divider */}
-      <line x1="204" y1="130" x2="204" y2="246" stroke="var(--line)" strokeWidth="1" />
-
-      {/* Right NAFDAC optical crop & verification status */}
-      <text
-        x="218"
-        y="146"
-        fontSize="9"
-        fontWeight="600"
-        letterSpacing="1.4"
-        fill="var(--ink-muted)"
-        fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-      >
-        NAFDAC NRN
-      </text>
-
-      <rect
-        x="218"
-        y="156"
-        width="108"
-        height="34"
-        rx="7"
-        fill="var(--danger-soft)"
-        stroke="var(--danger)"
-        strokeWidth="1.2"
-        strokeDasharray="3 3"
-      />
-      <text
-        x="272"
-        y="178"
-        textAnchor="middle"
-        fontSize="15"
-        fontWeight="700"
-        fill="var(--ink)"
-        fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-      >
-        01-8842
-      </text>
-
-      <text
-        x="218"
-        y="210"
-        fontSize="9"
-        fontWeight="700"
-        letterSpacing="0.9"
-        fill="var(--danger)"
-        fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-      >
-        PREFIX MISMATCH
-      </text>
-      <text
-        x="218"
-        y="224"
-        fontSize="10"
-        fill="var(--ink-muted)"
-        fontFamily="Segoe UI, system-ui, sans-serif"
-      >
-        Yoghurt prefix on drug
-      </text>
-
-      <circle cx="222" cy="242" r="3" fill="var(--ok)" />
-      <text
-        x="230"
-        y="245"
-        fontSize="9"
-        fontWeight="600"
-        letterSpacing="1"
-        fill="var(--ok)"
-        fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-      >
-        0 KB CLOUD
-      </text>
-
-      {/* Calm verification signal baseline curve */}
+function StageRadarPinSvg() {
+  return (
+    <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="12" stroke="var(--line)" strokeWidth="1.2" strokeDasharray="3 3" />
       <path
-        d="M55,342 C115,342 135,310 185,310 C235,310 250,358 300,358 C345,358 365,332 405,332"
-        fill="none"
-        stroke="var(--ok)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
+        d="M16 7 C12.2 7 9.5 9.8 9.5 13.4 C9.5 18 16 25 16 25 C16 25 22.5 18 22.5 13.4 C22.5 9.8 19.8 7 16 7 Z"
+        fill="var(--surface)"
+        stroke="var(--ink)"
+        strokeWidth="1.3"
       />
-      <circle cx="185" cy="310" r="4" fill="var(--pop)" />
-      <circle cx="300" cy="358" r="4" fill="var(--danger)" />
+      <circle cx="16" cy="13.5" r="2.2" fill="var(--pop)" />
+    </svg>
+  );
+}
+
+function StageReceiptSvg() {
+  return (
+    <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" fill="none" aria-hidden="true">
+      <path
+        d="M8 5 H24 V27 L21 24.5 L18.5 27 L16 24.5 L13.5 27 L11 24.5 L8 27 V5 Z"
+        fill="var(--surface)"
+        stroke="var(--ink)"
+        strokeWidth="1.3"
+      />
+      <line x1="11.5" y1="10.5" x2="20.5" y2="10.5" stroke="var(--pop)" strokeWidth="1.5" strokeLinecap="round" />
+      <line x1="11.5" y1="14.5" x2="18.5" y2="14.5" stroke="var(--ink-muted)" strokeWidth="1.3" strokeLinecap="round" />
+      <line x1="11.5" y1="18.5" x2="20.5" y2="18.5" stroke="var(--ok)" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function HybridTopologyDiagram() {
   return (
-    <svg
-      viewBox="0 0 1120 230"
-      className="w-full"
-      role="img"
-      aria-label="4-stage hybrid verification architecture diagram"
+    <div
+      className="grid gap-5 lg:grid-cols-2"
+      role="region"
+      aria-label="Split hybrid boundary between on-device Chrome Gemini Nano and Firebase AI Logic cloud"
     >
-      {/* Subtle horizontal dashed connectors */}
-      <path
-        d="M245,88 C268,88 274,88 295,88"
-        fill="none"
-        stroke="var(--pop)"
-        strokeWidth="1.8"
-        strokeDasharray="5 5"
-      />
-      <path
-        d="M520,88 C542,88 548,88 570,88"
-        fill="none"
-        stroke="var(--ok)"
-        strokeWidth="1.8"
-        strokeDasharray="5 5"
-      />
-      <path
-        d="M795,88 C818,88 824,88 845,88"
-        fill="none"
-        stroke="var(--pop)"
-        strokeWidth="1.8"
-        strokeDasharray="5 5"
-      />
+      {/* Left Domain: Local On-Device */}
+      <div className="nc-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--ok)" }} />
+            <span
+              className="font-mono-code text-xs font-semibold uppercase tracking-wider"
+              style={{ color: "var(--ok)" }}
+            >
+              LOCAL ON YOUR DEVICE · 0 KB CLOUD EGRESS
+            </span>
+          </div>
+          <span
+            className="rounded-full px-2.5 py-0.5 font-mono-code text-[11px] font-semibold"
+            style={{ background: "var(--ok-soft)", color: "var(--ok)" }}
+          >
+            Offline First
+          </span>
+        </div>
 
-      {/* 01 On-Device Vision */}
-      <g transform="translate(20,20)">
-        <rect
-          x="0"
-          y="0"
-          width="225"
-          height="190"
-          rx="16"
-          fill="var(--bg)"
-          stroke="var(--line)"
-          strokeWidth="1.2"
-        />
-        <circle cx="32" cy="32" r="13" fill="var(--pop-soft)" />
-        <text
-          x="32"
-          y="36"
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="700"
-          fill="var(--pop)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          01
-        </text>
-        <text
-          x="206"
-          y="35"
-          textAnchor="end"
-          fontSize="9"
-          fontWeight="600"
-          fill="var(--ink-muted)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          PREFER_ON_DEVICE
-        </text>
-        <rect
-          x="74"
-          y="56"
-          width="76"
-          height="42"
-          rx="8"
-          fill="var(--surface)"
-          stroke="var(--ink)"
-          strokeWidth="1.3"
-        />
-        <line x1="86" y1="71" x2="122" y2="71" stroke="var(--pop)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="86" y1="83" x2="138" y2="83" stroke="var(--line)" strokeWidth="1.6" strokeLinecap="round" />
-        <text x="20" y="132" fontSize="15" fontWeight="600" fill="var(--ink)">
-          On-Device Vision
-        </text>
-        <text x="20" y="154" fontSize="12" fill="var(--ink-muted)">
-          Chrome Nano reads packs
-        </text>
-        <text x="20" y="172" fontSize="12" fill="var(--ink-muted)">
-          offline; escalates on glare.
-        </text>
-      </g>
+        <div className="space-y-3">
+          <div className="nc-card-alt flex items-start gap-3.5 p-4">
+            <StageVisionSvg />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
+                  01 · Pack Vision &amp; Code Guard
+                </div>
+                <span
+                  className="rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
+                  style={{ background: "var(--surface)", color: "var(--ok)", border: "1px solid var(--line)" }}
+                >
+                  PREFER_ON_DEVICE
+                </span>
+              </div>
+              <p className="mt-1 m-0 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                Chrome Nano reads 1 or 2 pack faces offline; deterministic TypeScript normalizes OCR
+                and checks 291 official NAFDAC/OpenFDA rows, escalating to Cloud Vision only on foil
+                glare.
+              </p>
+            </div>
+          </div>
 
-      {/* 02 Private Health Vault */}
-      <g transform="translate(295,20)">
-        <rect
-          x="0"
-          y="0"
-          width="225"
-          height="190"
-          rx="16"
-          fill="var(--bg)"
-          stroke="var(--line)"
-          strokeWidth="1.2"
-        />
-        <circle cx="32" cy="32" r="13" fill="var(--ok-soft)" />
-        <text
-          x="32"
-          y="36"
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="700"
-          fill="var(--ok)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          02
-        </text>
-        <text
-          x="206"
-          y="35"
-          textAnchor="end"
-          fontSize="9"
-          fontWeight="600"
-          fill="var(--ink-muted)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          ONLY_ON_DEVICE
-        </text>
-        <circle cx="112" cy="76" r="22" fill="none" stroke="var(--line)" strokeWidth="1.3" />
-        <rect
-          x="101"
-          y="74"
-          width="22"
-          height="16"
-          rx="4"
-          fill="var(--surface)"
-          stroke="var(--ok)"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M106,74 V68 A6,6 0 0 1 118,68 V74"
-          fill="none"
-          stroke="var(--ink)"
-          strokeWidth="1.4"
-        />
-        <text x="20" y="132" fontSize="15" fontWeight="600" fill="var(--ink)">
-          Private Health Vault
-        </text>
-        <text x="20" y="154" fontSize="12" fill="var(--ink-muted)">
-          Local interaction check in
-        </text>
-        <text x="20" y="172" fontSize="12" fill="var(--ink-muted)">
-          EN, Pidgin &amp; Yoruba · 0 KB.
-        </text>
-      </g>
+          <div className="nc-card-alt flex items-start gap-3.5 p-4">
+            <StageVaultSvg />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
+                  02 · Private Prescription Vault
+                </div>
+                <span
+                  className="rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
+                  style={{ background: "var(--surface)", color: "var(--ok)", border: "1px solid var(--line)" }}
+                >
+                  ONLY_ON_DEVICE
+                </span>
+              </div>
+              <p className="mt-1 m-0 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                Personal medications and allergies stay strictly inside IndexedDB and screen against
+                13 clinical rules in English, Nigerian Pidgin &amp; Yoruba.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      {/* 03 Recalls & Pharmacies */}
-      <g transform="translate(570,20)">
-        <rect
-          x="0"
-          y="0"
-          width="225"
-          height="190"
-          rx="16"
-          fill="var(--bg)"
-          stroke="var(--line)"
-          strokeWidth="1.2"
-        />
-        <circle cx="32" cy="32" r="13" fill="var(--pop-soft)" />
-        <text
-          x="32"
-          y="36"
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="700"
-          fill="var(--pop)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          03
-        </text>
-        <text
-          x="206"
-          y="35"
-          textAnchor="end"
-          fontSize="9"
-          fontWeight="600"
-          fill="var(--ink-muted)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          ONLY_IN_CLOUD
-        </text>
-        <circle cx="112" cy="76" r="22" fill="none" stroke="var(--pop)" strokeWidth="1.2" strokeDasharray="3 3" />
-        <path
-          d="M112,59 C104,59 99,65 99,72 C99,81 112,94 112,94 C112,94 125,81 125,72 C125,65 120,59 112,59 Z"
-          fill="var(--surface)"
-          stroke="var(--ink)"
-          strokeWidth="1.4"
-        />
-        <circle cx="112" cy="72" r="3.5" fill="var(--pop)" />
-        <text x="20" y="132" fontSize="15" fontWeight="600" fill="var(--ink)">
-          Recalls &amp; Pharmacies
-        </text>
-        <text x="20" y="154" fontSize="12" fill="var(--ink-muted)">
-          Live NAFDAC/FDA recall
-        </text>
-        <text x="20" y="172" fontSize="12" fill="var(--ink-muted)">
-          grounding &amp; verified maps.
-        </text>
-      </g>
+      {/* Right Domain: Firebase AI Logic Cloud */}
+      <div className="nc-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--pop)" }} />
+            <span
+              className="font-mono-code text-xs font-semibold uppercase tracking-wider"
+              style={{ color: "var(--pop)" }}
+            >
+              FIREBASE AI LOGIC · WHEN SIGNAL RETURNS
+            </span>
+          </div>
+          <span
+            className="rounded-full px-2.5 py-0.5 font-mono-code text-[11px] font-semibold"
+            style={{ background: "var(--pop-soft)", color: "var(--pop)" }}
+          >
+            Cloud Escalation
+          </span>
+        </div>
 
-      {/* 04 Counter Proof Slip */}
-      <g transform="translate(845,20)">
-        <rect
-          x="0"
-          y="0"
-          width="255"
-          height="190"
-          rx="16"
-          fill="var(--bg)"
-          stroke="var(--line)"
-          strokeWidth="1.2"
-        />
-        <circle cx="32" cy="32" r="13" fill="var(--danger-soft)" />
-        <text
-          x="32"
-          y="36"
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="700"
-          fill="var(--danger)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          04
-        </text>
-        <text
-          x="236"
-          y="35"
-          textAnchor="end"
-          fontSize="9"
-          fontWeight="600"
-          fill="var(--ink-muted)"
-          fontFamily="Cascadia Mono, Consolas, ui-monospace, monospace"
-        >
-          PREFER_IN_CLOUD
-        </text>
-        <rect
-          x="84"
-          y="58"
-          width="20"
-          height="32"
-          rx="3"
-          fill="var(--surface)"
-          stroke="var(--ink)"
-          strokeWidth="1.2"
-        />
-        <rect x="110" y="58" width="20" height="32" rx="3" fill="var(--pop)" />
-        <rect
-          x="136"
-          y="58"
-          width="20"
-          height="32"
-          rx="3"
-          fill="var(--surface)"
-          stroke="var(--ink)"
-          strokeWidth="1.2"
-        />
-        <rect x="162" y="58" width="20" height="32" rx="3" fill="var(--danger)" />
-        <text x="20" y="132" fontSize="15" fontWeight="600" fill="var(--ink)">
-          Counter Proof Slip
-        </text>
-        <text x="20" y="154" fontSize="12" fill="var(--ink-muted)">
-          Multi-pack basket slip &amp;
-        </text>
-        <text x="20" y="172" fontSize="12" fill="var(--ink-muted)">
-          queued NAFDAC alert draft.
-        </text>
-      </g>
-    </svg>
+        <div className="space-y-3">
+          <div className="nc-card-alt flex items-start gap-3.5 p-4">
+            <StageRadarPinSvg />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
+                  03 · Live Recalls &amp; Licensed Maps
+                </div>
+                <span
+                  className="rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
+                  style={{ background: "var(--surface)", color: "var(--pop)", border: "1px solid var(--line)" }}
+                >
+                  ONLY_IN_CLOUD
+                </span>
+              </div>
+              <p className="mt-1 m-0 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                Google Search recall grounding &amp; interactive Google Maps pharmacy locator,
+                falling back cleanly offline or on Spark free tier to 25 FDA recalls &amp;
+                PCN/NAFDAC directories.
+              </p>
+            </div>
+          </div>
+
+          <div className="nc-card-alt flex items-start gap-3.5 p-4">
+            <StageReceiptSvg />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
+                  04 · Counter Proof Slip &amp; NAFDAC Queue
+                </div>
+                <span
+                  className="rounded-full px-2 py-0.5 font-mono-code text-[10px] font-semibold"
+                  style={{ background: "var(--surface)", color: "var(--danger)", border: "1px solid var(--line)" }}
+                >
+                  PREFER_IN_CLOUD
+                </span>
+              </div>
+              <p className="mt-1 m-0 text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                Multi-pack verification slip for pharmacists/suppliers + plain-text{" "}
+                <span className="font-mono-code">sf.alerts@nafdac.gov.ng</span> drafts synced via
+                Firestore offline cache.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

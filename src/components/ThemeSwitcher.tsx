@@ -1,4 +1,4 @@
-export type ShellTheme = "monograph" | "obsidian" | "botanical";
+export type ShellTheme = "formulary" | "uv";
 
 export const THEMES: ReadonlyArray<{
   id: ShellTheme;
@@ -6,9 +6,8 @@ export const THEMES: ReadonlyArray<{
   shortLabel: string;
   popHex: string;
 }> = [
-  { id: "monograph", label: "Daylight Monograph (Archival Apothecary)", shortLabel: "Monograph", popHex: "#1D4ED8" },
-  { id: "obsidian", label: "Obsidian (Darkroom Precision)", shortLabel: "Obsidian", popHex: "#FF5A36" },
-  { id: "botanical", label: "Botanical (Clinical Slate)", shortLabel: "Botanical", popHex: "#059669" }
+  { id: "formulary", label: "Swiss Formulary (Daylight Laboratory)", shortLabel: "Formulary", popHex: "#0D6E5B" },
+  { id: "uv", label: "UV Inspection Bench (Optical Darkroom)", shortLabel: "UV Bench", popHex: "#38BDF8" }
 ];
 
 interface ThemeSwitcherProps {
@@ -19,7 +18,7 @@ interface ThemeSwitcherProps {
 export function ThemeSwitcher({ theme, onSelectTheme }: ThemeSwitcherProps) {
   return (
     <div
-      className="inline-flex items-center rounded-full p-1 gap-0.5"
+      className="inline-flex items-center gap-0.5 rounded-full p-1"
       style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
       role="group"
       aria-label="Theme Switcher"
@@ -33,7 +32,7 @@ export function ThemeSwitcher({ theme, onSelectTheme }: ThemeSwitcherProps) {
             onClick={() => onSelectTheme(t.id)}
             title={t.label}
             aria-pressed={active}
-            className="flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-colors"
+            className="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-colors"
             style={{
               background: active ? "var(--pop)" : "transparent",
               color: active ? "var(--pop-contrast)" : "var(--ink-muted)",

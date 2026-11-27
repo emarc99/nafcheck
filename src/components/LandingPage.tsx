@@ -16,6 +16,7 @@ interface LandingPageProps {
   onSelectTheme: (next: ShellTheme) => void;
   onEnterWorkbench: (page?: WorkbenchRoute) => void;
   onTryClonedDemo: () => void;
+  onTrySample?: (sampleId: string) => void;
 }
 
 export function LandingPage({
@@ -25,7 +26,8 @@ export function LandingPage({
   registryCounts,
   onSelectTheme,
   onEnterWorkbench,
-  onTryClonedDemo
+  onTryClonedDemo,
+  onTrySample
 }: LandingPageProps) {
   return (
     <div className="min-h-screen flex flex-col">
@@ -38,7 +40,7 @@ export function LandingPage({
         }}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex shrink-0 items-center gap-2.5">
             <NafCheckMarkSvg className="h-7 w-7" />
             <span
               className="font-serif-ed text-lg font-semibold tracking-tight"
@@ -48,7 +50,7 @@ export function LandingPage({
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex shrink-0 items-center gap-2.5">
             <ThemeSwitcher theme={theme} onSelectTheme={onSelectTheme} />
             <button
               type="button"
@@ -61,15 +63,15 @@ export function LandingPage({
         </div>
       </header>
 
-      {/* Spacious Editorial Hero */}
+      {/* Balanced 6/6 Hero: Editorial Narrative Left + Interactive Specimen Plate Right */}
       <main className="flex-1">
-        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-12 pb-14 lg:grid-cols-12 lg:pt-16 lg:pb-20">
-          <div className="space-y-6 lg:col-span-7">
+        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pt-12 pb-14 lg:grid-cols-12 lg:pt-16 lg:pb-18">
+          <div className="space-y-6 lg:col-span-6">
             <div
-              className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
+              className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono-code text-xs font-medium"
               style={{ background: "var(--pop-soft)", color: "var(--pop)" }}
             >
-              <span>Counterfeit Medicine Forensics · Works Offline</span>
+              <span>Offline Counterfeit Forensics · NAFDAC &amp; OpenFDA</span>
             </div>
 
             <h1 className="font-serif-ed m-0 text-4xl font-normal leading-[1.12] tracking-tight sm:text-5xl">
@@ -141,12 +143,12 @@ export function LandingPage({
             </div>
           </div>
 
-          <div className="flex justify-center lg:col-span-5">
-            <ForensicPipelineDiagram />
+          <div className="lg:col-span-6">
+            <ForensicPipelineDiagram onInspectSample={onTrySample} />
           </div>
         </section>
 
-        {/* Hybrid Architecture Band */}
+        {/* Split Hybrid Boundary Showcase */}
         <section
           className="py-12"
           style={{
@@ -162,10 +164,10 @@ export function LandingPage({
                   className="font-mono-code text-xs uppercase tracking-widest"
                   style={{ color: "var(--pop)" }}
                 >
-                  HYBRID ARCHITECTURE
+                  SPLIT HYBRID BOUNDARY
                 </div>
                 <h2 className="font-serif-ed m-0 mt-1 text-2xl font-normal">
-                  On your device first. Cloud only when needed.
+                  Private checks stay on your phone. Live recalls use the cloud.
                 </h2>
               </div>
 
@@ -180,7 +182,7 @@ export function LandingPage({
 
             <HybridTopologyDiagram />
 
-            <div className="grid grid-cols-1 gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 pt-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 [
                   `${registryCounts.nafdacGreenbook} NAFDAC Greenbook`,

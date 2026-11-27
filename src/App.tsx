@@ -137,11 +137,10 @@ export default function App() {
   );
 
   const [theme, setTheme] = useState<ShellTheme>(() => {
-    if (typeof window === "undefined") return "monograph";
+    if (typeof window === "undefined") return "formulary";
     const saved = window.localStorage.getItem("nafcheck-theme");
-    if (saved === "obsidian" || saved === "botanical" || saved === "monograph") return saved;
-    if (saved === "light") return "monograph";
-    return "monograph";
+    if (saved === "uv" || saved === "obsidian") return "uv";
+    return "formulary";
   });
 
   const [nanoStatus, setNanoStatus] = useState<NanoAvailability>("unavailable");
@@ -400,6 +399,17 @@ export default function App() {
     navigateTo("verdict");
   }
 
+  function handleTryHeroSample(sampleId: string) {
+    const sampleSpecs = samplePacksJson as SamplePackSpec[];
+    const realSpecs = realPacksJson as SamplePackSpec[];
+    const found =
+      sampleSpecs.find((p) => p.id === sampleId) ??
+      realSpecs.find((p) => p.id === sampleId) ??
+      CLONED_SAMPLE;
+    handleSelectSample(found);
+    navigateTo("scan");
+  }
+
   async function handleRunHybridScan(payload: { images: ScanImageInput[] }) {
     setScanning(true);
     setScanError(null);
@@ -634,6 +644,7 @@ export default function App() {
           onSelectTheme={selectTheme}
           onEnterWorkbench={(page = "scan") => navigateTo(page)}
           onTryClonedDemo={handleTryClonedDemo}
+          onTrySample={handleTryHeroSample}
         />
       ) : (
         <>
