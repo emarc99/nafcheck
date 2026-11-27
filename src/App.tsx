@@ -31,15 +31,20 @@ import { RecallGrounding } from "./components/RecallGrounding";
 import { ReportDrafterPanel } from "./components/ReportDrafterPanel";
 import { ScannerView } from "./components/ScannerView";
 import { VerificationCard } from "./components/VerificationCard";
+import realPacksJson from "./data/real-packs.json";
 import samplePacksJson from "./data/sample-packs.json";
 import {
   addCabinetItem,
   clearCabinet,
+  clearCounterBasket,
   getCabinetItems,
+  getCounterBasketItems,
   getQueuedReports,
   getRegistryMetadata,
   getVerifiedRegistryRecords,
   removeCabinetItem,
+  removeCounterBasketItem,
+  saveCounterBasketItem,
   searchRegistryRecords,
   seedRegistryIfEmpty
 } from "./guard/greenbook-db";
@@ -47,6 +52,7 @@ import { verifyPackExtraction } from "./guard/verifier";
 import { flushQueuedAlertReports, queueCounterfeitAlertReport } from "./store/firestore-sync";
 import type {
   CabinetItem,
+  CounterBasketItem,
   InferenceTelemetry,
   PackExtraction,
   PharmacySearchOutput,
@@ -88,12 +94,12 @@ function parseRouteFromHash(hash: string): AppRoute {
 }
 
 const PAGE_TITLES: Record<WorkbenchRoute, string> = {
-  scan: "01 · Optical Pack Scanner",
-  verdict: "02 · Pack-vs-Registry Forensic Diff",
-  private: "03 · Zero-Leak Private Health Vault",
-  grounding: "04 · Cloud Recalls & Pharmacy Grounding",
-  report: "05 · NAFDAC Med Safety Alert Drafter",
-  registry: "06 · Verifiable Offline Registry Index"
+  scan: "01 · Counter Scanner & Basket",
+  verdict: "02 · Forensic Pack Diff",
+  private: "03 · Private Health Vault (0 KB)",
+  grounding: "04 · Live Recalls & Pharmacies",
+  report: "05 · NAFDAC Alert Draft",
+  registry: "06 · Verified Registry Index"
 };
 
 export default function App() {
@@ -119,6 +125,9 @@ export default function App() {
   const [lastTelemetry, setLastTelemetry] = useState<InferenceTelemetry | null>(null);
   const [lastScannedImages, setLastScannedImages] = useState<ScanImageInput[]>([]);
 
+  const [basketItems, setBasketItems] = useState<CounterBasketItem[]>([]);
+  const [activeBasketItemId, setActiveBasketItemId] = useState<string | null>(null);
+
   const [scanning, setScanning] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
 
@@ -133,7 +142,7 @@ export default function App() {
   const [pharmacyOutput, setPharmacyOutput] = useState<PharmacySearchOutput | null>(null);
   const [checkingPharmacies, setCheckingPharmacies] = useState(false);
 
-  const [marketLocation, setMarketLocation] = useState("Idumota Market, Lagos");
+  const [marketLocation, setMarketLocation] = useState("Community Pharmacy / Market Counter, Lagos");
   const [reportDraft, setReportDraft] = useState("");
   const [reportTelemetry, setReportTelemetry] = useState<InferenceTelemetry | null>(null);
   const [draftingReport, setDraftingReport] = useState(false);
@@ -158,6 +167,7 @@ export default function App() {
     seedRegistryIfEmpty();
     getCabinetItems().then(setCabinetItems);
     getQueuedReports().then(setQueuedReports);
+    getCounterBasketItems().then(setBasketItems);
   }, []);
 
   useEffect(() => {
@@ -219,6 +229,127 @@ export default function App() {
     setVerificationReport(report);
     setRecallOutput(null);
     setReportDraft("");
+
+    const brandName = ext.brandName || "Unlabeled Pack";
+    const normalizedReg = report.normalizedReg.normalized || ext.nafdacRegNumber || "";
+    const top = basketItems[0];
+    const isDup =
+      Boolean(top) &&
+      top.brandName === brandName &&
+      top.normalizedReg === normalizedReg &&
+      top.verdict === report.verdict;
+
+    if (isDup && top) {
+      setActiveBasketItemId(top.id);
+      return;
+    }
+
+    const item: CounterBasketItem = {
+      id: `bsk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      scannedAt: report.evaluatedAt,
+      brandName,
+      normalizedReg,
+      verdict: report.verdict,
+      isSafeToTrust: report.isSafeToTrust,
+      headline: report.headline,
+      summary: report.summary,
+      inferenceSource: telemetry.inferenceSource,
+      cloudBytesSent: telemetry.cloudBytesSent,
+      extraction: ext,
+      report
+    };
+
+    setBasketItems((prev) => [item, ...prev]);
+    setActiveBasketItemId(item.id);
+    void saveCounterBasketItem(item);
+  }
+
+  async function handleLoadPharmacyCounterDemo() {
+    const sampleSpecs = samplePacksJson as SamplePackSpec[];
+    const realSpecs = realPacksJson as SamplePackSpec[];
+    const findPack = (id: string, fallbackId?: string): SamplePackSpec =>
+      sampleSpecs.find((p) => p.id === id) ??
+      realSpecs.find((p) => p.id === id) ??
+      (fallbackId ? sampleSpecs.find((p) => p.id === fallbackId) : undefined) ??
+      sampleSpecs[0];
+
+    const demoPacks: SamplePackSpec[] = [
+      findPack("sample-yoghurt-prefix"),
+      findPack("sample-counterfeit-cloned"),
+      findPack("sample-date-anomaly"),
+      findPack("real-emcap-500", "sample-genuine-nigeria")
+    ];
+
+    const baseTime = Date.now();
+    const entries: CounterBasketItem[] = demoPacks.map((pack, idx) => {
+      const rep = verifyPackExtraction(pack.referenceExtraction);
+      return {
+        id: `bsk-demo-${baseTime}-${idx}`,
+        scannedAt: new Date(baseTime - idx * 1000).toISOString(),
+        brandName: pack.referenceExtraction.brandName || pack.title,
+        normalizedReg: rep.normalizedReg.normalized || pack.referenceExtraction.nafdacRegNumber,
+        verdict: rep.verdict,
+        isSafeToTrust: rep.isSafeToTrust,
+        headline: rep.headline,
+        summary: rep.summary,
+        inferenceSource: "LOCAL_DETERMINISTIC",
+        cloudBytesSent: 0,
+        extraction: pack.referenceExtraction,
+        report: rep
+      };
+    });
+
+    await clearCounterBasket();
+    for (const entry of entries) {
+      await saveCounterBasketItem(entry);
+    }
+
+    const activeDemoPack = demoPacks[0];
+    const activeEntry = entries[0];
+    setBasketItems(entries);
+    setSelectedSampleId(activeDemoPack.id);
+    setScanError(null);
+    setLastScannedImages([]);
+    setActiveExtraction(activeEntry.extraction);
+    setVerificationReport(activeEntry.report);
+    setActiveBasketItemId(activeEntry.id);
+    setRecallOutput(null);
+    setReportDraft("");
+    setLastTelemetry({
+      feature: "4-Pack Pharmacy Counter Demo",
+      mode: "CODE_VERIFIED (Ready for Nano Scan)",
+      inferenceSource: "LOCAL_DETERMINISTIC",
+      modelName: "counter-basket-demo",
+      latencyMs: 1,
+      cloudBytesSent: 0,
+      timestamp: new Date().toISOString()
+    });
+  }
+
+  function handleSelectBasketItem(item: CounterBasketItem) {
+    setSelectedSampleId(null);
+    setScanError(null);
+    setLastScannedImages([]);
+    setActiveExtraction(item.extraction);
+    setVerificationReport(item.report);
+    setActiveBasketItemId(item.id);
+    setRecallOutput(null);
+    setReportDraft("");
+    navigateTo("verdict");
+  }
+
+  async function handleRemoveBasketItem(id: string) {
+    await removeCounterBasketItem(id);
+    setBasketItems((prev) => prev.filter((item) => item.id !== id));
+    if (activeBasketItemId === id) {
+      setActiveBasketItemId(null);
+    }
+  }
+
+  async function handleClearBasket() {
+    await clearCounterBasket();
+    setBasketItems([]);
+    setActiveBasketItemId(null);
   }
 
   function handleSelectSample(sample: SamplePackSpec) {
@@ -429,7 +560,14 @@ export default function App() {
     badge?: string | null;
     badgeTone?: "green" | "red" | "amber" | "blue";
   }> = [
-    { id: "scan", num: "01", label: "Scan Pack", icon: ScanLine },
+    {
+      id: "scan",
+      num: "01",
+      label: "Scan Pack",
+      icon: ScanLine,
+      badge: basketItems.length > 0 ? String(basketItems.length) : null,
+      badgeTone: "blue"
+    },
     {
       id: "verdict",
       num: "02",
@@ -569,7 +707,7 @@ export default function App() {
               ) : (
                 <Moon className="h-3.5 w-3.5 text-slate-700" />
               )}
-              {isObsidian ? "Light Rail (I)" : "Obsidian (III)"}
+              {isObsidian ? "Light Mode" : "Dark Mode"}
             </span>
           </button>
 
@@ -581,7 +719,7 @@ export default function App() {
             }`}
           >
             <div className="font-mono-code font-bold text-[#00B85C]">
-              {firebaseReady ? "APP CHECK ON" : "LOCAL READY"}
+              {firebaseReady ? "Firebase AI Ready" : "Offline Local Ready"}
             </div>
             <div className="mt-0.5">{registryMeta.counts.total} Verified Rows</div>
           </div>
@@ -614,10 +752,17 @@ export default function App() {
               activeExtraction={activeExtraction}
               report={verificationReport}
               selectedSampleId={selectedSampleId}
+              basketItems={basketItems}
+              activeBasketItemId={activeBasketItemId}
+              marketLocation={marketLocation}
               onSelectSample={handleSelectSample}
               onRunHybridScan={handleRunHybridScan}
               onRunManualInspect={handleRunManualInspect}
               onOpenVerdict={() => navigateTo("verdict")}
+              onSelectBasketItem={handleSelectBasketItem}
+              onRemoveBasketItem={handleRemoveBasketItem}
+              onClearBasket={handleClearBasket}
+              onLoadPharmacyCounterDemo={handleLoadPharmacyCounterDemo}
             />
           )}
 
@@ -671,7 +816,7 @@ export default function App() {
                         : "text-slate-700 hover:text-[#09090B]"
                     }`}
                   >
-                    Live Recalls (googleSearch)
+                    Live Recall Check
                   </button>
                   <button
                     type="button"
@@ -682,12 +827,12 @@ export default function App() {
                         : "text-slate-700 hover:text-[#09090B]"
                     }`}
                   >
-                    Verified Pharmacies Map (googleMaps)
+                    Verified Pharmacies Map
                   </button>
                 </div>
 
                 <span className="font-mono-code text-xs text-slate-500">
-                  Mode: ONLY_IN_CLOUD · Auto free-tier/offline fallback
+                  Cloud Grounding · Auto Offline Fallback
                 </span>
               </div>
 
@@ -837,7 +982,13 @@ export default function App() {
         <footer className="mt-auto border-t border-slate-200 bg-white px-6 py-4 text-center text-xs text-slate-500">
           NafCheck is an educational verification and counterfeit-awareness aid, not medical advice,
           emergency triage, or a substitute for a licensed pharmacist or NAFDAC testing. · Apache-2.0
-          Open Source
+          Open Source ·{" "}
+          <a
+            href="/nano-benchmark.html"
+            className="font-mono-code font-semibold text-slate-600 underline hover:text-[#0038FF]"
+          >
+            Chrome Nano Benchmark ↗
+          </a>
         </footer>
       </div>
     </div>

@@ -58,21 +58,10 @@ export function LandingPage({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href="/nano-benchmark.html"
-              className={`hidden rounded-lg border px-3 py-1.5 font-mono-code text-xs font-semibold transition sm:inline-flex ${
-                isObsidian
-                  ? "border-[#27272A] bg-[#18181B] text-slate-200 hover:border-white/40"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-              }`}
-            >
-              Nano Benchmark ↗
-            </a>
-
             <button
               type="button"
               onClick={onToggleTheme}
-              title="Toggle Landing Obsidian / Light Theme"
+              title="Toggle Landing Theme"
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
                 isObsidian
                   ? "border-[#27272A] bg-[#18181B] text-white hover:border-white/40"
@@ -84,7 +73,7 @@ export function LandingPage({
               ) : (
                 <Moon className="h-3.5 w-3.5 text-slate-700" />
               )}
-              <span className="hidden sm:inline">{isObsidian ? "Light (I)" : "Obsidian (III)"}</span>
+              <span className="hidden sm:inline">{isObsidian ? "Light" : "Dark"}</span>
             </button>
 
             <button
@@ -92,7 +81,7 @@ export function LandingPage({
               onClick={() => onEnterWorkbench("scan")}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-4 py-1.5 text-xs font-extrabold text-white transition hover:bg-[#0029CC]"
             >
-              Open Scanner
+              Open Counter Scanner
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -110,7 +99,7 @@ export function LandingPage({
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#E60023] px-3 py-1 font-mono-code text-xs font-bold text-white">
-              COUNTERFEIT FORENSICS · ZERO SIGNAL SAFE
+              PHARMACY &amp; SUPERMARKET COUNTER CHECK · WORKS OFFLINE
             </div>
 
             <div className="flex flex-wrap items-center gap-2 font-mono-code text-xs">
@@ -142,18 +131,18 @@ export function LandingPage({
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-6">
               <h1 className="text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-                Catch cloned NAFDAC numbers before you pay at the counter.
+                Verify every medicine pack before you pay — even with zero signal.
               </h1>
               <p
                 className={`text-sm leading-relaxed sm:text-base ${
                   isObsidian ? "text-slate-300" : "text-slate-600"
                 }`}
               >
-                Counterfeit malaria cartons can print real registration numbers stolen from
-                paracetamol—and dense market stalls kill mobile signal when you need to check.
-                NafCheck reads carton faces and foil strips locally via Chrome Gemini Nano, then
-                deterministic TypeScript verifies every number, active ingredient, and private drug
-                interaction with <strong>0 KB uploaded</strong>.
+                Even trusted pharmacies and major supermarkets have been hit with counterfeit packs
+                — including malaria drugs wearing a yoghurt&apos;s NAFDAC number. NafCheck reads
+                cartons and foil strips locally with Chrome Gemini Nano, proves cloned numbers and
+                private drug interactions in deterministic code with{" "}
+                <strong>0 KB uploaded</strong>, and builds a counter proof slip before you pay.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -162,7 +151,7 @@ export function LandingPage({
                   onClick={() => onEnterWorkbench("scan")}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#0038FF] px-5 py-3 text-xs font-extrabold text-white transition hover:bg-[#0029CC]"
                 >
-                  Open Forensic Scanner
+                  Open Counter Scanner
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
@@ -174,7 +163,7 @@ export function LandingPage({
                       : "border-slate-300 bg-white text-[#09090B] hover:border-[#09090B] hover:bg-slate-50"
                   }`}
                 >
-                  Inspect Cloned #A4-5363 Case
+                  Try Cloned #A4-5363 Case
                 </button>
               </div>
             </div>
@@ -191,7 +180,7 @@ export function LandingPage({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
-              Four Firebase AI Logic Inference Modes · One Verifiable Workflow
+              On Your Device First — Escalating to Cloud Only When Needed
             </h2>
             <p className="mt-1 text-xs text-slate-600 sm:text-sm">
               Built around &ldquo;The model speaks, code checks&rdquo; so compact local models
@@ -244,7 +233,13 @@ export function LandingPage({
       <footer className="mt-auto border-t border-slate-200 bg-white px-6 py-5 text-center text-xs text-slate-600">
         NafCheck is an educational verification and counterfeit-awareness aid, not medical advice,
         emergency triage, or a substitute for a licensed pharmacist or NAFDAC testing. · Apache-2.0
-        Open Source
+        Open Source ·{" "}
+        <a
+          href="/nano-benchmark.html"
+          className="font-mono-code font-semibold text-slate-700 underline hover:text-[#0038FF]"
+        >
+          Chrome Nano Benchmark ↗
+        </a>
       </footer>
     </div>
   );

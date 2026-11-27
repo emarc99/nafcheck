@@ -1,5 +1,6 @@
-import { Activity, Cloud, CloudOff, Cpu, ExternalLink, RefreshCw } from "lucide-react";
+import { Activity, Cloud, CloudOff, Cpu, RefreshCw } from "lucide-react";
 import type { NanoAvailability } from "../ai/device-init";
+import { formatVerdictLabel } from "../guard/verdict-labels";
 import type { InferenceTelemetry, RoutingMode, VerificationVerdict } from "../types/verification";
 
 interface HybridTelemetryBarProps {
@@ -139,13 +140,6 @@ export function HybridTelemetryBar({
                 : "Warm Up Nano"}
             </button>
           )}
-
-          <a
-            href="/nano-benchmark.html"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono-code text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 hover:text-[#09090B]"
-          >
-            Bench <ExternalLink className="h-3 w-3" />
-          </a>
         </div>
       </div>
 
@@ -158,7 +152,7 @@ export function HybridTelemetryBar({
                 <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${verdictDotCls}`} />
                 <span className="truncate">Active Pack: {activePackLabel}</span>
                 {activeVerdict && (
-                  <span className="text-slate-500">· {activeVerdict}</span>
+                  <span className="text-slate-500">· {formatVerdictLabel(activeVerdict)}</span>
                 )}
               </span>
             ) : (

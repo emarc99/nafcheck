@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
 import realPacksJson from "../src/data/real-packs.json";
 import samplePacksJson from "../src/data/sample-packs.json";
+import { formatCounterProofSlip, summarizeCounterBasket } from "../src/guard/counter-basket";
 import { findRecordByRegNumber, getVerifiedRegistryRecords } from "../src/guard/greenbook-db";
 import { checkPrivateInteractions } from "../src/guard/interactions";
+import { formatVerdictLabel } from "../src/guard/verdict-labels";
 import { verifyPackExtraction } from "../src/guard/verifier";
-import type { CabinetItem, PackExtraction, SamplePackSpec } from "../src/types/verification";
+import type {
+  CabinetItem,
+  CounterBasketItem,
+  PackExtraction,
+  SamplePackSpec,
+  VerificationVerdict
+} from "../src/types/verification";
 
 describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
   const fixedNow = new Date("2026-11-20T12:00:00Z");
@@ -134,13 +142,18 @@ describe("checkPrivateInteractions deterministic rules & static safety warnings"
 describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
   it("verifies every generated 1280x860 sample pack produces its exact expected verdict", () => {
     const samples = samplePacksJson as SamplePackSpec[];
-    expect(samples).toHaveLength(4);
+    expect(samples).toHaveLength(5);
     const fixedNow = new Date("2026-11-20T12:00:00Z");
 
     for (const sample of samples) {
       const report = verifyPackExtraction(sample.referenceExtraction, { now: fixedNow });
       expect(report.verdict).toBe(sample.expectedVerdict);
     }
+
+    const yoghurt = samples.find((s) => s.id === "sample-yoghurt-prefix")!;
+    const yoghurtReport = verifyPackExtraction(yoghurt.referenceExtraction, { now: fixedNow });
+    expect(yoghurtReport.verdict).toBe("CLONED_NUMBER_SUSPECTED");
+    expect(yoghurtReport.checks.find((c) => c.id === "format-grammar")?.status).toBe("FAIL");
   });
 
   it("verifies all 7 real physical medicine packs against expanded Greenbook & rules", () => {
@@ -195,5 +208,117 @@ describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
 
     const paraMatches = checkPrivateInteractions(["Paracétamol"], cabinet);
     expect(paraMatches.map((m) => m.ruleId)).toContain("INT-002");
+  });
+});
+
+describe("Counter Check Basket summary, proof slip & verdict labels", () => {
+  const fixedNow = new Date("2026-11-21T12:00:00Z");
+
+  function makeBasketItem(ext: PackExtraction, id: string): CounterBasketItem {
+    const report = verifyPackExtraction(ext, { now: fixedNow });
+    return {
+      id,
+      scannedAt: report.evaluatedAt,
+      brandName: ext.brandName,
+      normalizedReg: report.normalizedReg.normalized,
+      verdict: report.verdict,
+      isSafeToTrust: report.isSafeToTrust,
+      headline: report.headline,
+      summary: report.summary,
+      inferenceSource: "LOCAL_DETERMINISTIC",
+      cloudBytesSent: 0,
+      extraction: ext,
+      report
+    };
+  }
+
+  it("returns non-empty human labels for every VerificationVerdict", () => {
+    const allVerdicts: VerificationVerdict[] = [
+      "REGISTRY_VERIFIED",
+      "CLONED_NUMBER_SUSPECTED",
+      "EXPIRED_OR_DATE_ANOMALY",
+      "INACTIVE_REGISTRATION",
+      "FORMAT_INVALID",
+      "UNVERIFIED_NUMBER"
+    ];
+    for (const v of allVerdicts) {
+      const label = formatVerdictLabel(v);
+      expect(label.trim().length).toBeGreaterThan(3);
+      expect(label).not.toContain("_");
+    }
+  });
+
+  it("computes EMPTY, ALL_VERIFIED, VERIFY_BEFORE_PAYING, and HOLD_PAYMENT recommendations accurately", () => {
+    const samples = samplePacksJson as SamplePackSpec[];
+    const genuine = makeBasketItem(
+      samples.find((s) => s.id === "sample-genuine-nigeria")!.referenceExtraction,
+      "b1"
+    );
+    const cloned = makeBasketItem(
+      samples.find((s) => s.id === "sample-counterfeit-cloned")!.referenceExtraction,
+      "b2"
+    );
+    const yoghurt = makeBasketItem(
+      samples.find((s) => s.id === "sample-yoghurt-prefix")!.referenceExtraction,
+      "b3"
+    );
+    const inactive = makeBasketItem(
+      (realPacksJson as SamplePackSpec[]).find((r) => r.id === "real-dedeons-syrup")!
+        .referenceExtraction,
+      "b4"
+    );
+
+    expect(summarizeCounterBasket([])).toEqual({
+      total: 0,
+      verified: 0,
+      flagged: 0,
+      caution: 0,
+      recommendation: "EMPTY"
+    });
+
+    expect(summarizeCounterBasket([genuine])).toEqual({
+      total: 1,
+      verified: 1,
+      flagged: 0,
+      caution: 0,
+      recommendation: "ALL_VERIFIED"
+    });
+
+    expect(summarizeCounterBasket([genuine, inactive])).toEqual({
+      total: 2,
+      verified: 1,
+      flagged: 0,
+      caution: 1,
+      recommendation: "VERIFY_BEFORE_PAYING"
+    });
+
+    expect(summarizeCounterBasket([genuine, cloned, yoghurt, inactive])).toEqual({
+      total: 4,
+      verified: 1,
+      flagged: 2,
+      caution: 1,
+      recommendation: "HOLD_PAYMENT"
+    });
+  });
+
+  it("formats a plain-text Counter Proof Slip with 0 KB PII notice and no markdown", () => {
+    const samples = samplePacksJson as SamplePackSpec[];
+    const yoghurt = makeBasketItem(
+      samples.find((s) => s.id === "sample-yoghurt-prefix")!.referenceExtraction,
+      "slip-1"
+    );
+    const genuine = makeBasketItem(
+      samples.find((s) => s.id === "sample-genuine-nigeria")!.referenceExtraction,
+      "slip-2"
+    );
+
+    const slip = formatCounterProofSlip([yoghurt, genuine], "Obalende Pharmacy Counter, Lagos");
+    expect(slip).toContain("NAFCHECK COUNTER VERIFICATION SLIP");
+    expect(slip).toContain("HOLD PAYMENT");
+    expect(slip).toContain("Obalende Pharmacy Counter, Lagos");
+    expect(slip).toContain("01-8842");
+    expect(slip).toContain("04-9927");
+    expect(slip).toContain("0 KB personal health data");
+    expect(slip).not.toContain("**");
   });
 });

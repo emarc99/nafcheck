@@ -194,3 +194,18 @@ export interface QueuedAlertReport {
   synced: boolean;
   firestoreDocId?: string;
 }
+
+export interface CounterBasketItem {
+  id: string;
+  scannedAt: string;
+  brandName: string;
+  normalizedReg: string;
+  verdict: VerificationVerdict;
+  isSafeToTrust: boolean;
+  headline: string;
+  summary: string;
+  inferenceSource: InferenceSourceTag;
+  cloudBytesSent: number;
+  extraction: PackExtraction;
+  report: ProvenVerificationReport;
+}

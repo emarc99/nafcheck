@@ -157,6 +157,39 @@ samples = [
         }
     },
     {
+        "id": "sample-yoghurt-prefix",
+        "title": "Malaria Pack Wearing Yoghurt NRN (#01-8842)",
+        "subtitle": "Food/Yoghurt Prefix 01- on Drug · Pharmacy Counter Case",
+        "expectedVerdict": "CLONED_NUMBER_SUSPECTED",
+        "imagePath": draw_pack_card(
+            filename="sample-yoghurt-prefix.png",
+            accent=(190, 18, 60),
+            strip_label="ANTIMALARIAL THERAPY · PHARMACY COUNTER CASE",
+            brand_title="Co-Malaria Plus",
+            subtitle_strength="20 mg / 120 mg · 24 Tablets",
+            active_line="Artemether 20 mg + Lumefantrine 120 mg",
+            manufacturer="Unverified Distributor",
+            reg_label="NAFDAC REG NO:",
+            reg_value="01-8842",
+            batch_no="CM2608Y",
+            mfg="08/2026",
+            exp="08/2029",
+            footer_note="Cross-category prefix mismatch: 01- is registered to Food/Yoghurt, not drugs."
+        ),
+        "notes": "Demonstrates Food/Yoghurt NAFDAC category prefix (01-) stamped on a pharmacy antimalarial pack.",
+        "referenceExtraction": {
+            "brandName": "Co-Malaria Plus",
+            "genericIngredients": ["Artemether", "Lumefantrine"],
+            "dosageStrength": "20 mg / 120 mg",
+            "nafdacRegNumber": "01-8842",
+            "batchNumber": "CM2608Y",
+            "manufacturingDate": "08/2026",
+            "expiryDate": "08/2029",
+            "manufacturerName": "Unverified Distributor",
+            "packagingAnomalies": ["Food/Yoghurt NAFDAC category prefix (01-) printed on an antimalarial carton"]
+        }
+    },
+    {
         "id": "sample-date-anomaly",
         "title": "Expired Augmentin 625 mg (Past Expiry)",
         "subtitle": "Real NAFDAC #04-1928 · Expired EXP 05/2024",

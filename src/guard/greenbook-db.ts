@@ -1,6 +1,11 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import registryJson from "../data/registry-verified.json";
-import type { CabinetItem, QueuedAlertReport, RegistryRecord } from "../types/verification";
+import type {
+  CabinetItem,
+  CounterBasketItem,
+  QueuedAlertReport,
+  RegistryRecord
+} from "../types/verification";
 import { normalizeRegNumber } from "./nafdac-rules";
 
 interface NafCheckDBSchema extends DBSchema {
@@ -17,13 +22,17 @@ interface NafCheckDBSchema extends DBSchema {
     key: string;
     value: QueuedAlertReport;
   };
+  counterBasket: {
+    key: string;
+    value: CounterBasketItem;
+  };
 }
 
 let dbPromise: Promise<IDBPDatabase<NafCheckDBSchema>> | null = null;
 
 function getDb() {
   if (!dbPromise) {
-    dbPromise = openDB<NafCheckDBSchema>("nafcheck-db", 1, {
+    dbPromise = openDB<NafCheckDBSchema>("nafcheck-db", 2, {
       upgrade(db) {
         if (!db.objectStoreNames.contains("registry")) {
           const store = db.createObjectStore("registry", { keyPath: "id" });
@@ -34,6 +43,9 @@ function getDb() {
         }
         if (!db.objectStoreNames.contains("queuedReports")) {
           db.createObjectStore("queuedReports", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("counterBasket")) {
+          db.createObjectStore("counterBasket", { keyPath: "id" });
         }
       }
     });
@@ -151,4 +163,29 @@ export async function saveQueuedReport(report: QueuedAlertReport): Promise<void>
   if (typeof indexedDB === "undefined") return;
   const db = await getDb();
   await db.put("queuedReports", report);
+}
+
+export async function getCounterBasketItems(): Promise<CounterBasketItem[]> {
+  if (typeof indexedDB === "undefined") return [];
+  const db = await getDb();
+  const all = await db.getAll("counterBasket");
+  return all.sort((a, b) => b.scannedAt.localeCompare(a.scannedAt));
+}
+
+export async function saveCounterBasketItem(item: CounterBasketItem): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  const db = await getDb();
+  await db.put("counterBasket", item);
+}
+
+export async function removeCounterBasketItem(id: string): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  const db = await getDb();
+  await db.delete("counterBasket", id);
+}
+
+export async function clearCounterBasket(): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  const db = await getDb();
+  await db.clear("counterBasket");
 }

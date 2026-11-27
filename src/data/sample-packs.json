@@ -46,6 +46,30 @@
     }
   },
   {
+    "id": "sample-yoghurt-prefix",
+    "title": "Malaria Pack Wearing Yoghurt NRN (#01-8842)",
+    "subtitle": "Food/Yoghurt Prefix 01- on Drug \u00b7 Pharmacy Counter Case",
+    "expectedVerdict": "CLONED_NUMBER_SUSPECTED",
+    "imagePath": "/samples/sample-yoghurt-prefix.png",
+    "notes": "Demonstrates Food/Yoghurt NAFDAC category prefix (01-) stamped on a pharmacy antimalarial pack.",
+    "referenceExtraction": {
+      "brandName": "Co-Malaria Plus",
+      "genericIngredients": [
+        "Artemether",
+        "Lumefantrine"
+      ],
+      "dosageStrength": "20 mg / 120 mg",
+      "nafdacRegNumber": "01-8842",
+      "batchNumber": "CM2608Y",
+      "manufacturingDate": "08/2026",
+      "expiryDate": "08/2029",
+      "manufacturerName": "Unverified Distributor",
+      "packagingAnomalies": [
+        "Food/Yoghurt NAFDAC category prefix (01-) printed on an antimalarial carton"
+      ]
+    }
+  },
+  {
     "id": "sample-date-anomaly",
     "title": "Expired Augmentin 625 mg (Past Expiry)",
     "subtitle": "Real NAFDAC #04-1928 \u00b7 Expired EXP 05/2024",

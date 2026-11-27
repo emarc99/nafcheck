@@ -15,13 +15,16 @@ import {
 } from "lucide-react";
 import realPacksJson from "../data/real-packs.json";
 import samplePacksJson from "../data/sample-packs.json";
+import { formatVerdictLabel } from "../guard/verdict-labels";
 import type {
+  CounterBasketItem,
   PackExtraction,
   ProvenVerificationReport,
   RoutingMode,
   SamplePackSpec,
   ScanImageInput
 } from "../types/verification";
+import { CounterBasketPanel } from "./CounterBasketPanel";
 
 interface CropBox {
   x: number;
@@ -56,10 +59,17 @@ interface ScannerViewProps {
   activeExtraction: PackExtraction;
   report: ProvenVerificationReport | null;
   selectedSampleId: string | null;
+  basketItems: CounterBasketItem[];
+  activeBasketItemId?: string | null;
+  marketLocation: string;
   onSelectSample: (sample: SamplePackSpec) => void;
   onRunHybridScan: (payload: { images: ScanImageInput[] }) => void;
   onRunManualInspect: (extraction: PackExtraction) => void;
   onOpenVerdict: () => void;
+  onSelectBasketItem: (item: CounterBasketItem) => void;
+  onRemoveBasketItem: (id: string) => void;
+  onClearBasket: () => void;
+  onLoadPharmacyCounterDemo: () => void;
 }
 
 const samples = samplePacksJson as SamplePackSpec[];
@@ -105,10 +115,17 @@ export function ScannerView({
   activeExtraction,
   report,
   selectedSampleId,
+  basketItems,
+  activeBasketItemId,
+  marketLocation,
   onSelectSample,
   onRunHybridScan,
   onRunManualInspect,
-  onOpenVerdict
+  onOpenVerdict,
+  onSelectBasketItem,
+  onRemoveBasketItem,
+  onClearBasket,
+  onLoadPharmacyCounterDemo
 }: ScannerViewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -797,7 +814,9 @@ export function ScannerView({
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#09090B]">
               Pack Test Library
             </h2>
-            <span className="font-mono-code text-xs text-slate-500">11 verified fixtures</span>
+            <span className="font-mono-code text-xs text-slate-500">
+              {ALL_PACKS.length} verified fixtures
+            </span>
           </div>
 
           {/* 3 Clean Category Tabs */}
@@ -891,7 +910,7 @@ export function ScannerView({
                 <span className="truncate text-xs font-extrabold">{report.headline}</span>
               </div>
               <span className="shrink-0 rounded bg-black/20 px-2 py-0.5 font-mono-code text-[11px] font-bold">
-                {report.verdict}
+                {formatVerdictLabel(report.verdict)}
               </span>
             </div>
 
@@ -930,6 +949,16 @@ export function ScannerView({
             </div>
           </div>
         )}
+
+        <CounterBasketPanel
+          items={basketItems}
+          activeItemId={activeBasketItemId}
+          pointOfPurchase={marketLocation}
+          onSelectItem={onSelectBasketItem}
+          onRemoveItem={onRemoveBasketItem}
+          onClearBasket={onClearBasket}
+          onLoadPharmacyCounterDemo={onLoadPharmacyCounterDemo}
+        />
       </aside>
     </div>
   );
