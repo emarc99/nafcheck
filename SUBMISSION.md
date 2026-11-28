@@ -34,8 +34,9 @@ NafCheck is a counter-side trust boundary: Chrome Gemini Nano reads medicine pac
 
 ## Links checklist
 
-- [ ] Public GitHub/GitLab URL (Apache-2.0 `LICENSE` visible)  
-- [ ] Hosted demo URL on a **permanent** Firebase project (not Sprint-only)  
-- [ ] Public YouTube ≤3 min  
-- [ ] Platform: **Web (Chrome)**  
-- [ ] New project during submission period (NafCheck; not SlipsLedger)  
+- [x] Public GitHub: https://github.com/emarc99/nafcheck (Apache-2.0 `LICENSE`)  
+- [x] Hosted demo: https://nafcheck.vercel.app (SSO protection off; set Vercel `VITE_*` Firebase env for cloud path)  
+- [ ] Public YouTube ≤3 min (record Sat — shot list above)  
+- [ ] Platform on form: **Web (Chrome)**  
+- [ ] Confirm **new** project during submission period (NafCheck; not SlipsLedger)  
+- [ ] Point Firebase AI / App Check at a **permanent** project before Sprint 3 expires (judging Dec 10–16)  

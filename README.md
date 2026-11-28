@@ -16,6 +16,12 @@ Shopper UI shows calm trust pills. Routing modes, Nano warm-up, latency, and the
 
 ---
 
+## Links
+
+- **Public repo:** https://github.com/emarc99/nafcheck  
+- **Hosted demo:** https://nafcheck.vercel.app  
+- **Devpost copy / video shot list:** [`SUBMISSION.md`](./SUBMISSION.md)
+
 ## Quick start
 
 ```bash
