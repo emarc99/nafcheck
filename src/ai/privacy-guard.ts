@@ -18,7 +18,7 @@ function buildDeterministicSummary(
   cabinetCount: number
 ): string {
   if (cabinetCount === 0) {
-    return "Your private medication list is empty. Add prescriptions or allergies on this device to check clashes with 0 KB uploaded.";
+    return "Your private medication list is empty. Add prescriptions or allergies on this device to check clashes (Checked offline · 0 KB uploaded).";
   }
   if (matches.length === 0) {
     return `Checked against ${cabinetCount} saved item(s) on this device: no known clashes found in local rules. Confirm with a pharmacist if you have unlisted conditions.`;

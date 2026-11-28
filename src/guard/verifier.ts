@@ -186,7 +186,7 @@ export function verifyPackExtraction(
 
   return {
     verdict,
-    isSafeToTrust: verdict === "REGISTRY_VERIFIED",
+    labelMatchesRegistry: verdict === "REGISTRY_VERIFIED",
     headline,
     summary,
     normalizedReg,

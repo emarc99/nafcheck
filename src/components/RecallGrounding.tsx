@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import type { RecallSearchOutput } from "../types/verification";
+import { TrustPill, trustPillForRecall } from "./TrustPill";
 
 interface RecallGroundingProps {
   output: RecallSearchOutput | null;
@@ -24,13 +25,11 @@ function SearchEntrypointShadow({ html }: { html: string }) {
 export function RecallGrounding({ output, loading, activePackTitle }: RecallGroundingProps) {
   if (!output && !loading) return null;
 
-  const isCloud = output?.inferenceSource === "IN_CLOUD";
-  const statusColor = isCloud ? "var(--cloud)" : "var(--warn)";
-  const statusLabel = isCloud
-    ? output?.provenance === "CLOUD_GROUNDED"
-      ? "Live recall check via Cloud."
-      : "Cloud recall check (free tier with local snapshot)."
-    : "Offline fallback. Checked local recalls (0 KB sent).";
+  const recallTrust = trustPillForRecall({
+    inferenceSource: output?.inferenceSource,
+    provenance: output?.provenance,
+    loading
+  });
 
   return (
     <section
@@ -42,19 +41,7 @@ export function RecallGrounding({ output, loading, activePackTitle }: RecallGrou
         <h2 className="t-h2 font-normal" style={{ color: "var(--ink)" }}>
           Live NAFDAC and WHO recall check
         </h2>
-        {loading ? (
-          <div className="t-sm font-medium" style={{ color: "var(--cloud)" }}>
-            Checking live NAFDAC and WHO bulletins...
-          </div>
-        ) : (
-          <div className="inline-flex items-center gap-2 t-sm font-semibold" style={{ color: statusColor }}>
-            <span
-              className="inline-block h-2 w-2 shrink-0 rounded-full"
-              style={{ backgroundColor: statusColor }}
-            />
-            <span>{statusLabel}</span>
-          </div>
-        )}
+        <TrustPill kind={recallTrust.kind} label={recallTrust.label} />
       </div>
 
       {output && !loading && (

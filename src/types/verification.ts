@@ -77,7 +77,8 @@ export interface RegNormalizationResult {
 
 export interface ProvenVerificationReport {
   verdict: VerificationVerdict;
-  isSafeToTrust: boolean;
+  /** True only when printed label fields match an active registry row — not chemical authenticity. */
+  labelMatchesRegistry: boolean;
   headline: string;
   summary: string;
   normalizedReg: RegNormalizationResult;
@@ -201,7 +202,7 @@ export interface CounterBasketItem {
   brandName: string;
   normalizedReg: string;
   verdict: VerificationVerdict;
-  isSafeToTrust: boolean;
+  labelMatchesRegistry: boolean;
   headline: string;
   summary: string;
   inferenceSource: InferenceSourceTag;

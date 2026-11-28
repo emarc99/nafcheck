@@ -1,114 +1,100 @@
-# NafCheck — Offline Counterfeit Medicine & Pack Forensics
+# NafCheck — Counter-side trust boundary for medicine packs
 
-> **CLONED NUMBER DETECTED · 0 KB Health Data Uploaded**  
-> Built for **#BuildHybridAI 2026** (`Best Web/Chrome` target) using **Firebase AI Logic (`firebase@13.4.0+`)**, Chrome built-in **Gemini Nano (`nano_v3_gpu_component`)**, deterministic TypeScript registry forensics, and IndexedDB.
+> **Checked offline · 0 KB uploaded**  
+> Built for **[#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/)** (`Best Web/Chrome`) with **Firebase AI Logic** hybrid inference (`firebase@13.4.0+`), Chrome **Gemini Nano**, and deterministic TypeScript forensics.
 
-A counterfeit antimalarial box can print a real NAFDAC registration number stolen from a box of Paracetamol—or even a food/water registration prefix. Inside dense markets where cellular data drops, cloud-only verification fails—and patients checking interactions against private prescriptions should never leak their health profile to remote servers.
+**Problem:** At a pharmacy counter with bad signal, buyers and PPMVs still need to decide before they pay. Looking up a NAFDAC number and seeing “registered” can *approve a clone* — a real yoghurt / paracetamol code printed on the wrong box. Private “will this clash with my meds?” checks must not upload a health list to the cloud.
 
-**NafCheck** pairs Chrome on-device Gemini Nano with deterministic TypeScript code guards (*"the model speaks, code checks"*) to inspect single-side or multi-side medicine cartons and foil blisters offline, catch cloned registration numbers and impossible expiry stamps against **`291`** real **NAFDAC Greenbook** and **US OpenFDA** records, screen private drug interactions locally (`0 KB` cloud egress), trigger validation-gated Cloud Vision escalation when foil glare or micro-print obscures on-device OCR, and reconnect to Firebase Cloud Grounding for live recalls and an interactive pharmacy map card.
+**NafCheck** is a **counter-side trust boundary**, not another generic fake-drug lookup:
 
----
+1. **Check pack** — Gemini Nano reads the carton offline (`PREFER_ON_DEVICE` / Offline 0 KB); code decides if the number belongs to *this* product (**Registry match** ≠ chemically genuine).
+2. **Counter proof slip** — Multi-pack visit summary you can copy for WhatsApp before paying.
+3. **My meds** — Private cabinet stays `ONLY_ON_DEVICE` (**Checked offline · 0 KB uploaded**).
+4. When signal returns — **Live recall check · Cloud** (`ONLY_IN_CLOUD` + Search Grounding, with offline snapshot fallback). Pharmacy maps stay a quiet fallback, not the hero.
 
-## Hybrid Architecture (`InferenceMode` Routing)
-
-| NafCheck Capability | `InferenceMode` | Model / Runtime | Behavior & Fallback |
-|---|---|---|---|
-| **1. Pack Forensics Scanner** (`src/ai/pack-scanner.ts`) | `InferenceMode.PREFER_ON_DEVICE` | Chrome Gemini Nano (`image` + `text`) → fallback / validation-gated escalation to `gemini-3.5-flash-lite` | Extracts structured JSON (`Schema.object` / `responseConstraint`) from 1 or 2 cropped pack sides (`image/jpeg` or `image/png`) locally; supports 90° rotation, Shade vs. Sunlight glare comparison, and 1-click Cloud Vision escalation if local OCR returns `FORMAT_INVALID` or empty NRN. |
-| **2. Zero-Leak Private Interaction Guard** (`src/ai/privacy-guard.ts`) | `InferenceMode.ONLY_ON_DEVICE` | Chrome Gemini Nano (`text`) + deterministic rule matrix (`INT-001`–`INT-013`) | Evaluates extracted active ingredients against your local IndexedDB cabinet (`0 KB` uploaded). Summarizes verified rules in canonical English locally and renders static vetted warnings in **English**, **Nigerian Pidgin**, and **Yoruba** by `ruleId`. |
-| **3. Live Recall Verification** (`src/ai/live-recalls.ts`) | `InferenceMode.ONLY_IN_CLOUD` | `gemini-3.8-flash` + `{ googleSearch: {} }` | Runs Google Search Grounding (`searchEntryPoint` Shadow DOM + source citations) when billed quota is active; gracefully falls back to `FREE_TIER_FALLBACK` + bundled `25` OpenFDA ongoing recalls offline or on free tier. |
-| **4. Pharmacy Verification Lookup & Map Card** (`src/ai/nearby-care.ts`) | `InferenceMode.ONLY_IN_CLOUD` | `gemini-3.8-flash` + `{ googleMaps: {} }` | Informational licensed-pharmacy lookup capturing `groundingChunks[].maps` (`title`, `uri`, `placeId`) + query coordinates to drive selectable pharmacy place cards and an interactive Google Maps embed (`Data © Google Maps`); degrades cleanly to PCN/NAFDAC/FDA directories offline or on free tier. |
-| **5. NAFDAC Med Safety Report Drafter** (`src/ai/report-drafter.ts`) | `InferenceMode.PREFER_IN_CLOUD` | `gemini-3.8-flash` → fallback Chrome Nano | Drafts anonymous plain-text pharmacovigilance alerts for `sf.alerts@nafdac.gov.ng` and queues via Firestore offline persistence + IndexedDB (`src/store/firestore-sync.ts`). |
-
-```mermaid
-flowchart LR
-    Cam[Webcam / Multi-Side Carton / Foil Glare Crop] --> Nano[Chrome Gemini Nano PREFER_ON_DEVICE]
-    Nano --> Guard[Deterministic TypeScript Guard]
-    Nano -->|Invalid or empty NRN| CloudEsc[Validation-Gated Cloud Escalation: 3.5 Flash Lite]
-    CloudEsc --> Guard
-    DB[(IndexedDB: 291 Real NAFDAC + OpenFDA Rows)] --> Guard
-    Guard -->|OCR Norm + Cloned-Number Diff + EXP Math| Verdict[CODE_VERIFIED Forensic Report]
-    Cabinet[(IndexedDB: Private Meds & Allergies)] --> Priv[ONLY_ON_DEVICE Interaction Guard · 13 Rules]
-    Verdict --> Priv
-    Verdict -->|Online| CloudGround[ONLY_IN_CLOUD: Search Recalls + Maps Pharmacy Card]
-    CloudGround -->|Offline / Free Tier Fallback| Snapshot[(25 FDA Recalls + PCN/NAFDAC Directories)]
-    Verdict -->|Queue Anonymous Alert| FS[PREFER_IN_CLOUD Plain-Text Drafter + Firestore Offline Sync]
-```
+Shopper UI shows calm trust pills. Routing modes, Nano warm-up, latency, and the 291-row registry live under **Judge** mode.
 
 ---
 
-## Reproducible Verifiable Datasets & Real Physical Test Packs (`0` Synthetic Registry Rows)
+## Quick start
 
-Every registry row and ongoing recall snapshot in `src/data/` is fetched directly from official public endpoints via reproducible scripts:
-
-```bash
-npm run fetch:data
-```
-
-- **NAFDAC Greenbook (`src/data/registry-verified.json`):** **`242`** real records queried from `https://greenbook.nafdac.gov.ng/` AJAX API (including active *Lonart-DS* `#04-9927`, active *Emcap Paracetamol 500 mg* `#04-0261`, active *Zapar Extra* `#A4-5363`, active *Augmentin 625 mg* `#04-1928`, inactive *De-Deon's Syrup* `#04-4042`, and inactive *Coartem* `#B4-0262` accurately preserving `status`).
-- **US FDA OpenFDA NDC (`src/data/registry-verified.json`):** **`49`** real OTC/prescription records from `https://api.fda.gov/drug/ndc.json` (`291` total records combined, including *Tylenol Extra Strength* `#50090-0005` for US desk testing).
-- **Ongoing Enforcement Recalls (`src/data/recalls-verified.json`):** **`25`** live ongoing recall notices from `https://api.fda.gov/drug/enforcement.json?search=status:Ongoing&limit=25`.
-- **Static Vetted Interactions (`src/data/interactions-vetted.json`):** **`13`** FDA DailyMed / WHO-cited interaction rules (`INT-001` through `INT-013`) with pre-authored **English**, **Nigerian Pidgin**, and **Yoruba** warning copy mapped deterministically by `ruleId`.
-- **Real Physical Pack Bench Fixtures (`src/data/real-packs.json`):** **`7`** photographed retail packs in [`public/samples/real/`](./public/samples/real):
-  - **3 Multi-Side Cartons (`Side 1 + Side 2`, 90° rotatable):** *De-Deon's Syrup* (`#04-4042`, Greenbook `Inactive`), *Erixyn 500* (`#A4-4392`, near-expiry `11/2026`, `Warfarin` interaction `INT-013`), and *May & Baker Paracetamol 500 mg* (`#04-0633`, space-separated date `12 2029`).
-  - **4 Reflective Foil Blisters (`Diffused Shade` vs. `Direct Sunlight Glare`):** *Emcap Paracetamol 500 mg* (`#04-0261`, live Greenbook `Active`), *Metrone 400* (`#A11-0400`, triggers `INT-007` with `Warfarin`), *Emzor Chlorpheniramine 4 mg* (`#04-4054`), and *Jucopan 10 mg* (`#A4-5024`).
-
----
-
-## Measured Chrome 157 Gemini Nano GPU Benchmarks
-
-Measured locally on **Windows Chrome `157.0.8103.79`** (`Performance Class: High`, `12,147 MiB` VRAM, **`nano_v3_gpu_high_tier_model`**) via `http://localhost:5173/nano-benchmark.html`:
-
-| Scenario / Pack | Mode & Network | Measured Latency | Observed Extraction & Code Guard Result |
-|---|---|---:|---|
-| Cloned antimalarial (`sample-counterfeit-cloned.png`) | `ON_DEVICE` (`0 KB` cloud) | `47,888 ms` cold / `30,132 ms` warm | Exact `A4-5363` + `02/2029` → caught `CLONED_NUMBER_SUSPECTED` |
-| Real *Erixyn 500* carton front (raw full frame) | `ON_DEVICE` (`0 KB` cloud) | `31,572 ms` | Exact `A4-4392`, `Erythromycin Stearate BP 500 mg` (motivated 2-side capture for back expiry) |
-| Real *M&B Paracetamol* English panel | `ON_DEVICE` (`0 KB` cloud) | `41,721 ms` | Exact `04-0633`, `Paracetamol B.P. 500mg`, `M & Baker Nigeria PLC` |
-| Real *De-Deon's* carton (uncropped 6pt green-on-green) | `ON_DEVICE` (`0 KB` cloud) | `37,750 ms` | Brand/actives accurate; `"00101/00/00/04-05"` / `"00/00/00"` hallucination caught deterministically (`FORMAT_INVALID` + Cloud Escalation) |
-| Private Health Guard (`INT-001`, Coartem × Azithromycin) | `ONLY_ON_DEVICE` (`0 KB` cloud) | `12,937 ms` | Canonical English + deterministic EN/Pidgin/Yoruba safety warning |
-| `gemini-3.5-flash-lite` Cloud Vision fallback (`<=768px` JPG) | `ONLY_IN_CLOUD` | `1,874 – 3,722 ms` | Clean 2-side & vertical-foil OCR (`04-0261`, `04-0633`, `04-4042`, `A11-0400`) |
-
----
-
-## Local Setup & Chrome Nano Benchmark
-
-### Prerequisites
-- **Node.js** `20+` (`npm 10+`) and **Chrome Desktop `139+`** (`localhost` required for `LanguageModel` & `getUserMedia`)
-- Optional **Python 3.10+ + Pillow** only if regenerating `public/samples/*.png` via `scripts/generate-sample-packs.py`
-
-### 1. Install Dependencies & Run Tests
 ```bash
 npm install
 npm test
 npm run typecheck
 npm run build
+cp .env.example .env.local   # Firebase Web config + App Check (see below)
+npm run dev                  # http://127.0.0.1:5173
 ```
 
-### 2. Enable On-Device Gemini Nano Multimodal in Chrome Desktop
-1. Open `chrome://flags/#prompt-api-multimodal-input` (`#prompt-api-for-gemini-nano-multimodal-input` on Chrome 139–155) → set to **Enabled** → **Relaunch**.
-2. Start the dev server:
-   ```bash
-   npm run dev
-   ```
-3. Visit the localhost benchmark harness first at **`http://localhost:5173/nano-benchmark.html`** to check `LanguageModel.availability()`, trigger model download on unmetered Wi-Fi, test cropped photos, and measure real latency (`ms`).
-4. Visit **`http://localhost:5173/`** for the full **NafCheck** landing showcase and forensic workbench.
+### Chrome on-device Gemini Nano
+1. Enable multimodal Prompt API: `chrome://flags/#prompt-api-multimodal-input` (or `#prompt-api-for-gemini-nano-multimodal-input` on older Chrome) → Enabled → Relaunch.
+2. Optional harness: `http://127.0.0.1:5173/nano-benchmark.html`
 
-### 3. Firebase AI Logic, App Check & Production Hosting
-Copy `.env.example` to `.env.local` and populate your Firebase Web config + reCAPTCHA Enterprise key:
-```bash
-cp .env.example .env.local
-```
-For local `localhost` development with Firebase App Check enforcement enabled, set:
-```env
-VITE_APPCHECK_DEBUG_TOKEN=true
-```
-(Or supply a registered Firebase Console App Check debug token UUID.) Never commit `.env` or `.env.local`.
+### Firebase / App Check
+- Copy `.env.example` → `.env.local` with your **permanent** Firebase web app (judging Dec 10–16 must not depend on expired Sprint lab projects).
+- Localhost: `VITE_APPCHECK_DEBUG_TOKEN=true` (or a registered debug token UUID).
+- Production hosting: reCAPTCHA Enterprise site key + App Check enforced.
 
-For permanent **post-Sprint judging** (`Dec 10–16`), configure `.env.local` against a permanent free Spark Firebase project (Firebase AI Logic + Firestore + production `reCAPTCHA Enterprise` App Check) and deploy via `npm run build && firebase deploy --only hosting`. When billed Search/Maps Grounding quota is unavailable on Spark, NafCheck runs package scanning/privacy checks locally via Chrome Nano (`PREFER_ON_DEVICE` / `ONLY_ON_DEVICE`) and degrades Search/Maps panels cleanly to bundled verified recalls and PCN/NAFDAC directories.
+Never commit `.env.local`.
+
+### Demo path for judges (≤3 min video)
+1. **Try 4-pack counter visit** → clone + food-prefix + inactive + registry match on the **Counter proof slip** (instant local rules; banner explains this).
+2. Scan **one real pack photo** (or Offline 0 KB in Judge) so `inferenceSource` is real on-device / cloud.
+3. Open **My meds** → Warfarin (or preset) → clash check with **Checked offline · 0 KB uploaded**.
+4. **Check live recalls** → show **Live recall check · Cloud** (Sprint quota) or clean offline fallback.
+5. Flip **Judge On** ~15s for Auto / Offline 0 KB / Cloud + registry.
 
 ---
 
-## Disclaimer & License
+## Hybrid routing (Firebase AI Logic)
 
-> **Medical Disclaimer:** NafCheck is an educational verification and counterfeit-awareness aid, not medical advice, emergency triage, or a substitute for a licensed pharmacist or NAFDAC testing.
+| Capability | `InferenceMode` | Default-path trust pill |
+| --- | --- | --- |
+| Pack scanner | `PREFER_ON_DEVICE` (escalates to cloud vision when digits fail) | Checked offline · 0 KB uploaded / Cloud clarity scan · Online |
+| Private meds | `ONLY_ON_DEVICE` + deterministic interaction matrix | Checked offline · 0 KB uploaded |
+| Live recalls | `ONLY_IN_CLOUD` + Google Search (free-tier / offline snapshot fallback) | Live recall check · Cloud |
+| Report drafter | `PREFER_IN_CLOUD` | Queued anonymously; no cabinet data |
+| Pharmacy maps | `ONLY_IN_CLOUD` + Maps (quiet tertiary screen) | Not in top nav |
 
-Licensed under the **Apache License 2.0** — see [LICENSE](./LICENSE).
+Every response that matters surfaces **where inference ran** without a permanent developer HUD.
+
+```mermaid
+flowchart LR
+  Pack[Pack photo / NAFDAC + product] --> Nano[Chrome Nano PREFER_ON_DEVICE]
+  Nano --> Code[Deterministic registry forensics]
+  Nano -->|Empty or invalid NRN| CloudVision[Cloud vision escalate]
+  CloudVision --> Code
+  Code --> Slip[Counter proof slip]
+  Code --> Meds[ONLY_ON_DEVICE My meds]
+  Code -->|Signal returns| Recalls[ONLY_IN_CLOUD live recalls]
+```
+
+---
+
+## Data (0 synthetic registry rows)
+
+```bash
+npm run fetch:data
+```
+
+- **291** verified NAFDAC Greenbook + OpenFDA NDC rows (`src/data/registry-verified.json`)
+- **25** ongoing OpenFDA enforcement recalls + regulator portals
+- **13** vetted interaction rules with English / Nigerian Pidgin / Yoruba static warnings
+- Real photographed packs under `public/samples/real/`
+
+**Honesty:** A **Registry match** proves the *printed label* against this offline index (and optional live recalls). It does **not** prove tablet chemistry. Prefer larger Greenbook snapshots in production; this bundle is sized for offline demo + reproducible CI.
+
+---
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Vitest (registry rules + verifier) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run build` | Production Vite build → `dist/` |
+| `npm run fetch:data` | Refresh verified registry / recalls |
+| `firebase deploy --only hosting` | Host `dist/` (after `firebase login` + project select) |
+
+License: **Apache-2.0** (`LICENSE`).

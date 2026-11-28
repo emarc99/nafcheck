@@ -9,6 +9,7 @@ import type {
   SamplePackSpec,
   ScanImageInput
 } from "../types/verification";
+import { TrustPill, trustPillForScan } from "./TrustPill";
 
 interface CropBox {
   x: number;
@@ -412,12 +413,7 @@ export function ScannerView({
     onRunManualInspect(extraction);
   }
 
-  const trustLineText =
-    routingMode === "blackout"
-      ? "Offline mode active. 0 KB uploaded."
-      : routingMode === "cloud"
-        ? "Cloud vision selected for scanning. Private Meds remain on device."
-        : "On-device ready. 0 KB uploaded.";
+  const scanTrust = trustPillForScan({ routingMode });
 
   const scanButtonLabel = (() => {
     const sideNote = loadedCount > 1 ? ` (${loadedCount} sides)` : "";
@@ -446,15 +442,8 @@ export function ScannerView({
           Snap a real pack photo or match the NAFDAC number to the medicine on the box. Works offline
           with zero signal at the counter.
         </p>
-        <div
-          className="flex items-center justify-center gap-2 pt-1 t-sm font-medium"
-          style={{ color: routingMode === "cloud" ? "var(--cloud)" : "var(--ok)" }}
-        >
-          <span
-            className="inline-block h-2 w-2 rounded-full"
-            style={{ backgroundColor: routingMode === "cloud" ? "var(--cloud)" : "var(--ok)" }}
-          />
-          <span>{trustLineText}</span>
+        <div className="flex justify-center pt-1">
+          <TrustPill kind={scanTrust.kind} label={scanTrust.label} />
         </div>
       </div>
 

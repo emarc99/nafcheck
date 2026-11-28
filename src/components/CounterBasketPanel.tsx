@@ -3,6 +3,7 @@ import { Check, Copy, Download, Trash2, X } from "lucide-react";
 import { formatCounterProofSlip, summarizeCounterBasket } from "../guard/counter-basket";
 import { formatVerdictLabel } from "../guard/verdict-labels";
 import type { CounterBasketItem } from "../types/verification";
+import { TrustPill } from "./TrustPill";
 
 interface CounterBasketPanelProps {
   items: CounterBasketItem[];
@@ -101,13 +102,10 @@ export function CounterBasketPanel({
         <div className="t-h2 font-medium" style={{ color: statusMeta.color }}>
           {statusMeta.text}
         </div>
-        <div className="flex items-center gap-2 t-sm font-medium" style={{ color: "var(--ok)" }}>
-          <span
-            className="inline-block h-2 w-2 rounded-full"
-            style={{ backgroundColor: "var(--ok)" }}
-          />
-          <span>On-device slip. 0 KB uploaded. Zero personal health details included.</span>
-        </div>
+        <TrustPill
+          kind="offline"
+          label="Checked offline · 0 KB uploaded · no personal health data on this slip"
+        />
       </div>
 
       {items.length === 0 ? (

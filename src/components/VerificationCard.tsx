@@ -11,6 +11,7 @@ import type {
   RoutingMode
 } from "../types/verification";
 import { RecallGrounding } from "./RecallGrounding";
+import { TrustPill, trustPillForScan } from "./TrustPill";
 
 interface VerificationCardProps {
   extraction: PackExtraction;
@@ -84,13 +85,13 @@ export function VerificationCard({
   const accentColor = isStop ? "var(--danger)" : isMatch ? "var(--ok)" : "var(--warn)";
   const washBg = isStop ? "var(--danger-wash)" : isMatch ? "var(--ok-wash)" : "var(--warn-wash)";
 
-  const usedCloudScan = lastTelemetry?.inferenceSource === "IN_CLOUD";
-  const trustDotColor = usedCloudScan ? "var(--cloud)" : "var(--ok)";
-  const trustStatusText = usedCloudScan
-    ? "Cloud clarity scan. Online."
-    : routingMode === "blackout"
-      ? "Offline on device. 0 KB sent."
-      : "On-device check. 0 KB sent.";
+  const isInstantCounterDemo =
+    lastTelemetry?.modelName === "nafdac-local-rules" ||
+    lastTelemetry?.feature?.toLowerCase().includes("4-pack") === true;
+  const scanTrust = trustPillForScan({
+    routingMode,
+    inferenceSource: lastTelemetry?.inferenceSource
+  });
 
   const basketSummary = summarizeCounterBasket(basketItems);
   const summaryParts: string[] = [];
@@ -150,16 +151,7 @@ export function VerificationCard({
             <h1 className="font-display t-h2 font-semibold sm:text-[1.75rem]" style={{ color: accentColor }}>
               {report.headline}
             </h1>
-            <div
-              className="inline-flex shrink-0 items-center gap-2 t-sm font-semibold"
-              style={{ color: trustDotColor }}
-            >
-              <span
-                className="inline-block h-2 w-2 rounded-full"
-                style={{ backgroundColor: trustDotColor }}
-              />
-              <span>{trustStatusText}</span>
-            </div>
+            <TrustPill kind={scanTrust.kind} label={scanTrust.label} />
           </div>
 
           <p className="max-w-[65ch] t-body" style={{ color: "var(--ink)" }}>
@@ -170,6 +162,24 @@ export function VerificationCard({
             <strong>Scope limit:</strong> Proves printed label records against NAFDAC or OpenFDA data, not
             chemical tablet contents. Always check the tamper seal and expiry crimp.
           </p>
+
+          {isInstantCounterDemo && (
+            <p
+              className="max-w-[65ch] rounded-md border px-3 py-2 t-sm"
+              style={{
+                borderColor: "var(--line)",
+                backgroundColor: "var(--surface)",
+                color: "var(--ink-muted)"
+              }}
+            >
+              <strong style={{ color: "var(--ink)" }}>Instant counter demo.</strong> These four packs
+              used local registry rules so the slip loads fast. For the Firebase hybrid handoff, scan one
+              real pack photo (or open Judge → Offline 0 KB / Cloud), then tap{" "}
+              <strong style={{ color: "var(--ink)" }}>Check live recalls</strong> to show{" "}
+              <strong style={{ color: "var(--ink)" }}>Live recall check · Cloud</strong> on the default
+              path.
+            </p>
+          )}
         </div>
 
         <div className="space-y-6 p-6">
@@ -394,7 +404,7 @@ export function VerificationCard({
             >
               Counter slip and NAFDAC alert
             </button>
-            {!report.isSafeToTrust && (
+            {!report.labelMatchesRegistry && (
               <button
                 type="button"
                 onClick={onOpenPharmacyFallback}

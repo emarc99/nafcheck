@@ -40,7 +40,7 @@ describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
 
     const report = verifyPackExtraction(pack, { now: fixedNow });
     expect(report.verdict).toBe("REGISTRY_VERIFIED");
-    expect(report.isSafeToTrust).toBe(true);
+    expect(report.labelMatchesRegistry).toBe(true);
     expect(report.matchedRecord?.regNumber).toBe("04-9927");
     expect(report.checks.every((c) => c.provenance === "CODE_VERIFIED")).toBe(true);
   });
@@ -60,7 +60,7 @@ describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
 
     const report = verifyPackExtraction(fakePack, { now: fixedNow });
     expect(report.verdict).toBe("CLONED_NUMBER_SUSPECTED");
-    expect(report.isSafeToTrust).toBe(false);
+    expect(report.labelMatchesRegistry).toBe(false);
     expect(report.matchedRecord?.brandName).toContain("Zapar");
     expect(report.aiObservations[0]?.provenance).toBe("AI_OBSERVATION");
   });
@@ -78,7 +78,7 @@ describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
 
     const report = verifyPackExtraction(usPack, { now: fixedNow });
     expect(report.verdict).toBe("REGISTRY_VERIFIED");
-    expect(report.isSafeToTrust).toBe(true);
+    expect(report.labelMatchesRegistry).toBe(true);
   });
 
   it("flags inactive NAFDAC Greenbook status truthfully instead of blindly approving", () => {
@@ -94,7 +94,7 @@ describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
 
     const report = verifyPackExtraction(legacyCoartem, { now: fixedNow });
     expect(report.verdict).toBe("INACTIVE_REGISTRATION");
-    expect(report.isSafeToTrust).toBe(false);
+    expect(report.labelMatchesRegistry).toBe(false);
   });
 
   it("blocks trust when AI claims packaging looks genuine on an expired or unverified pack", () => {
@@ -111,7 +111,7 @@ describe("verifyPackExtraction against real NAFDAC & OpenFDA datasets", () => {
 
     const report = verifyPackExtraction(unverifiedWithAiPraise, { now: fixedNow });
     expect(report.verdict).toBe("UNVERIFIED_NUMBER");
-    expect(report.isSafeToTrust).toBe(false);
+    expect(report.labelMatchesRegistry).toBe(false);
   });
 });
 
@@ -182,7 +182,7 @@ describe("sample-packs.json & real-packs.json ground-truth verdicts", () => {
     const emcap = reals.find((p) => p.id === "real-emcap-500")!;
     const emcapReport = verifyPackExtraction(emcap.referenceExtraction, { now: nov21 });
     expect(emcapReport.verdict).toBe("REGISTRY_VERIFIED");
-    expect(emcapReport.isSafeToTrust).toBe(true);
+    expect(emcapReport.labelMatchesRegistry).toBe(true);
     expect(emcapReport.matchedRecord?.id).toBe("nafdac-7355");
 
     for (const unverifiedId of ["real-metrone-400", "real-emzor-cpm", "real-jucopan-10"]) {
@@ -223,7 +223,7 @@ describe("Counter Check Basket summary, proof slip & verdict labels", () => {
       brandName: ext.brandName,
       normalizedReg: report.normalizedReg.normalized,
       verdict: report.verdict,
-      isSafeToTrust: report.isSafeToTrust,
+      labelMatchesRegistry: report.labelMatchesRegistry,
       headline: report.headline,
       summary: report.summary,
       inferenceSource: "LOCAL_DETERMINISTIC",

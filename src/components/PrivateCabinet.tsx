@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import type { PrivacyGuardOutput } from "../ai/privacy-guard";
 import type { CabinetItem, VerificationLanguage } from "../types/verification";
+import { TrustPill } from "./TrustPill";
 
 interface PrivateCabinetProps {
   cabinetItems: CabinetItem[];
@@ -61,13 +62,7 @@ export function PrivateCabinet({
           Allergies, HIV, blood pressure, or daily prescriptions stay strictly on this device. Nothing
           is uploaded to the cloud when checking clashes.
         </p>
-        <div className="flex items-center gap-2 t-sm font-medium" style={{ color: "var(--ok)" }}>
-          <span
-            className="inline-block h-2 w-2 rounded-full"
-            style={{ backgroundColor: "var(--ok)" }}
-          />
-          <span>Private on this device. 0 KB uploaded.</span>
-        </div>
+        <TrustPill kind="private" />
       </div>
 
       <div className="grid items-start gap-10 lg:grid-cols-12">
@@ -278,7 +273,7 @@ export function PrivateCabinet({
                         {guardOutput.canonicalEnglishSummary}
                       </p>
                       <div className="t-sm font-medium" style={{ color: "var(--ok)" }}>
-                        Checked locally. 0 KB uploaded.
+                        Checked offline · 0 KB uploaded.
                       </div>
                     </div>
                   ) : (
@@ -307,7 +302,7 @@ export function PrivateCabinet({
                           </p>
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 t-sm">
                             <span className="font-medium" style={{ color: "var(--ok)" }}>
-                              Checked locally. 0 KB uploaded.
+                              Checked offline · 0 KB uploaded.
                             </span>
                             <span style={{ color: "var(--ink-muted)" }}>
                               Matched: {match.matchedCabinetItem}
